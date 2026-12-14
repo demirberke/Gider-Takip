@@ -796,24 +796,11 @@
       privacy: false,
       activeBook: 'Ana Defter',
       books: ['Ana Defter', 'Ev & Ortak', 'Tatil'],
-      accounts: [
-        { id: 'acc_maas', bankId: 'halkbank', name: 'Halkbank Maaş Hesabı', type: 'bank', balance: 45000, limit: 0, debt: 0, cutoffDay: 1, dueOffset: 10, minRate: 20, dueAlert: false, paidCycle: '' },
-        { id: 'acc_kk1', bankId: 'akbank', name: 'Axess Kredi Kartı', type: 'credit', balance: 0, limit: 80000, debt: 12450, cutoffDay: 18, dueOffset: 10, minRate: 20, dueAlert: true, paidCycle: '' },
-        { id: 'acc_cash', bankId: 'nakit', name: 'Nakit Cüzdan', type: 'cash', balance: 2500, limit: 0, debt: 0, cutoffDay: 1, dueOffset: 10, minRate: 20, dueAlert: false, paidCycle: '' }
-      ],
-      transactions: [
-        { id: 'tx_1', book: 'Ana Defter', type: 'income', category: 'Maaş / Gelir', subCategory: '', title: 'Aralık Maaşı', amount: 65000, accountId: 'acc_maas', date: '2026-12-05', note: '' },
-        { id: 'tx_2', book: 'Ana Defter', type: 'expense', category: 'Market', subCategory: '', title: 'Haftalık Market', amount: 2350, accountId: 'acc_kk1', date: '2026-12-10', note: '' }
-      ],
-      subscriptions: [
-        { id: 'sub_1', book: 'Ana Defter', name: 'YouTube Premium', amount: 79.99, day: 15, accountId: 'acc_kk1', status: 'active', canceledAt: '' }
-      ],
-      reminders: [
-        { id: 'rem_1', text: 'Axess kart ekstresi son ödeme kontrolü', date: '2026-12-28', done: false }
-      ],
-      tasks: [
-        { id: 'tsk_1', title: 'Apartman aidatı yatırılacak', amount: 1250, done: false }
-      ],
+      accounts: [],
+      transactions: [],
+      subscriptions: [],
+      reminders: [],
+      tasks: [],
       trash: []
     };
 
@@ -1055,24 +1042,32 @@
             <span class="section-title">HESAPLAR & KARTLAR</span>
             <button type="button" class="chip-btn" onclick="openAccountSheet()">+ Hesap / Kart</button>
           </div>
-          <div class="wallet-strip">
-            ${state.accounts.map(acc => {
-              const bank = getBankInfo(acc.bankId);
-              const val = acc.type === 'credit' ? acc.debt : acc.balance;
-              return `
-                <div class="mini-bank-card" style="background:${bank.color};" onclick="switchTab('wallet')">
-                  <div style="display:flex; align-items:center; justify-content:space-between;">
-                    <span style="font-size:11px; font-weight:800; background:rgba(255,255,255,0.2); padding:2px 7px; border-radius:6px;">${bank.badge}</span>
-                    <span style="font-size:10px; opacity:0.85;">${acc.type === 'credit' ? 'Kredi Kartı' : (acc.type === 'bank' ? 'Banka' : 'Nakit')}</span>
+          ${state.accounts.length === 0 ? `
+            <div class="surface-card" style="text-align:center; padding:18px;">
+              <div style="font-size:13px; font-weight:700; margin-bottom:4px;">Henüz ekli hesap veya kart yok</div>
+              <div style="font-size:11px; color:var(--text-secondary); margin-bottom:10px;">Başlamak için banka hesabı, kredi kartı veya nakit cüzdan ekleyin.</div>
+              <button type="button" class="chip-btn active" onclick="openAccountSheet()">+ İlk Hesabı / Kartı Ekle</button>
+            </div>
+          ` : `
+            <div class="wallet-strip">
+              ${state.accounts.map(acc => {
+                const bank = getBankInfo(acc.bankId);
+                const val = acc.type === 'credit' ? acc.debt : acc.balance;
+                return `
+                  <div class="mini-bank-card" style="background:${bank.color};" onclick="switchTab('wallet')">
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                      <span style="font-size:11px; font-weight:800; background:rgba(255,255,255,0.2); padding:2px 7px; border-radius:6px;">${bank.badge}</span>
+                      <span style="font-size:10px; opacity:0.85;">${acc.type === 'credit' ? 'Kredi Kartı' : (acc.type === 'bank' ? 'Banka' : 'Nakit')}</span>
+                    </div>
+                    <div>
+                      <div style="font-size:12px; font-weight:700; opacity:0.9;">${escapeHtml(acc.name)}</div>
+                      <div style="font-size:16px; font-weight:800; margin-top:2px;">${fmtMoney(val)}</div>
+                    </div>
                   </div>
-                  <div>
-                    <div style="font-size:12px; font-weight:700; opacity:0.9;">${escapeHtml(acc.name)}</div>
-                    <div style="font-size:16px; font-weight:800; margin-top:2px;">${fmtMoney(val)}</div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
+                `;
+              }).join('')}
+            </div>
+          `}
         </div>
 
         <div class="surface-card">
@@ -1110,7 +1105,13 @@
           <span class="section-title">KARTLAR & BANKA HESAPLARI</span>
           <button type="button" class="chip-btn active" onclick="openAccountSheet()">+ Yeni Ekle</button>
         </div>
-        ${state.accounts.map(acc => {
+        ${state.accounts.length === 0 ? `
+          <div class="surface-card" style="text-align:center; padding:24px 16px;">
+            <div style="font-size:14px; font-weight:800; margin-bottom:6px;">Kayıtlı Kart veya Hesap Bulunmuyor</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-bottom:14px;">Maaş hesabınızı, kredi kartlarınızı veya nakit cüzdanınızı ekleyerek takibe başlayın.</div>
+            <button type="button" class="btn-solid btn-gold" onclick="openAccountSheet()">+ Hesap veya Kart Ekle</button>
+          </div>
+        ` : state.accounts.map(acc => {
           const bank = getBankInfo(acc.bankId);
           const isCredit = acc.type === 'credit';
           const due = isCredit ? getCardDueInfo(acc) : null;
@@ -1440,6 +1441,7 @@
         <div class="field-block">
           <label class="field-label">Ödeme Yöntemi</label>
           <select id="subAccInp" class="field-select">
+            <option value="">Hesap / Kart Seçilmedi</option>
             ${state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')}
           </select>
         </div>
@@ -1585,7 +1587,7 @@
       const t = state.tasks.find(x => x.id === id);
       if (!t) return;
       t.done = true;
-      const defaultAcc = state.accounts[0];
+      const defaultAcc = state.accounts[0] || null;
       if (defaultAcc) {
         if (defaultAcc.type === 'credit') defaultAcc.debt = Number(defaultAcc.debt || 0) + t.amount;
         else defaultAcc.balance = Number(defaultAcc.balance || 0) - t.amount;
@@ -1638,6 +1640,14 @@
               <span style="color:var(--gold); font-weight:800;">Seç ›</span>
             </div>
           `).join('')}
+          <div class="tx-row" style="cursor:pointer; border-color:${wiz.accountId === '' ? 'var(--gold)' : 'var(--border-subtle)'};" onclick="wiz.accountId=''; wiz.step=2; renderWizardSheet();">
+            <div>
+              <div style="font-weight:800; font-size:14px;">Hesap / Kart Seçmeden Devam Et</div>
+              <div style="font-size:11px; color:var(--text-secondary);">Bakiyelere yansıtmadan sadece kayıt oluştur</div>
+            </div>
+            <span style="color:var(--gold); font-weight:800;">Seç ›</span>
+          </div>
+          <button type="button" class="btn-solid btn-muted" style="margin-top:8px;" onclick="openAccountSheet()">+ Yeni Hesap veya Kart Ekle</button>
         `);
       } else if (wiz.step === 2) {
         openSheet(`
@@ -1756,6 +1766,7 @@
           <div class="field-block">
             <label class="field-label">Hesap / Kart</label>
             <select id="qAcc" class="field-select">
+              <option value="">Hesapsız Kayıt</option>
               ${state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')}
             </select>
           </div>
@@ -1894,7 +1905,18 @@
             <button type="button" class="btn-solid btn-muted" onclick="restoreLastTrash()">↺ Son Silinen Kaydı Geri Yükle</button>
           </div>
         ` : ''}
+        <div class="field-block" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn-solid btn-danger" onclick="resetAllData()">Tüm Verileri Sıfırla</button>
+        </div>
       `);
+    }
+
+    function resetAllData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast('Tüm veriler sıfırlandı.');
     }
 
     function handleAvatarUpload(ev) {
