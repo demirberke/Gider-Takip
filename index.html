@@ -1038,7 +1038,13 @@
 
     function processDueScheduledTransactions() {
       const today = getTodayIso();
+      const nowD = new Date();
+      const curY = nowD.getFullYear();
+      const curM = nowD.getMonth();
+      const curDay = nowD.getDate();
+      const curMKey = `${curY}-${String(curM + 1).padStart(2, '0')}`;
       let changed = false;
+
       state.transactions.forEach(tx => {
         if (tx.pending && tx.date <= today) {
           tx.pending = false;
@@ -1046,6 +1052,39 @@
           changed = true;
         }
       });
+
+      (state.subscriptions || []).forEach(sub => {
+        if (!Array.isArray(sub.processedMonths)) sub.processedMonths = [];
+        const status = getSubMonthStatus(sub, curY, curM);
+        const billDay = Number(sub.billingDay) || 1;
+        if (status.activeInMonth && curDay >= billDay && !sub.processedMonths.includes(curMKey)) {
+          sub.processedMonths.push(curMKey);
+          const isoDate = `${curMKey}-${String(Math.min(billDay, 28)).padStart(2, '0')}`;
+          const alreadyExists = state.transactions.some(
+            t => t.subId === sub.id && t.date.startsWith(curMKey)
+          );
+          if (!alreadyExists) {
+            state.transactions.push({
+              id: 'tx_sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              subId: sub.id,
+              book: sub.book || state.activeBook,
+              type: 'expense',
+              category: sub.kind === 'rent' ? 'ev' : (sub.kind === 'dues' ? 'diger' : 'abonelik'),
+              subCategory: sub.kind === 'dues' ? 'Aidat Ödemesi' : 'Düzenli Ödeme',
+              title: sub.name,
+              amount: Number(sub.amount) || 0,
+              date: isoDate,
+              accountId: sub.accountId || '',
+              pending: false
+            });
+            if (sub.accountId) {
+              applyAccountEffect(sub.accountId, 'expense', sub.amount, 1);
+            }
+          }
+          changed = true;
+        }
+      });
+
       if (changed) saveState();
     }
 
@@ -1908,16 +1947,20 @@
         const totalMonths = Number(document.getElementById('wizSubMonths')?.value) || 12;
         const endDate = document.getElementById('wizSubEndDate')?.value || '';
         const kindMap = wiz.category === 'ev' ? 'rent' : (wiz.subCategory === 'Aidat Ödemesi' ? 'dues' : 'sub');
+        const createdMonthKey = date.slice(0, 7);
         state.subscriptions.push({
           id: 'sub_' + Date.now(),
+          book: state.activeBook,
           name: title,
           kind: kindMap,
           amount,
           billingDay: dayNum,
+          accountId: wiz.accountId || '',
           startDate: date,
           endType,
           totalMonths,
           endDate,
+          processedMonths: [createdMonthKey],
           active: true
         });
       }
@@ -2407,14 +2450,17 @@
       } else {
         state.subscriptions.push({
           id: 'sub_' + Date.now(),
+          book: state.activeBook,
           name,
           kind,
           amount,
           billingDay,
+          accountId: state.accounts[0]?.id || '',
           startDate,
           endType,
           totalMonths,
           endDate,
+          processedMonths: [],
           active: true
         });
       }
@@ -2684,28 +2730,22 @@
 
     function registerPwaManifest(iconUrl) {
       try {
+        const baseUrl = window.location.href.split('#')[0].split('?')[0];
         const manifestObj = {
           name: 'Gider Takip',
           short_name: 'Gider Takip',
-          start_url: window.location.href.split('#')[0],
-          scope: './',
+          start_url: baseUrl,
           display: 'standalone',
           background_color: '#0B0C10',
           theme_color: '#0B0C10',
           icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any' }
           ]
         };
         const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
         const manifestEl = document.getElementById('appManifest');
         if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
-
-        if ('serviceWorker' in navigator && location.protocol === 'https:') {
-          const swCode = "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));self.addEventListener('fetch',()=>{});";
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-        }
       } catch (e) {}
     }
 
