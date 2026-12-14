@@ -806,17 +806,17 @@
 
     let state = loadState();
     let currentTab = 'overview';
+    const TODAY_STR = '2026-12-14';
     let viewYear = 2026;
     let viewMonth = 11; // 0-indexed (11 = Aralık)
     let selectedCalDay = 14;
-    let wiz = { step: 1, type: 'expense', accountId: '', category: 'Market', subCategory: '', title: '', amount: '', date: '2026-12-14', isSub: false, subDay: 15 };
+    let wiz = { step: 1, type: 'expense', accountId: '', category: 'Market', subCategory: '', title: '', amount: '', date: TODAY_STR, isSub: false, subDay: 15 };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(raw) };
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
@@ -828,103 +828,69 @@
       } catch (e) {}
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    function fmtMoney(val) {
+      if (state.privacy) return '•••• ₺';
+      const num = Number(val || 0);
+      return num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
     }
 
-    /* Otomatik Binlik Nokta Ayracı (150.000,50) */
-    function formatInputThousands(el) {
-      let val = el.value.replace(/[^0-9,]/g, '');
-      const parts = val.split(',');
-      let intPart = parts[0].replace(/^0+(?=\d)/, '');
-      intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      if (parts.length > 1) {
-        el.value = intPart + ',' + parts[1].slice(0, 2);
-      } else {
-        el.value = intPart;
-      }
+    function fmtNumberPlain(val) {
+      const num = Number(val || 0);
+      if (!num) return '';
+      return num.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
     }
 
     function parseMoney(str) {
       if (typeof str === 'number') return str;
       if (!str) return 0;
-      const clean = String(str).replace(/\./g, '').replace(',', '.');
-      const num = parseFloat(clean);
-      return isNaN(num) ? 0 : num;
+      const cleaned = String(str).replace(/\./g, '').replace(',', '.').replace(/[^0-9.-]/g, '');
+      const parsed = parseFloat(cleaned);
+      return isNaN(parsed) ? 0 : parsed;
     }
 
-    function fmtMoney(num) {
-      if (state.privacy) return '•••• ₺';
-      const val = Number(num || 0);
-      return val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
-    }
-
-    function fmtNumberPlain(num) {
-      const val = Number(num || 0);
-      if (!val) return '';
-      const fixed = val % 1 === 0 ? String(val) : val.toFixed(2).replace('.', ',');
-      const parts = fixed.split(',');
-      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      return parts.join(',');
-    }
-
-    function getCurrentCycleKey() {
-      return `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+    function formatInputThousands(el) {
+      let raw = el.value.replace(/[^0-9,]/g, '');
+      const parts = raw.split(',');
+      let intPart = parts[0].replace(/^0+(?=\d)/, '');
+      intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      el.value = parts.length > 1 ? `${intPart},${parts[1].slice(0, 2)}` : intPart;
     }
 
     function getBankInfo(bankId) {
       return BANKS.find(b => b.id === bankId) || BANKS[BANKS.length - 1];
     }
 
-    /* Kart Son Ödeme Günü Hesaplama (1-31 Kesim + Ödeme Farkı) */
-    function getCardDueInfo(acc) {
-      if (acc.type !== 'credit') return null;
-      const cutoff = Math.min(31, Math.max(1, Number(acc.cutoffDay || 15)));
-      const offset = Number(acc.dueOffset || 10);
-      const baseDate = new Date(viewYear, viewMonth, Math.min(cutoff, new Date(viewYear, viewMonth + 1, 0).getDate()));
-      const dueDate = new Date(baseDate);
-      dueDate.setDate(dueDate.getDate() + offset);
-      const today = new Date(2026, 11, 14);
-      const diffDays = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
-      return {
-        dueDateStr: `${dueDate.getDate()} ${TR_MONTHS[dueDate.getMonth()]}`,
-        diffDays,
-        isPaidThisCycle: acc.paidCycle === getCurrentCycleKey()
-      };
+    function getCurrentCycleKey() {
+      return `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
     }
 
-    /* Tarayıcı Bildirimi Gönderme */
-    async function sendDueNotification(accId) {
-      const acc = state.accounts.find(a => a.id === accId);
-      if (!acc) return;
-      const due = getCardDueInfo(acc);
-      const bodyText = `${acc.name} için ${fmtMoney(acc.debt)} tutarındaki ödemenin son günü: ${due ? due.dueDateStr : 'Yaklaşıyor'}.`;
-
-      if ('Notification' in window) {
-        if (Notification.permission === 'default') {
-          await Notification.requestPermission();
-        }
-        if (Notification.permission === 'granted') {
-          new Notification('Kredi Kartı Son Ödeme Hatırlatıcısı', { body: bodyText });
-        }
-      }
-      state.reminders.unshift({
-        id: 'rem_' + Date.now(),
-        text: `Kart Ödeme Hatırlatması: ${acc.name} (${fmtMoney(acc.debt)})`,
-        date: `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(Math.min(28, acc.cutoffDay)).padStart(2, '0')}`,
-        done: false
-      });
-      saveState();
-      renderHeader();
-      showToast('Son ödeme hatırlatma bildirimi gönderildi!');
+    function getCardDueInfo(card) {
+      const cutoff = Math.min(28, Number(card.cutoffDay || 15));
+      const offset = Number(card.dueOffset || 10);
+      const base = new Date(viewYear, viewMonth, cutoff + offset);
+      const dueDateStr = `${base.getDate()} ${TR_MONTHS[base.getMonth()]}`;
+      return {
+        dueDateStr,
+        isPaidThisCycle: card.paidCycle === getCurrentCycleKey()
+      };
     }
 
     function togglePrivacy() {
@@ -955,43 +921,120 @@
     }
 
     function renderHeader() {
-      document.getElementById('headerUserName').textContent = state.userName;
-      document.getElementById('headerBookLabel').textContent = state.activeBook;
-      document.getElementById('activeMonthTitle').textContent = `${TR_MONTHS[viewMonth]} ${viewYear}`;
-      const tags = { overview: 'ÖZET', wallet: 'CÜZDAN & KARTLAR', calendar: 'TAKVİM & ABONELİK', analytics: 'ANALİZ & GÖREVLER' };
-      document.getElementById('activeScreenTag').textContent = tags[currentTab] || 'ÖZET';
+      document.documentElement.className = state.theme || 'dark';
+      const nameEl = document.getElementById('headerUserName');
+      const bookEl = document.getElementById('headerBookLabel');
+      const avatarEl = document.getElementById('headerAvatar');
+      const monthEl = document.getElementById('activeMonthTitle');
+      const tagEl = document.getElementById('activeScreenTag');
+      const badgeEl = document.getElementById('reminderBadge');
 
-      const av = document.getElementById('headerAvatar');
-      if (state.avatarData) {
-        av.innerHTML = `<img src="${state.avatarData}" alt="Profil" />`;
-      } else {
-        av.textContent = (state.userName || 'KB').slice(0, 2).toUpperCase();
+      if (nameEl) nameEl.textContent = state.userName || 'Kişisel Bütçe';
+      if (bookEl) bookEl.textContent = state.activeBook || 'Ana Defter';
+      if (monthEl) monthEl.textContent = `${TR_MONTHS[viewMonth]} ${viewYear}`;
+
+      const tagNames = { overview: 'ÖZET', wallet: 'CÜZDAN', calendar: 'TAKVİM', analytics: 'ANALİZ' };
+      if (tagEl) tagEl.textContent = tagNames[currentTab] || 'ÖZET';
+
+      if (avatarEl) {
+        if (state.avatarData) {
+          avatarEl.innerHTML = `<img src="${state.avatarData}" alt="Avatar" />`;
+        } else {
+          const initials = (state.userName || 'KB').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+          avatarEl.textContent = initials || 'KB';
+        }
       }
 
-      const openRems = state.reminders.filter(r => !r.done).length;
-      document.getElementById('reminderBadge').style.display = openRems > 0 ? 'block' : 'none';
+      if (badgeEl) {
+        const hasUnread = state.reminders.some(r => !r.done);
+        badgeEl.style.display = hasUnread ? 'block' : 'none';
+      }
     }
 
     function renderAll() {
-      document.documentElement.className = state.theme;
       renderHeader();
-      const container = document.getElementById('mainContent');
-      if (currentTab === 'overview') renderOverview(container);
-      else if (currentTab === 'wallet') renderWallet(container);
-      else if (currentTab === 'calendar') renderCalendar(container);
-      else if (currentTab === 'analytics') renderAnalytics(container);
+      const main = document.getElementById('mainContent');
+      if (!main) return;
+      if (currentTab === 'overview') renderOverview(main);
+      else if (currentTab === 'wallet') renderWallet(main);
+      else if (currentTab === 'calendar') renderCalendar(main);
+      else if (currentTab === 'analytics') renderAnalytics(main);
     }
 
+    /* Tarayıcı Bildirimi Gönderme */
+    function sendDueNotification(accId) {
+      const acc = state.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      const due = getCardDueInfo(acc);
+      const dueDateIso = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(Math.min(28, acc.cutoffDay || 15)).padStart(2, '0')}`;
+      const bodyText = `${acc.name} (${fmtMoney(acc.debt)}) • Son Ödeme: ${due ? due.dueDateStr : 'Yaklaşıyor'}`;
+
+      state.reminders.unshift({
+        id: 'rem_' + Date.now(),
+        text: `Kart Ödeme Hatırlatması: ${bodyText}`,
+        date: dueDateIso,
+        done: false
+      });
+      saveState();
+      renderHeader();
+      showToast('🔔 Hatırlatıcı eklendi ve bildirim ziline işlendi!');
+
+      try {
+        if ('Notification' in window) {
+          if (Notification.permission === 'granted') {
+            new Notification('Kredi Kartı Son Ödeme Hatırlatıcısı', { body: bodyText });
+          } else if (Notification.permission === 'default') {
+            Notification.requestPermission().then(perm => {
+              if (perm === 'granted') {
+                new Notification('Kredi Kartı Son Ödeme Hatırlatıcısı', { body: bodyText });
+              }
+            }).catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+// ... existing code ... -->
     function getMonthTransactions() {
       const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
       return state.transactions.filter(t => t.book === state.activeBook && t.date.startsWith(prefix));
     }
 
+    function isFutureTransaction(dateStr, explicitPending) {
+      if (typeof explicitPending === 'boolean') return explicitPending;
+      return String(dateStr || '') > TODAY_STR;
+    }
+
+    function applyTransactionBalance(tx, reverse = false) {
+      const acc = state.accounts.find(a => a.id === tx.accountId);
+      if (!acc) return;
+      const mult = reverse ? -1 : 1;
+      if (tx.type === 'income') {
+        if (acc.type === 'credit') acc.debt = Math.max(0, Number(acc.debt || 0) - tx.amount * mult);
+        else acc.balance = Number(acc.balance || 0) + tx.amount * mult;
+      } else {
+        if (acc.type === 'credit') acc.debt = Math.max(0, Number(acc.debt || 0) + tx.amount * mult);
+        else acc.balance = Number(acc.balance || 0) - tx.amount * mult;
+      }
+    }
+
+    function settlePendingTransaction(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx || !tx.pending) return;
+      tx.pending = false;
+      applyTransactionBalance(tx, false);
+      saveState();
+      renderAll();
+      showToast(tx.type === 'income' ? 'Bekleyen gelir hesaba aktarıldı!' : 'Bekleyen gider bakiyeye işlendi!');
+    }
+
     /* 1. ÖZET EKRANI */
     function renderOverview(container) {
-      const txs = getMonthTransactions();
-      const income = txs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-      const expense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+      const allMonthTxs = getMonthTransactions();
+      const realizedTxs = allMonthTxs.filter(t => !isFutureTransaction(t.date, t.pending));
+      const pendingTxs = allMonthTxs.filter(t => isFutureTransaction(t.date, t.pending));
+
+      const income = realizedTxs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+      const expense = realizedTxs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
       const totalCash = state.accounts.filter(a => a.type !== 'credit').reduce((s, a) => s + Number(a.balance || 0), 0);
       const totalDebt = state.accounts.filter(a => a.type === 'credit').reduce((s, a) => s + Number(a.debt || 0), 0);
       const netWorth = totalCash - totalDebt;
@@ -1037,6 +1080,30 @@
           `;
         }).join('')}
 
+        ${pendingTxs.length > 0 ? `
+          <div class="surface-card" style="border-color:rgba(59, 130, 246, 0.3);">
+            <div class="section-head">
+              <span class="section-title" style="color:var(--blue);">BEKLEYEN / İLERİ TARİHLİ İŞLEMLER (${pendingTxs.length})</span>
+            </div>
+            ${pendingTxs.map(tx => {
+              const acc = state.accounts.find(a => a.id === tx.accountId);
+              return `
+                <div class="tx-row">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:700;">${escapeHtml(tx.title || tx.category)}</div>
+                    <div style="font-size:11px; color:var(--text-secondary);">Tarih: <strong>${tx.date}</strong> • ${escapeHtml(acc ? acc.name : 'Hesap seçilmedi')}</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                    <span style="font-size:13px; font-weight:800; color:${tx.type === 'income' ? 'var(--emerald)' : 'var(--rose)'};">${tx.type === 'income' ? '+' : '-'}${fmtMoney(tx.amount)}</span>
+                    <button type="button" class="chip-btn active" onclick="settlePendingTransaction('${tx.id}')">Şimdi İşle</button>
+                    <button type="button" class="circle-x" style="width:26px; height:26px; font-size:11px;" onclick="deleteTransaction('${tx.id}')">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+
         <div>
           <div class="section-head">
             <span class="section-title">HESAPLAR & KARTLAR</span>
@@ -1072,10 +1139,10 @@
 
         <div class="surface-card">
           <div class="section-head">
-            <span class="section-title">SON İŞLEMLER (${txs.length})</span>
+            <span class="section-title">GERÇEKLEŞEN İŞLEMLER (${realizedTxs.length})</span>
             <button type="button" class="chip-btn" onclick="openWizardSheet()">+ İşlem Ekle</button>
           </div>
-          ${txs.length === 0 ? `<div style="font-size:13px; color:var(--text-secondary); padding:10px 0;">Bu ay henüz kayıt bulunmuyor.</div>` : txs.slice().reverse().map(tx => {
+          ${realizedTxs.length === 0 ? `<div style="font-size:13px; color:var(--text-secondary); padding:10px 0;">Bu ay henüz gerçekleşen kayıt bulunmuyor.</div>` : realizedTxs.slice().reverse().map(tx => {
             const cat = CATEGORIES.find(c => c.id === tx.category) || CATEGORIES[CATEGORIES.length - 1];
             const acc = state.accounts.find(a => a.id === tx.accountId);
             return `
@@ -1366,7 +1433,7 @@
             </div>
             ${(dayTxs.length === 0 && daySubs.length === 0) ? `<div style="font-size:12px; color:var(--text-secondary);">Seçili günde kayıt veya abonelik bulunmuyor.</div>` : ''}
             ${daySubs.map(s => `<div class="tx-row"><span>🔄 ${escapeHtml(s.name)} (Abonelik)</span><strong style="color:var(--rose);">-${fmtMoney(s.amount)}</strong></div>`).join('')}
-            ${dayTxs.map(t => `<div class="tx-row"><span>${escapeHtml(t.title || t.category)}</span><strong style="color:${t.type === 'income' ? 'var(--emerald)' : 'var(--rose)'};">${t.type === 'income' ? '+' : '-'}${fmtMoney(t.amount)}</strong></div>`).join('')}
+            ${dayTxs.map(t => `<div class="tx-row"><span>${escapeHtml(t.title || t.category)} ${isFutureTransaction(t.date, t.pending) ? '<em style="font-size:10px; color:var(--blue);">(Bekliyor)</em>' : ''}</span><strong style="color:${t.type === 'income' ? 'var(--emerald)' : 'var(--rose)'};">${t.type === 'income' ? '+' : '-'}${fmtMoney(t.amount)}</strong></div>`).join('')}
           </div>
         </div>
 
@@ -1716,19 +1783,9 @@
       if (amount <= 0) return showToast('Lütfen geçerli bir tutar girin.');
       const title = (document.getElementById('wizTitleInp')?.value || wiz.title).trim() || wiz.subCategory || wiz.category;
       const date = document.getElementById('wizDateInp')?.value || wiz.date;
+      const pending = date > TODAY_STR;
 
-      const acc = state.accounts.find(a => a.id === wiz.accountId);
-      if (acc) {
-        if (wiz.type === 'income') {
-          if (acc.type === 'credit') acc.debt = Math.max(0, Number(acc.debt || 0) - amount);
-          else acc.balance = Number(acc.balance || 0) + amount;
-        } else {
-          if (acc.type === 'credit') acc.debt = Number(acc.debt || 0) + amount;
-          else acc.balance = Number(acc.balance || 0) - amount;
-        }
-      }
-
-      state.transactions.push({
+      const newTx = {
         id: 'tx_' + Date.now(),
         book: state.activeBook,
         type: wiz.type,
@@ -1738,12 +1795,19 @@
         amount,
         accountId: wiz.accountId,
         date,
+        pending,
         note: ''
-      });
+      };
+
+      if (!pending) {
+        applyTransactionBalance(newTx, false);
+      }
+
+      state.transactions.push(newTx);
       saveState();
       closeSheet();
       renderAll();
-      showToast('İşlem başarıyla kaydedildi.');
+      showToast(pending ? `İleri tarihli (${date}) bekleyen işlem olarak eklendi.` : 'İşlem başarıyla kaydedildi.');
     }
 
     /* Hızlı Ekle (Şimşek Butonu) */
@@ -1806,15 +1870,8 @@
       const idx = state.transactions.findIndex(t => t.id === id);
       if (idx === -1) return;
       const [removed] = state.transactions.splice(idx, 1);
-      const acc = state.accounts.find(a => a.id === removed.accountId);
-      if (acc) {
-        if (removed.type === 'income') {
-          if (acc.type === 'credit') acc.debt += removed.amount;
-          else acc.balance -= removed.amount;
-        } else {
-          if (acc.type === 'credit') acc.debt = Math.max(0, acc.debt - removed.amount);
-          else acc.balance += removed.amount;
-        }
+      if (!isFutureTransaction(removed.date, removed.pending)) {
+        applyTransactionBalance(removed, true);
       }
       state.trash.unshift(removed);
       saveState();
