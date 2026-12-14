@@ -1656,6 +1656,12 @@
       <!-- TAB 4: PLAN & ANALİZ -->
       <section id="tab-analiz" class="tab-view">
         <div class="sec-head" style="margin-top:0;">
+          <span class="sec-title">Notlar & Ödeme Görevleri</span>
+          <button class="sec-action" onclick="openTaskSheet()">+ Görev Ekle</button>
+        </div>
+        <div id="paymentTasksContainer"></div>
+
+        <div class="sec-head">
           <span class="sec-title">Gelecek 6 Ay Sabit Yük Projeksiyonu</span>
         </div>
         <div class="ios-card" id="fixedLoadChartCard"></div>
@@ -1732,6 +1738,7 @@
         transactions: [],
         recurringRules: [],
         subscriptions: [],
+        tasks: [],
         assets: [],
         debts: []
       };
@@ -1746,6 +1753,7 @@
         Object.assign(base, parsed);
         base.settings = Object.assign({ salaryDay: 1, userName: '', nameAsked: false, notificationsEnabled: false, privacyMode: false }, parsed.settings || {});
         base.recurringRules = parsed.recurringRules || [];
+        base.tasks = parsed.tasks || [];
         base.subscriptions = (parsed.subscriptions || []).map(s => Object.assign({ status: 'active', cancelledDate: '', cancelledYM: '', priceChanges: [] }, s));
         return base;
       } catch (e) {
@@ -2546,6 +2554,7 @@
       const isFuture = tx.date > todayISO();
 
       const instBadge = tx.installmentTotal > 1 ? `<span class="ios-badge badge-orange">${tx.installmentNo}/${tx.installmentTotal} Taksit</span>` : '';
+      const subCatBadge = tx.subCategory ? `<span class="ios-badge badge-purple">${escapeHtml(tx.subCategory)}</span>` : '';
       const vatBadge = tx.vatRate > 0 ? `<span class="ios-badge badge-blue">%${tx.vatRate} KDV</span>` : '';
       const recBadge = tx.isRecurring
         ? (tx.recurringMode === 'unlimited'
@@ -2561,10 +2570,10 @@
           <div class="tx-left">
             <div class="squircle" style="background:${meta.color};">${meta.icon}</div>
             <div class="tx-info">
-              <div class="tx-title">${escapeHtml(tx.note || tx.category || 'Transfer')}</div>
+              <div class="tx-title">${escapeHtml(tx.note || tx.subCategory || tx.category || 'Transfer')}</div>
               <div class="tx-meta">
                 <span>${escapeHtml(accLabel)}</span> • <span>${fmtDateTR(tx.date)}</span>
-                ${recBadge} ${instBadge} ${vatBadge}
+                ${subCatBadge} ${recBadge} ${instBadge} ${vatBadge}
               </div>
               ${reminderNote}
             </div>
@@ -2601,7 +2610,7 @@
       if (q) {
         list = list.filter(tx => {
           const acc = state.accounts.find(a => a.id === tx.accountId);
-          return `${tx.note || ''} ${tx.category || ''} ${acc ? acc.name : ''}`.toLowerCase().includes(q);
+          return `${tx.note || ''} ${tx.category || ''} ${tx.subCategory || ''} ${acc ? acc.name : ''}`.toLowerCase().includes(q);
         });
       }
 
@@ -2683,11 +2692,12 @@
     }
 
     /* ============================================================
-       ADD TRANSACTION BOTTOM SHEET (KİRA AKILLI TEKRARLAMA DAHİL)
+       ADD TRANSACTION BOTTOM SHEET (KİRA AKILLI TEKRARLAMA & DİĞER ALT SEÇENEKLER)
        ============================================================ */
-    let txForm = { type: 'expense', category: 'Market', vatRate: 0, isRecurring: false, recurringMode: 'fixed' };
+    const OTHER_SUB_CATS = ['Aidat Ödemesi', 'Yakıt Ödemesi', 'Vergi / Ceza', 'Bakım / Tamir', 'Hediye / Bağış'];
+    let txForm = { type: 'expense', category: 'Market', subCategory: '', vatRate: 0, isRecurring: false, recurringMode: 'fixed' };
 
-    function openTxSheet() {
+    function openTxSheet(prefill = null) {
       if (state.accounts.length === 0) {
         openSheet('Yeni İşlem', `
           <div class="empty-card" style="margin-bottom:0; border:none; box-shadow:none; padding:12px 4px;">
@@ -2700,7 +2710,15 @@
         return;
       }
 
-      txForm = { type: 'expense', category: 'Market', vatRate: 0, isRecurring: false, recurringMode: 'fixed' };
+      txForm = {
+        type: 'expense',
+        category: prefill?.category || 'Market',
+        subCategory: prefill?.subCategory || '',
+        vatRate: 0,
+        isRecurring: false,
+        recurringMode: 'fixed',
+        fromTaskId: prefill?.taskId || ''
+      };
       const accOptions = state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)} (${a.type === 'credit' ? 'Kredi Kartı' : a.type === 'bank' ? 'Banka' : 'Nakit'})</option>`).join('');
 
       openSheet('Yeni İşlem', `
@@ -2712,7 +2730,7 @@
 
         <div class="form-group">
           <label class="form-label">Tutar (₺)</label>
-          <input type="number" step="0.01" id="txAmount" class="ios-input nums" placeholder="0,00" oninput="onTxAmountChange()" />
+          <input type="number" step="0.01" id="txAmount" class="ios-input nums" value="${prefill?.amount ? prefill.amount : ''}" placeholder="0,00" oninput="onTxAmountChange()" />
           <div class="pill-row">
             <button type="button" class="ios-pill" onclick="addQuickAmount(100)">+100₺</button>
             <button type="button" class="ios-pill" onclick="addQuickAmount(250)">+250₺</button>
@@ -2784,6 +2802,11 @@
         <div class="form-group" id="txCategoryGroup">
           <label class="form-label">Kategori</label>
           <div class="cat-grid" id="txCatGrid"></div>
+          <div class="hidden" id="txOtherSubCatBox" style="margin-top:10px; padding:11px 12px; border-radius:14px; background:var(--bg-tertiary); border:0.5px solid var(--border-strong);">
+            <label class="form-label" style="margin-bottom:6px;">Diğer Alt Seçenekleri</label>
+            <div class="pill-row" id="txOtherSubPills" style="margin-top:0; margin-bottom:8px;"></div>
+            <input type="text" id="txOtherCustomInput" class="ios-input" style="padding:9px 12px; font-size:14px;" placeholder="Veya özel alt tür yazın (Örn: Site Aidatı, Otopark)" oninput="onOtherCustomInput(this.value)" />
+          </div>
         </div>
 
         <div class="form-group" id="txVatGroup">
@@ -2804,7 +2827,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Not</label>
-            <input type="text" id="txNote" class="ios-input" placeholder="Açıklama" />
+            <input type="text" id="txNote" class="ios-input" value="${prefill?.note ? escapeHtml(prefill.note) : ''}" placeholder="Açıklama" />
           </div>
         </div>
 
@@ -2812,6 +2835,7 @@
       `);
 
       renderTxCatGrid();
+      renderOtherSubCatBox();
       toggleInstallmentBox();
     }
 
@@ -2823,7 +2847,9 @@
       document.getElementById('txVatGroup').classList.toggle('hidden', type !== 'expense');
       document.getElementById('txAccLabel').textContent = type === 'transfer' ? 'Kaynak Hesap' : 'Hesap / Kart';
       txForm.category = type === 'income' ? 'Maaş' : 'Market';
+      txForm.subCategory = '';
       renderTxCatGrid();
+      renderOtherSubCatBox();
       toggleInstallmentBox();
       checkRentRecurringVisibility();
     }
@@ -2842,32 +2868,49 @@
 
     function selectTxCat(catId) {
       txForm.category = catId;
+      if (catId !== 'Diğer') {
+        txForm.subCategory = '';
+      }
       renderTxCatGrid();
+      renderOtherSubCatBox();
       checkRentRecurringVisibility();
     }
 
-    function addQuickAmount(val) {
-      const inp = document.getElementById('txAmount');
-      inp.value = (Number(inp.value) || 0) + val;
-      onTxAmountChange();
-    }
+    function renderOtherSubCatBox() {
+      const box = document.getElementById('txOtherSubCatBox');
+      const pillsEl = document.getElementById('txOtherSubPills');
+      const customInp = document.getElementById('txOtherCustomInput');
+      if (!box || !pillsEl) return;
 
-    function onTxAmountChange() {
-      updateKdvPreview();
-      checkRentRecurringVisibility();
-    }
-
-    function checkRentRecurringVisibility() {
-      const amt = Number(document.getElementById('txAmount')?.value) || 0;
-      const show = txForm.type === 'expense' && txForm.category === 'Kira' && amt > 0;
-      const box = document.getElementById('rentRecurringBox');
-      if (!box) return;
+      const show = txForm.type === 'expense' && txForm.category === 'Diğer';
       box.classList.toggle('hidden', !show);
-      if (!show) {
-        txForm.isRecurring = false;
-        const tog = document.getElementById('rentRecurringToggle');
-        if (tog) tog.checked = false;
-        document.getElementById('rentRecurringOptions')?.classList.add('hidden');
+      if (!show) return;
+
+      pillsEl.innerHTML = OTHER_SUB_CATS.map(sub => {
+        const isAct = txForm.subCategory === sub;
+        return `<button type="button" class="ios-pill ${isAct ? 'active-solid' : 'inactive'}" onclick="selectOtherSubCat('${sub}')">${sub}</button>`;
+      }).join('');
+
+      if (customInp && !OTHER_SUB_CATS.includes(txForm.subCategory)) {
+        customInp.value = txForm.subCategory || '';
+      }
+    }
+
+    function selectOtherSubCat(sub) {
+      txForm.subCategory = (txForm.subCategory === sub) ? '' : sub;
+      const customInp = document.getElementById('txOtherCustomInput');
+      if (customInp) customInp.value = '';
+      renderOtherSubCatBox();
+    }
+
+    function onOtherCustomInput(val) {
+      txForm.subCategory = val.trim();
+      const pillsEl = document.getElementById('txOtherSubPills');
+      if (pillsEl) {
+        pillsEl.querySelectorAll('.ios-pill').forEach(b => {
+          b.classList.remove('active-solid');
+          b.classList.add('inactive');
+        });
       }
     }
 
@@ -2935,7 +2978,9 @@
       const amount = Number(document.getElementById('txAmount').value);
       const accountId = document.getElementById('txAccount').value;
       const dateStr = document.getElementById('txDate').value || todayISO();
-      const note = document.getElementById('txNote').value.trim();
+      const rawNote = document.getElementById('txNote').value.trim();
+      const subCat = (txForm.type === 'expense' && txForm.category === 'Diğer') ? (txForm.subCategory || '').trim() : '';
+      const note = rawNote || subCat;
 
       if (!amount || amount <= 0) { showToast('Geçerli bir tutar girin'); return; }
 
@@ -3024,6 +3069,7 @@
             amount: i === instCount - 1 ? Number((amount - perInst * (instCount - 1)).toFixed(2)) : perInst,
             accountId,
             category: txForm.category,
+            subCategory: subCat,
             date: (i === 0 && shift === 0) ? dateStr : iso,
             note,
             vatRate: txForm.type === 'expense' ? txForm.vatRate : 0,
@@ -3031,6 +3077,14 @@
             installmentTotal: instCount,
             createdAt: Date.now() + i
           });
+        }
+      }
+
+      if (txForm.fromTaskId) {
+        const task = (state.tasks || []).find(t => t.id === txForm.fromTaskId);
+        if (task) {
+          task.done = true;
+          task.completedDate = todayISO();
         }
       }
 
@@ -3446,8 +3500,131 @@
     }
 
     /* ============================================================
-       RENDER: PLAN & ANALİZ (6 AYLIK SABİT YÜK, TALİMATLAR + GRAFİKLER)
+       RENDER: PLAN & ANALİZ (ÖDEME GÖREVLERİ, 6 AYLIK SABİT YÜK, TALİMATLAR + GRAFİKLER)
        ============================================================ */
+    function renderPaymentTasks() {
+      const el = document.getElementById('paymentTasksContainer');
+      if (!el) return;
+      const tasks = (state.tasks || []).slice().sort((a, b) => Number(a.done) - Number(b.done) || (a.dueDate || '9999').localeCompare(b.dueDate || '9999'));
+
+      if (tasks.length === 0) {
+        el.innerHTML = `
+          <div class="empty-card" style="padding:18px;">
+            <div class="empty-title" style="font-size:15px;">Henüz ödeme görevi veya not yok</div>
+            <div class="empty-desc" style="margin-bottom:12px;">"Araç sigortasını yenile", "Aidat yatırılacak" gibi yapılacak ödeme görevlerini ekle, tamamlandığında tek dokunuşla gider işle.</div>
+            <button class="ios-btn ios-btn-secondary ios-btn-sm" onclick="openTaskSheet()">+ İlk Görevi Ekle</button>
+          </div>
+        `;
+        return;
+      }
+
+      const rows = tasks.map(t => {
+        const checkBtnStyle = t.done
+          ? 'background:var(--income); color:#FFFFFF; border:none;'
+          : 'background:transparent; color:transparent; border:1.8px solid var(--border-strong);';
+        const titleStyle = t.done
+          ? 'text-decoration:line-through; color:var(--text-secondary);'
+          : 'color:var(--text-primary);';
+        const metaParts = [];
+        if (t.dueDate) metaParts.push(`Son Tarih: ${fmtDateTR(t.dueDate)}`);
+        if (t.note) metaParts.push(escapeHtml(t.note));
+
+        return `
+          <div class="ios-row" style="align-items:flex-start;">
+            <div class="tx-left" style="align-items:flex-start;">
+              <button type="button" onclick="togglePaymentTask('${t.id}')" aria-label="Tamamlandı" style="width:24px;height:24px;border-radius:8px;margin-top:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;${checkBtnStyle}">
+                ${ICONS.check}
+              </button>
+              <div class="tx-info">
+                <div class="tx-title" style="${titleStyle}">${escapeHtml(t.title)}</div>
+                ${metaParts.length ? `<div class="tx-meta">${metaParts.join(' • ')}</div>` : ''}
+                ${!t.done ? `
+                  <div style="margin-top:7px;">
+                    <button type="button" class="ios-pill" style="padding:4px 10px;font-size:11px;" onclick="convertTaskToExpense('${t.id}')">Gider Olarak İşle</button>
+                  </div>
+                ` : `<div style="margin-top:4px;"><span class="ios-badge badge-green">Tamamlandı</span></div>`}
+              </div>
+            </div>
+            <div class="tx-right">
+              ${Number(t.amount) > 0 ? `<span class="tx-amount nums" style="font-size:14px;color:${t.done ? 'var(--text-secondary)' : 'var(--warning)'};">${fmtMoney(t.amount)}</span>` : ''}
+              <button class="del-icon-btn" onclick="deletePaymentTask('${t.id}')" aria-label="Sil">${ICONS.trash}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = `<div class="ios-group">${rows}</div>`;
+    }
+
+    function openTaskSheet() {
+      openSheet('Ödeme Görevi / Not Ekle', `
+        <div class="form-group">
+          <label class="form-label">Görev / Hatırlatma Başlığı</label>
+          <input type="text" id="taskTitle" class="ios-input" placeholder="Örn: Araç sigortasını yenile, Aidat yatır" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Tahmini Tutar (Opsiyonel ₺)</label>
+            <input type="number" step="0.01" id="taskAmount" class="ios-input nums" placeholder="0,00" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hedef Tarih (Opsiyonel)</label>
+            <input type="date" id="taskDueDate" class="ios-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Not (Opsiyonel)</label>
+          <input type="text" id="taskNote" class="ios-input" placeholder="Kısa açıklama veya IBAN / detay" />
+        </div>
+        <button type="button" class="ios-btn ios-btn-primary ios-btn-full" onclick="savePaymentTask()">Görevi Kaydet</button>
+      `);
+    }
+
+    function savePaymentTask() {
+      const title = document.getElementById('taskTitle')?.value.trim();
+      if (!title) { showToast('Görev başlığı girin'); return; }
+      if (!state.tasks) state.tasks = [];
+      state.tasks.push({
+        id: uid(),
+        title,
+        amount: Number(document.getElementById('taskAmount')?.value) || 0,
+        dueDate: document.getElementById('taskDueDate')?.value || '',
+        note: document.getElementById('taskNote')?.value.trim() || '',
+        done: false,
+        createdAt: Date.now()
+      });
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast('Ödeme görevi eklendi');
+    }
+
+    function togglePaymentTask(id) {
+      const t = (state.tasks || []).find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      saveState();
+      renderAll();
+    }
+
+    function convertTaskToExpense(id) {
+      const t = (state.tasks || []).find(x => x.id === id);
+      if (!t) return;
+      openTxSheet({
+        amount: Number(t.amount) || '',
+        note: t.title,
+        category: 'Fatura',
+        taskId: t.id
+      });
+    }
+
+    function deletePaymentTask(id) {
+      state.tasks = (state.tasks || []).filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Görev silindi');
+    }
+
     function renderFixedLoadProjection() {
       const cardEl = document.getElementById('fixedLoadChartCard');
       if (!cardEl) return;
@@ -3536,6 +3713,7 @@
     }
 
     function renderAnalytics() {
+      renderPaymentTasks();
       renderFixedLoadProjection();
       const subEl = document.getElementById('subsListContainer');
       const cancelledEl = document.getElementById('cancelledSubsSection');
@@ -3626,8 +3804,8 @@
             const pastTxs = state.transactions.filter(t => t.subscriptionId === s.id || (t.note && t.note.startsWith(s.name + ' (')));
             const totalSpent = pastTxs.reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
             return `
-              <div class="ios-card" style="padding:14px; opacity:0.86;">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div class="ios-card" style="padding:14px; opacity:0.88;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                   <div>
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                       <span style="font-size:15px; font-weight:600; color:var(--text-primary);">${escapeHtml(s.name)}</span>
@@ -3640,8 +3818,12 @@
                       Son Aylık Tutar: <strong class="nums">${fmtMoney(s.amount)}</strong>${pastTxs.length > 0 ? ` • Kayıtlı Geçmiş Ödeme: <strong class="nums">${fmtMoney(totalSpent)}</strong> (${pastTxs.length} ay)` : ''}
                     </div>
                   </div>
+                  <button class="del-icon-btn" onclick="confirmDeleteCancelledSub('${s.id}')" aria-label="Kaydı Sil" title="Eski Abonelik Kaydını Sil">${ICONS.trash}</button>
                 </div>
-                <button class="ios-btn ios-btn-secondary ios-btn-sm ios-btn-full" style="margin-top:10px; color:var(--accent);" onclick="reactivateSub('${s.id}')">Yeniden Başlat</button>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+                  <button class="ios-btn ios-btn-secondary ios-btn-sm" style="color:var(--accent);" onclick="reactivateSub('${s.id}')">Yeniden Başlat</button>
+                  <button class="ios-btn ios-btn-danger ios-btn-sm" onclick="confirmDeleteCancelledSub('${s.id}')">Kaydı Sil</button>
+                </div>
               </div>
             `;
           }).join('');
@@ -3941,6 +4123,28 @@
       showToast(`${s.name} yeniden başlatıldı`);
     }
 
+    function confirmDeleteCancelledSub(id) {
+      const s = state.subscriptions.find(x => x.id === id);
+      if (!s) return;
+      openSheet('Eski Abonelik Kaydını Sil', `
+        <p style="font-size:14px; color:var(--text-secondary); line-height:1.5; margin-bottom:16px;">
+          <strong>${escapeHtml(s.name)}</strong> kaydı eski abonelikler listesinden kalıcı olarak silinecek. Geçmiş harcama işlemleriniz ise <strong>İşlemler</strong> geçmişinde korunmaya devam edecektir.
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button class="ios-btn ios-btn-secondary" onclick="closeSheet()">Vazgeç</button>
+          <button class="ios-btn ios-btn-danger" onclick="deleteCancelledSub('${id}')">Kalıcı Olarak Sil</button>
+        </div>
+      `);
+    }
+
+    function deleteCancelledSub(id) {
+      state.subscriptions = (state.subscriptions || []).filter(x => x.id !== id);
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast('Eski abonelik kaydı silindi');
+    }
+
     function openSubPriceSheet(id) {
       const s = state.subscriptions.find(x => x.id === id);
       if (!s) return;
@@ -3948,10 +4152,11 @@
       const curPrice = getSubEffectivePrice(s, curYM);
       const now = new Date();
       const monthOptions = [];
+
       for (let i = 1; i <= 12; i++) {
         const dt = new Date(now.getFullYear(), now.getMonth() + i, 1);
         const ym = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
-        monthOptions.push(`<option value="${ym}">${fmtYMTR(ym)} (${i === 1 ? 'Önümüzdeki Ay' : i + ' ay sonra'})</option>`);
+        monthOptions.push(`<option value="${ym}">${fmtYMTR(ym)}</option>`);
       }
 
       const futureChanges = (s.priceChanges || []).filter(pc => pc.effectiveYM > curYM);
