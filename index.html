@@ -541,6 +541,75 @@
       text-overflow: ellipsis;
     }
 
+    .hero-safe-bar {
+      position: relative;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-safe-val {
+      font-weight: 700;
+      color: #30D158;
+      white-space: nowrap;
+    }
+
+    .hero-safe-val.danger {
+      color: #FF453A;
+    }
+
+    /* Quick Expense Template Chips */
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      box-shadow: var(--liquid-rim), 0 4px 14px rgba(0, 0, 0, 0.05);
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quick-chip:active {
+      transform: scale(0.94);
+    }
+
+    .quick-chip-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .quick-chip-amt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--expense);
+    }
+
     /* ============================================================
        LIQUID GLASS GROUPED CARDS & SECTIONS
        ============================================================ */
@@ -1349,6 +1418,9 @@
         <div class="header-subtitle" id="headerCycle">Bütçe Dönemi</div>
       </div>
       <div class="header-actions">
+        <button class="ios-circle-btn" id="privacyToggleBtn" onclick="togglePrivacyMode()" aria-label="Bakiyeleri Gizle / Göster" title="Gizlilik Modu">
+          <!-- Icon injected by JS -->
+        </button>
         <button class="ios-circle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Tema Değiştir" title="Açık / Koyu Mod">
           <!-- Icon injected by JS -->
         </button>
@@ -1396,8 +1468,10 @@
               <div class="hero-stat-val nums" id="kpiRemaining">0,00 ₺</div>
             </div>
           </div>
+          <div class="hero-safe-bar" id="heroSafeBar"></div>
         </div>
 
+        <div id="dashQuickTemplatesContainer"></div>
         <div id="dashAccountsContainer"></div>
         <div id="dashUpcomingRecurringContainer"></div>
 
@@ -1438,6 +1512,11 @@
       <!-- TAB 4: PLAN & ANALİZ -->
       <section id="tab-analiz" class="tab-view">
         <div class="sec-head" style="margin-top:0;">
+          <span class="sec-title">Gelecek 6 Ay Sabit Yük Projeksiyonu</span>
+        </div>
+        <div class="ios-card" id="fixedLoadChartCard"></div>
+
+        <div class="sec-head">
           <span class="sec-title">Abonelikler & Talimatlar</span>
           <button class="sec-action" onclick="openSubSheet()">+ Ekle</button>
         </div>
@@ -1503,10 +1582,15 @@
 
     function createEmptyState() {
       return {
-        settings: { salaryDay: 1, userName: '', nameAsked: false, notificationsEnabled: false },
+        settings: { salaryDay: 1, userName: '', nameAsked: false, notificationsEnabled: false, privacyMode: false },
         accounts: [],
         transactions: [],
         recurringRules: [],
+        quickTemplates: [
+          { id: 'qt_1', name: 'Kahve', amount: 140, category: 'Yemek', accountId: '' },
+          { id: 'qt_2', name: 'Ulaşım', amount: 200, category: 'Ulaşım', accountId: '' },
+          { id: 'qt_3', name: 'Öğle Yemeği', amount: 300, category: 'Yemek', accountId: '' }
+        ],
         subscriptions: [],
         assets: [],
         debts: []
@@ -1520,8 +1604,9 @@
         const parsed = JSON.parse(raw);
         const base = createEmptyState();
         Object.assign(base, parsed);
-        base.settings = Object.assign({ salaryDay: 1, userName: '', nameAsked: false, notificationsEnabled: false }, parsed.settings || {});
+        base.settings = Object.assign({ salaryDay: 1, userName: '', nameAsked: false, notificationsEnabled: false, privacyMode: false }, parsed.settings || {});
         base.recurringRules = parsed.recurringRules || [];
+        if (Array.isArray(parsed.quickTemplates)) base.quickTemplates = parsed.quickTemplates;
         return base;
       } catch (e) {
         return memFallback ? JSON.parse(memFallback) : createEmptyState();
@@ -1589,6 +1674,9 @@
       transfer: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
       card: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
       bell: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+      eye: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      eyeOff: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
+      zap: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
       check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
       trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`
     };
@@ -1618,8 +1706,27 @@
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     }
 
-    function fmtMoney(val) {
+    function fmtMoney(val, forceShow = false) {
+      if (!forceShow && typeof state !== 'undefined' && state?.settings?.privacyMode) {
+        return '•••• ₺';
+      }
       return (Number(val) || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+    }
+
+    function updatePrivacyIcon() {
+      const btn = document.getElementById('privacyToggleBtn');
+      if (!btn) return;
+      const hidden = !!(state?.settings?.privacyMode);
+      btn.innerHTML = hidden ? ICONS.eyeOff : ICONS.eye;
+      btn.style.color = hidden ? 'var(--accent)' : 'var(--text-primary)';
+    }
+
+    function togglePrivacyMode() {
+      state.settings.privacyMode = !state.settings.privacyMode;
+      saveState();
+      updatePrivacyIcon();
+      renderAll();
+      showToast(state.settings.privacyMode ? 'Gizlilik modu açıldı (Bakiyeler gizlendi)' : 'Bakiyeler gösteriliyor');
     }
 
     function todayISO() {
@@ -1898,6 +2005,153 @@
     }
 
     /* ============================================================
+       GÜNLÜK GÜVENLİ HARCAMA LİMİTİ & HIZLI ŞABLONLAR
+       ============================================================ */
+    function computeSafeToSpend(period, periodIncome, periodExpense, remaining) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const startDt = new Date(period.startISO + 'T00:00:00');
+      const endDt = new Date(period.endISO + 'T00:00:00');
+
+      if (periodOffset < 0) {
+        return { label: 'Tamamlanan bütçe dönemi', valueText: remaining >= 0 ? `+${fmtMoney(remaining)}` : fmtMoney(remaining), isDanger: remaining < 0 };
+      }
+
+      if (periodOffset > 0) {
+        const totalDays = Math.max(1, Math.round((endDt - startDt) / 86400000) + 1);
+        const daily = Math.max(0, remaining) / totalDays;
+        return { label: `Gelecek dönem (${totalDays} gün)`, valueText: `Günlük: ${fmtMoney(daily)}`, isDanger: remaining < 0 };
+      }
+
+      const daysRemaining = Math.max(1, Math.round((endDt - today) / 86400000) + 1);
+      const daysToSalary = Math.max(1, Math.round((endDt - today) / 86400000) + 1);
+
+      if (periodIncome === 0 && periodExpense === 0) {
+        return { label: `Maaş gününe ${daysToSalary} gün var`, valueText: 'Gelir eklenince hesaplanır', isDanger: false };
+      }
+
+      if (remaining <= 0) {
+        return { label: `Maaş gününe ${daysToSalary} gün var`, valueText: 'Dönem limiti aşıldı', isDanger: true };
+      }
+
+      const dailySafe = remaining / daysRemaining;
+      return {
+        label: `Maaş gününe ${daysToSalary} gün var`,
+        valueText: `Günlük limit: ${fmtMoney(dailySafe)}`,
+        isDanger: false
+      };
+    }
+
+    function triggerQuickTemplate(tplId) {
+      const tpl = (state.quickTemplates || []).find(t => t.id === tplId);
+      if (!tpl) return;
+      if (state.accounts.length === 0) {
+        showToast('Önce en az bir hesap veya kart eklemelisiniz');
+        openAccountSheet();
+        return;
+      }
+      const acc = state.accounts.find(a => a.id === tpl.accountId) || state.accounts[0];
+      state.transactions.push({
+        id: uid(),
+        type: 'expense',
+        amount: Number(tpl.amount),
+        accountId: acc.id,
+        category: tpl.category || 'Diğer',
+        date: todayISO(),
+        note: tpl.name,
+        vatRate: 0,
+        installmentNo: 1,
+        installmentTotal: 1,
+        createdAt: Date.now()
+      });
+      saveState();
+      renderAll();
+      checkDueDateReminders();
+      showToast(`${tpl.name} (-${fmtMoney(tpl.amount, true)}) işlendi`);
+    }
+
+    function openQuickTemplateSheet() {
+      const accOpts = `<option value="">Varsayılan (İlk Hesap)</option>` +
+        state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('');
+      const catOpts = EXPENSE_CATS.map(c => `<option value="${c.id}">${c.id}</option>`).join('');
+      const existingList = (state.quickTemplates || []).map(t => {
+        const meta = getCatMeta('expense', t.category);
+        return `
+          <div class="ios-row" style="padding:10px 12px;">
+            <div class="tx-left">
+              <div class="squircle" style="width:30px;height:30px;border-radius:9px;background:${meta.color};">${meta.icon}</div>
+              <div class="tx-info">
+                <div class="tx-title" style="font-size:14px;">${escapeHtml(t.name)}</div>
+                <div class="tx-meta">${escapeHtml(t.category)} • <span class="nums">${fmtMoney(t.amount, true)}</span></div>
+              </div>
+            </div>
+            <button class="del-icon-btn" onclick="deleteQuickTemplate('${t.id}')">${ICONS.trash}</button>
+          </div>
+        `;
+      }).join('');
+
+      openSheet('Hızlı Harcama Şablonları', `
+        <p style="font-size:13px; color:var(--text-secondary); line-height:1.45; margin-bottom:12px;">
+          Özet ekranından tek dokunuşla gider işlemek için sabit harcama şablonları oluştur.
+        </p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Şablon Adı</label>
+            <input type="text" id="qtName" class="ios-input" placeholder="Örn: Kahve, Akaryakıt" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tutar (₺)</label>
+            <input type="number" step="0.01" id="qtAmount" class="ios-input nums" placeholder="150" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Kategori</label>
+            <select id="qtCategory" class="ios-select">${catOpts}</select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hesap / Kart</label>
+            <select id="qtAccount" class="ios-select">${accOpts}</select>
+          </div>
+        </div>
+
+        <button type="button" class="ios-btn ios-btn-primary ios-btn-full" onclick="saveQuickTemplate()">+ Şablon Ekle</button>
+
+        ${existingList ? `
+          <div class="sec-head" style="margin-top:18px;"><span class="sec-title">Mevcut Şablonlar</span></div>
+          <div class="ios-group" style="margin-bottom:0;">${existingList}</div>
+        ` : ''}
+      `);
+    }
+
+    function saveQuickTemplate() {
+      const name = (document.getElementById('qtName')?.value || '').trim();
+      const amount = Number(document.getElementById('qtAmount')?.value);
+      const category = document.getElementById('qtCategory')?.value || 'Diğer';
+      const accountId = document.getElementById('qtAccount')?.value || '';
+      if (!name || !amount || amount <= 0) {
+        showToast('Şablon adı ve geçerli tutar girin');
+        return;
+      }
+      if (!state.quickTemplates) state.quickTemplates = [];
+      state.quickTemplates.push({ id: 'qt_' + uid(), name, amount, category, accountId });
+      saveState();
+      renderAll();
+      openQuickTemplateSheet();
+      showToast('Hızlı şablon eklendi');
+    }
+
+    function deleteQuickTemplate(id) {
+      state.quickTemplates = (state.quickTemplates || []).filter(t => t.id !== id);
+      saveState();
+      renderAll();
+      openQuickTemplateSheet();
+      showToast('Şablon silindi');
+    }
+
+    /* ============================================================
        TEK TIKLA EKSTRE ÖDEME (ONE-CLICK STATEMENT PAYMENT)
        ============================================================ */
     function openPayCardSheet(cardId) {
@@ -2061,6 +2315,38 @@
       document.getElementById('kpiIncome').textContent = fmtMoney(periodIncome);
       document.getElementById('kpiExpense').textContent = fmtMoney(periodExpense);
       document.getElementById('kpiRemaining').textContent = fmtMoney(remaining);
+
+      const safeInfo = computeSafeToSpend(period, periodIncome, periodExpense, remaining);
+      const safeBarEl = document.getElementById('heroSafeBar');
+      if (safeBarEl) {
+        safeBarEl.innerHTML = `
+          <span>${safeInfo.label}</span>
+          <span class="hero-safe-val nums ${safeInfo.isDanger ? 'danger' : ''}">${safeInfo.valueText}</span>
+        `;
+      }
+
+      // Tek Dokunuşlu Hızlı Harcama Şablonları
+      const qtEl = document.getElementById('dashQuickTemplatesContainer');
+      if (qtEl) {
+        const templates = state.quickTemplates || [];
+        const chipsHtml = templates.map(t => {
+          const meta = getCatMeta('expense', t.category);
+          return `
+            <button type="button" class="quick-chip" onclick="triggerQuickTemplate('${t.id}')">
+              <span class="quick-chip-dot" style="background:${meta.color};">${ICONS.zap}</span>
+              <span>${escapeHtml(t.name)}</span>
+              <span class="quick-chip-amt nums">-${fmtMoney(t.amount)}</span>
+            </button>
+          `;
+        }).join('');
+        qtEl.innerHTML = `
+          <div class="sec-head" style="margin-top:12px;">
+            <span class="sec-title">Tek Dokunuşla Harca</span>
+            <button class="sec-action" onclick="openQuickTemplateSheet()">Düzenle</button>
+          </div>
+          <div class="h-strip">${chipsHtml || `<button type="button" class="quick-chip" onclick="openQuickTemplateSheet()">+ Hızlı Şablon Oluştur</button>`}</div>
+        `;
+      }
 
       // Son Ödeme Günü Uyarı & Tek Tıkla Ödeme Banner'ı
       const dueAlertEl = document.getElementById('dashDueAlertContainer');
@@ -3014,9 +3300,95 @@
     }
 
     /* ============================================================
-       RENDER: PLAN & ANALİZ (TALİMATLAR, ABONELİKLER + SVG CHARTS)
+       RENDER: PLAN & ANALİZ (6 AYLIK SABİT YÜK, TALİMATLAR + GRAFİKLER)
        ============================================================ */
+    function renderFixedLoadProjection() {
+      const cardEl = document.getElementById('fixedLoadChartCard');
+      if (!cardEl) return;
+
+      const now = new Date();
+      const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+      const subMonthlyTotal = (state.subscriptions || []).reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+      const proj = [];
+      let maxTotal = 100;
+      let sixMonthGrandTotal = 0;
+
+      for (let i = 0; i < 6; i++) {
+        const dt = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        const ym = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+        let recurringAmt = 0;
+        let installmentAmt = 0;
+
+        state.transactions.forEach(tx => {
+          if (tx.type === 'expense' && tx.date.startsWith(ym)) {
+            if (tx.isRecurring) recurringAmt += Number(tx.amount);
+            else if (tx.installmentTotal > 1) installmentAmt += Number(tx.amount);
+          }
+        });
+
+        const subsAmt = subMonthlyTotal;
+        const total = recurringAmt + installmentAmt + subsAmt;
+        if (total > maxTotal) maxTotal = total;
+        sixMonthGrandTotal += total;
+
+        proj.push({
+          label: `${months[dt.getMonth()]} ${String(dt.getFullYear()).slice(2)}`,
+          fullLabel: `${months[dt.getMonth()]} ${dt.getFullYear()}`,
+          recurringAmt,
+          installmentAmt,
+          subsAmt,
+          total
+        });
+      }
+
+      if (sixMonthGrandTotal === 0) {
+        cardEl.innerHTML = `<div style="text-align:center; font-size:13px; color:var(--text-secondary); padding:14px 0;">Henüz taksitli harcama, tekrarlayan kira talimatı veya abonelik kaydı yok.</div>`;
+        return;
+      }
+
+      const svgCols = proj.map((p, idx) => {
+        const x = 18 + idx * 52;
+        const hRec = Math.round((p.recurringAmt / maxTotal) * 84);
+        const hInst = Math.round((p.installmentAmt / maxTotal) * 84);
+        const hSub = Math.round((p.subsAmt / maxTotal) * 84);
+        const yRec = 102 - hRec;
+        const yInst = yRec - hInst;
+        const ySub = yInst - hSub;
+        return `
+          <rect x="${x}" y="${yRec}" width="22" height="${hRec}" rx="3" fill="var(--purple)" />
+          <rect x="${x}" y="${yInst}" width="22" height="${hInst}" rx="3" fill="var(--warning)" />
+          <rect x="${x}" y="${ySub}" width="22" height="${hSub}" rx="3" fill="var(--accent)" />
+          <text x="${x + 11}" y="120" text-anchor="middle" font-size="10" fill="var(--text-secondary)">${p.label}</text>
+        `;
+      }).join('');
+
+      const rowsHtml = proj.map(p => `
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; padding:6px 0; border-top:0.5px solid var(--border-subtle);">
+          <span style="font-weight:500; color:var(--text-primary);">${p.fullLabel}</span>
+          <span class="nums" style="font-weight:700; color:var(--expense);">${fmtMoney(p.total)}</span>
+        </div>
+      `).join('');
+
+      cardEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+          <span style="font-size:12px; color:var(--text-secondary);">6 Aylık Toplam Sabit Yük</span>
+          <span class="nums c-expense" style="font-size:16px; font-weight:700;">${fmtMoney(sixMonthGrandTotal)}</span>
+        </div>
+        <svg width="100%" viewBox="0 0 330 130">
+          <line x1="10" y1="102" x2="320" y2="102" stroke="var(--border-subtle)" stroke-width="1" />
+          ${svgCols}
+        </svg>
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px; font-size:11px; color:var(--text-secondary); margin:4px 0 10px;">
+          <span><span style="display:inline-block;width:8px;height:8px;background:var(--purple);border-radius:2px;margin-right:4px;"></span>Tekrarlı / Kira</span>
+          <span><span style="display:inline-block;width:8px;height:8px;background:var(--warning);border-radius:2px;margin-right:4px;"></span>Kart Taksiti</span>
+          <span><span style="display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:2px;margin-right:4px;"></span>Abonelik</span>
+        </div>
+        <div>${rowsHtml}</div>
+      `;
+    }
+
     function renderAnalytics() {
+      renderFixedLoadProjection();
       const subEl = document.getElementById('subsListContainer');
       const activeRules = (state.recurringRules || []).filter(r => r.active);
       const rulesHtml = activeRules.map(r => {
@@ -3107,7 +3479,7 @@
             <svg width="140" height="140" viewBox="0 0 140 140">
               ${circles}
               <text x="70" y="67" text-anchor="middle" font-size="11" fill="var(--text-secondary)" font-weight="500">Toplam</text>
-              <text x="70" y="83" text-anchor="middle" font-size="12" fill="var(--text-primary)" font-weight="700">${Math.round(totalExp).toLocaleString('tr-TR')} ₺</text>
+              <text x="70" y="83" text-anchor="middle" font-size="12" fill="var(--text-primary)" font-weight="700">${state.settings.privacyMode ? '•••• ₺' : Math.round(totalExp).toLocaleString('tr-TR') + ' ₺'}</text>
             </svg>
             <div class="legend-list">${legend}</div>
           </div>
@@ -3411,6 +3783,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      updatePrivacyIcon();
       syncUnlimitedRecurringRules();
       renderAll();
 
