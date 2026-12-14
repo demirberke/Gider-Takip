@@ -35,14 +35,24 @@
       padding: 0;
       -webkit-tap-highlight-color: transparent;
       -webkit-touch-callout: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body, .app-frame, .sticky-header, .main-scroll, .hero-card, .card-box, .sec-head, .tx-info, .wallet-mini {
       -webkit-user-select: none;
       user-select: none;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    button, a, [onclick] {
+      cursor: pointer;
+      touch-action: manipulation;
+      pointer-events: auto;
     }
 
     input, textarea, select {
       -webkit-user-select: text;
       user-select: text;
+      touch-action: manipulation;
     }
 
     html, body {
