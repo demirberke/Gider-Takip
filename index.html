@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Gider Takip — Kişisel Bütçe ve Finans</title>
+  <meta name="theme-color" content="#0B0C10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <!-- Uygulama Logosu (GitHub'a kendi logonu yüklediğinde href="logo.png" yapabilirsin) -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23181B24'/%3E%3Cstop offset='100%25' stop-color='%230B0C10'/%3E%3C/linearGradient%3E%3ClinearGradient id='gd' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3D97E'/%3E%3Cstop offset='55%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%239A771C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='118' fill='url(%23bg)'/%3E%3Crect x='22' y='22' width='468' height='468' rx='102' fill='none' stroke='url(%23gd)' stroke-width='10' stroke-opacity='0.45'/%3E%3Crect x='106' y='142' width='300' height='228' rx='44' fill='none' stroke='url(%23gd)' stroke-width='24'/%3E%3Cpath d='M322 216h84v80h-84a40 40 0 0 1 0-80z' fill='%2313151B' stroke='url(%23gd)' stroke-width='20'/%3E%3Ccircle cx='336' cy='256' r='14' fill='url(%23gd)'/%3E%3Cpath d='M168 308l42-48 34 26 52-64' fill='none' stroke='%2310B981' stroke-width='22' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23181B24'/%3E%3Cstop offset='100%25' stop-color='%230B0C10'/%3E%3C/linearGradient%3E%3ClinearGradient id='gd' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3D97E'/%3E%3Cstop offset='55%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%239A771C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='118' fill='url(%23bg)'/%3E%3Crect x='22' y='22' width='468' height='468' rx='102' fill='none' stroke='url(%23gd)' stroke-width='10' stroke-opacity='0.45'/%3E%3Crect x='106' y='142' width='300' height='228' rx='44' fill='none' stroke='url(%23gd)' stroke-width='24'/%3E%3Cpath d='M322 216h84v80h-84a40 40 0 0 1 0-80z' fill='%2313151B' stroke='url(%23gd)' stroke-width='20'/%3E%3Ccircle cx='336' cy='256' r='14' fill='url(%23gd)'/%3E%3Cpath d='M168 308l42-48 34 26 52-64' fill='none' stroke='%2310B981' stroke-width='22' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-app: #0B0C10;
@@ -843,6 +849,27 @@
     const STORAGE_KEY = 'gider_takip_obsidian_v1';
     const LEGACY_KEYS = ['gider_takip_v1', 'gider_takip_glass_v1', 'gider_takip_pro_v1', 'gider_takip_data'];
 
+    // Varsayılan Uygulama Logosu (SVG)
+    const APP_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <defs>
+        <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#181B24"/>
+          <stop offset="100%" stop-color="#0B0C10"/>
+        </linearGradient>
+        <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F3D97E"/>
+          <stop offset="50%" stop-color="#D4AF37"/>
+          <stop offset="100%" stop-color="#99771A"/>
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="118" fill="url(#logoBg)"/>
+      <rect x="14" y="14" width="484" height="484" rx="106" fill="none" stroke="url(#logoGold)" stroke-width="10" stroke-opacity="0.45"/>
+      <path d="M132 184c0-26 21-48 48-48h152c26 0 48 22 48 48v144c0 26-22 48-48 48H180c-27 0-48-22-48-48V184z" fill="none" stroke="url(#logoGold)" stroke-width="24"/>
+      <path d="M296 226h84v60h-84c-16 0-30-14-30-30s14-30 30-30z" fill="url(#logoGold)"/>
+      <circle cx="302" cy="256" r="9" fill="#0B0C10"/>
+      <path d="M182 136l126-28c14-3 28 7 28 22v6" fill="none" stroke="url(#logoGold)" stroke-width="20" stroke-linecap="round"/>
+    </svg>`;
+
     const MONTHS_TR = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
 
     const BANKS = {
@@ -895,6 +922,7 @@
       return {
         schemaVersion: 2,
         profile: { name: 'Kullanıcı', photo: '' },
+        customAppLogo: '',
         privacy: false,
         activeBook: 'Kişisel Bütçe',
         books: ['Kişisel Bütçe', 'Ev & Ortak', 'Tatil Defteri'],
@@ -2365,10 +2393,25 @@
     }
 
     function openProfileSheet() {
+      const logoPreviewHtml = state.customAppLogo
+        ? `<img src="${state.customAppLogo}" alt="Logo" style="width:54px; height:54px; border-radius:14px; object-fit:cover; border:1px solid var(--gold);" />`
+        : `<div style="width:54px; height:54px; border-radius:14px; overflow:hidden; flex-shrink:0;">${APP_LOGO_SVG}</div>`;
+
       openSheet(`
         <div class="sheet-top">
           <div class="sheet-heading">Profil & Defter Ayarları</div>
           <button type="button" class="circle-x" onclick="closeSheet()">✕</button>
+        </div>
+
+        <div class="card-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            ${logoPreviewHtml}
+            <div>
+              <div style="font-size:13px; font-weight:800; color:var(--gold);">Uygulama Logosu</div>
+              <div style="font-size:11px; color:var(--text-secondary);">Obsidian & Gold Vektör İkon</div>
+            </div>
+          </div>
+          <button type="button" class="mini-pill" style="color:var(--gold); border-color:var(--gold);" onclick="downloadAppLogoPng()">⬇ PNG İndir</button>
         </div>
 
         <div class="field-block">
@@ -2495,7 +2538,53 @@
       showToast('Tüm veriler sıfırlandı.');
     }
 
+    function applyAppIcons() {
+      try {
+        const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(APP_LOGO_SVG);
+        const fav = document.getElementById('appFavicon');
+        if (fav) fav.href = state.customAppLogo || svgUrl;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = function() {
+          ctx.drawImage(img, 0, 0, 512, 512);
+          const pngUrl = canvas.toDataURL('image/png');
+          const appleIcon = document.getElementById('appleTouchIcon');
+          if (appleIcon) appleIcon.href = pngUrl;
+        };
+        img.src = state.customAppLogo || svgUrl;
+      } catch (e) {}
+    }
+
+    function downloadAppLogoPng() {
+      try {
+        const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(APP_LOGO_SVG);
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = function() {
+          ctx.drawImage(img, 0, 0, 512, 512);
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = 'logo.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('logo.png (512x512) indirildi.');
+        };
+        img.src = svgUrl;
+      } catch (e) {
+        showToast('Logo indirilemedi.');
+      }
+    }
+
     window.onload = function() {
+      applyAppIcons();
       renderAll();
     };
   </script>
