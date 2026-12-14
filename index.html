@@ -710,17 +710,6 @@
       color: var(--gold);
     }
 
-    .mini-pill {
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     /* Takvim Izgarası */
     .cal-grid {
       display: grid;
@@ -1275,7 +1264,8 @@
       const debts = state.accounts.filter(a => a.type === 'credit').reduce((s, a) => s + Number(a.debt || 0), 0);
       const netWorth = assets - debts;
 
-      const upcomingCards = state.accounts.filter(a => a.type === 'credit' && Number(a.debt || 0) > 0 && !a.paidThisMonth);
+      const ymKey = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+      const upcomingCards = state.accounts.filter(a => a.type === 'credit' && Number(a.debt || 0) > 0 && !(a.paidMonths || []).includes(ymKey));
 
       let html = `
         <div class="hero-card">
@@ -1966,7 +1956,7 @@
           balance,
           cutoffDay,
           dueOffset,
-          paidThisMonth: false
+          paidMonths: []
         });
       }
 
@@ -2040,7 +2030,9 @@
           note: ''
         });
       }
-      card.paidThisMonth = true;
+      const ymKey = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+      if (!Array.isArray(card.paidMonths)) card.paidMonths = [];
+      if (!card.paidMonths.includes(ymKey)) card.paidMonths.push(ymKey);
       saveState();
       closeSheet();
       renderAll();
@@ -2290,10 +2282,36 @@
           ${state.books.map(b => `<button type="button" class="chip-btn ${state.activeBook === b ? 'active' : ''}" onclick="state.activeBook='${escapeHtml(b)}'; saveState(); closeSheet(); renderAll();">${escapeHtml(b)}</button>`).join('')}
         </div>
 
+        <div class="sec-head"><span>ÇÖP KUTUSU</span><span class="badge-pill">${(state.trash || []).length} kayıt</span></div>
+        ${(state.trash || []).length === 0 ? '<div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Silinen işlem bulunmuyor.</div>' : state.trash.slice(0, 8).map(tr => `
+          <div class="card-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 12px;">
+            <div>
+              <div style="font-size:12.5px; font-weight:700;">${escapeHtml(tr.title)}</div>
+              <div style="font-size:11px; color:var(--text-muted);">${tr.date} • ${fmtMoney(tr.amount)}</div>
+            </div>
+            <button type="button" class="mini-pill" style="color:var(--emerald); border-color:rgba(16,185,129,0.35);" onclick="restoreFromTrash('${tr.id}')">↩ Geri Al</button>
+          </div>
+        `).join('')}
+
         <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
           <button type="button" class="btn-solid" style="background:rgba(239,68,68,0.14); color:#FCA5A5; border:1px solid rgba(239,68,68,0.35);" onclick="resetAllData()">Tüm Verileri Sıfırla (0,00 ₺)</button>
         </div>
       `);
+    }
+
+    function restoreFromTrash(id) {
+      const idx = (state.trash || []).findIndex(t => t.id === id);
+      if (idx === -1) return;
+      const [item] = state.trash.splice(idx, 1);
+      delete item.deletedAt;
+      if (!isFutureTransaction(item.date, item.pending)) {
+        applyTransactionBalance(item, false);
+      }
+      state.transactions.push(item);
+      saveState();
+      openProfileSheet();
+      renderAll();
+      showToast('İşlem çöp kutusundan geri yüklendi.');
     }
 
     function saveProfileName() {
