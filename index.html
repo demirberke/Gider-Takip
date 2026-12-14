@@ -8,6 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Gider Takip" />
   <title>Gider Takip — Kişisel Bütçe ve Finans</title>
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="theme-color" content="#000000">
   <style>
     /* ============================================================
        iOS 18 DESIGN TOKENS (LIGHT & OLED DARK MODE)
@@ -2423,5 +2426,10 @@
       renderAll();
     });
   </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 </body>
 </html>
