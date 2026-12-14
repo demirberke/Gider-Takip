@@ -93,7 +93,6 @@
       border-right: 1px solid var(--border);
     }
 
-    /* Sabit Üst Başlık */
     .sticky-header {
       position: sticky;
       top: 0;
@@ -225,14 +224,12 @@
       color: var(--text-primary);
     }
 
-    /* Kaydırılabilir İçerik Alanı */
     .main-scroll {
       flex: 1;
       overflow-y: auto;
       padding: 14px 16px 104px;
     }
 
-    /* Kartlar ve Paneller */
     .hero-card {
       background: linear-gradient(145deg, #181B24 0%, #101218 100%);
       border: 1px solid rgba(212, 175, 55, 0.25);
@@ -317,7 +314,6 @@
       margin-bottom: 10px;
     }
 
-    /* Yatay Cüzdan Şeridi */
     .wallet-strip {
       display: flex;
       gap: 10px;
@@ -366,7 +362,6 @@
       margin-top: 2px;
     }
 
-    /* İşlem Satırları */
     .tx-row {
       display: flex;
       align-items: center;
@@ -434,7 +429,6 @@
       font-weight: 800;
     }
 
-    /* Alt Navigasyon */
     .bottom-nav {
       position: absolute;
       bottom: 0;
@@ -514,7 +508,6 @@
       transform: scale(0.94);
     }
 
-    /* Bottom Sheet & Form Bileşenleri */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -704,7 +697,6 @@
       color: var(--gold);
     }
 
-    /* Takvim Izgarası */
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -774,7 +766,6 @@
       background: rgba(255, 255, 255, 0.14);
     }
 
-    /* Toast Bildirim */
     .toast-box {
       position: fixed;
       top: 16px;
@@ -850,7 +841,6 @@
     const STORAGE_KEY = 'gider_takip_obsidian_v1';
     const LEGACY_KEYS = ['gider_takip_v1', 'gider_takip_glass_v1', 'gider_takip_pro_v1', 'gider_takip_data'];
 
-    // Varsayılan Uygulama Logosu (SVG)
     const APP_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
       <defs>
         <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
@@ -903,12 +893,12 @@
     const OTHER_SUBS = ['Aidat Ödemesi', 'Yakıt Ödemesi', 'Vergi / Ceza', 'Bakım / Tamir', 'Hediye / Bağış'];
 
     const SUB_PRESETS = [
-      { name: 'YouTube Premium', price: 79.99, info: 'Bireysel 79,99 ₺ • Aile 159,99 ₺' },
-      { name: 'Spotify Premium', price: 59.99, info: 'Bireysel 59,99 ₺ • Duo 79,99 ₺' },
-      { name: 'Netflix', price: 149.99, info: 'Temel 149,99 ₺ • Standart 229,99 ₺' },
-      { name: 'iCloud+', price: 24.99, info: '50 GB 24,99 ₺ • 200 GB 79,99 ₺' },
-      { name: 'Amazon Prime', price: 39.00, info: 'Aylık Sabit 39,00 ₺' },
-      { name: 'Disney+', price: 134.99, info: 'Aylık Standart 134,99 ₺' }
+      { name: 'YouTube Premium', price: 79.99 },
+      { name: 'Spotify Premium', price: 59.99 },
+      { name: 'Netflix', price: 149.99 },
+      { name: 'iCloud+', price: 24.99 },
+      { name: 'Amazon Prime', price: 39.00 },
+      { name: 'Disney+', price: 134.99 }
     ];
 
     function getTodayIso() {
@@ -923,7 +913,6 @@
       return {
         schemaVersion: 2,
         profile: { name: 'Kullanıcı', photo: '' },
-        customAppLogo: '',
         privacy: false,
         activeBook: 'Kişisel Bütçe',
         books: ['Kişisel Bütçe', 'Ev & Ortak', 'Tatil Defteri'],
@@ -1154,6 +1143,37 @@
         });
     }
 
+    function getSubMonthStatus(sub, year, monthIdx) {
+      if (sub.active === false) return { activeInMonth: false, label: 'İptal Edildi' };
+      const targetYm = year * 12 + monthIdx;
+      const startParts = (sub.startDate || getTodayIso()).split('-');
+      const startYm = (Number(startParts[0]) || year) * 12 + ((Number(startParts[1]) || (monthIdx + 1)) - 1);
+
+      if (targetYm < startYm) {
+        return { activeInMonth: false, label: `${sub.startDate} tarihinde başlayacak` };
+      }
+
+      if (sub.endType === 'date' && sub.endDate) {
+        const endParts = sub.endDate.split('-');
+        const endYm = (Number(endParts[0]) || year) * 12 + ((Number(endParts[1]) || 12) - 1);
+        if (targetYm > endYm) {
+          return { activeInMonth: false, label: `Sona erdi (${sub.endDate})` };
+        }
+        return { activeInMonth: true, label: `Bitiş: ${sub.endDate}` };
+      }
+
+      if (sub.endType === 'months' && Number(sub.totalMonths) > 0) {
+        const total = Number(sub.totalMonths);
+        const passed = targetYm - startYm + 1;
+        if (passed > total) {
+          return { activeInMonth: false, label: `${total} aylık plan tamamlandı` };
+        }
+        return { activeInMonth: true, label: `${passed}/${total}. ay (${total - passed} ay kaldı)` };
+      }
+
+      return { activeInMonth: true, label: 'Süresiz devam ediyor' };
+    }
+
     function renderOverview() {
       const mKey = getActiveMonthKey();
       const bookTx = state.transactions.filter(t => (t.book || 'Kişisel Bütçe') === state.activeBook);
@@ -1179,11 +1199,11 @@
           <div class="hero-stats">
             <div class="stat-box">
               <small>Dönem Geliri</small>
-              <strong style="color:var(--emerald);">+${fmtMoney(monthInc)}</strong>
+              <strong style="color:var(--emerald);">${monthInc > 0 ? '+' : ''}${fmtMoney(monthInc)}</strong>
             </div>
             <div class="stat-box">
               <small>Dönem Gideri</small>
-              <strong style="color:var(--rose);">-${fmtMoney(monthExp)}</strong>
+              <strong style="color:var(--rose);">${monthExp > 0 ? '-' : ''}${fmtMoney(monthExp)}</strong>
             </div>
             <div class="stat-box">
               <small>Kart Borcu</small>
@@ -1370,31 +1390,35 @@
         }).join('')}
 
         <div class="sec-head">
-          <span>ABONELİKLER (${state.subscriptions.length})</span>
-          <button type="button" class="mini-pill" onclick="openSubscriptionSheet()">+ Abonelik</button>
+          <span>DÜZENLİ ÖDEMELER & ABONELİKLER (${state.subscriptions.length})</span>
+          <button type="button" class="mini-pill" onclick="openSubscriptionSheet()">+ Düzenli Ödeme</button>
         </div>
 
         <div class="card-box">
           ${state.subscriptions.length === 0 ? `
-            <div style="font-size:12px; color:var(--text-muted);">Kayıtlı düzenli abonelik bulunmuyor.</div>
-          ` : state.subscriptions.map(sub => `
-            <div class="tx-row">
-              <div class="tx-left">
-                <div class="tx-ico">🔁</div>
-                <div class="tx-info">
-                  <div class="tx-title">${escapeHtml(sub.name)}</div>
-                  <div class="tx-sub">Her ayın ${sub.billingDay || 1}. günü • ${sub.active === false ? 'İptal Edildi' : 'Aktif'}</div>
+            <div style="font-size:12px; color:var(--text-muted);">Kayıtlı kira, aidat veya abonelik bulunmuyor.</div>
+          ` : state.subscriptions.map(sub => {
+            const subStatus = getSubMonthStatus(sub, viewYear, viewMonth);
+            return `
+              <div class="tx-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <div class="tx-left">
+                    <div class="tx-ico">${sub.kind === 'rent' ? '🏠' : (sub.kind === 'dues' ? '🏢' : '🔁')}</div>
+                    <div class="tx-info">
+                      <div class="tx-title">${escapeHtml(sub.name)}</div>
+                      <div class="tx-sub">Her ayın ${sub.billingDay || 1}. günü • ${subStatus.label}</div>
+                    </div>
+                  </div>
+                  <div class="tx-amount">${fmtMoney(sub.amount)}</div>
+                </div>
+                <div style="display:flex; gap:6px; justify-content:flex-end;">
+                  <button type="button" class="mini-pill" style="padding:4px 8px; font-size:10.5px;" onclick="openSubscriptionSheet('${sub.id}')">✎ Bitiş / Düzenle</button>
+                  <button type="button" class="mini-pill" style="padding:4px 8px; font-size:10.5px;" onclick="toggleSubStatus('${sub.id}')">${sub.active === false ? 'Yeniden Başlat' : 'Durdur / İptal'}</button>
+                  <button type="button" class="mini-pill" style="padding:4px 8px; font-size:10.5px; color:#FCA5A5;" onclick="deleteSub('${sub.id}')">Sil</button>
                 </div>
               </div>
-              <div class="tx-right">
-                <div class="tx-amount">${fmtMoney(sub.amount)}</div>
-                <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:4px;">
-                  <button type="button" class="mini-pill" style="padding:3px 7px; font-size:10px;" onclick="toggleSubStatus('${sub.id}')">${sub.active === false ? 'Aktifleştir' : 'İptal Et'}</button>
-                  <button type="button" class="mini-pill" style="padding:3px 7px; font-size:10px; color:#FCA5A5;" onclick="deleteSub('${sub.id}')">Sil</button>
-                </div>
-              </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }
@@ -1406,7 +1430,7 @@
       const mKey = getActiveMonthKey();
 
       const monthTx = state.transactions.filter(t => (t.book || 'Kişisel Bütçe') === state.activeBook && t.date.startsWith(mKey));
-      const activeSubs = state.subscriptions.filter(s => s.active !== false);
+      const activeSubs = state.subscriptions.filter(s => getSubMonthStatus(s, viewYear, viewMonth).activeInMonth);
 
       let cellsHtml = '';
       for (let i = 0; i < startOffset; i++) {
@@ -1440,7 +1464,7 @@
         <div class="card-box">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span style="font-size:12px; font-weight:800;">GELİR & GİDER TAKVİMİ</span>
-            <span style="font-size:10.5px; color:var(--text-secondary);">🟢 Gelir &nbsp; 🔴 Gider/Abone</span>
+            <span style="font-size:10.5px; color:var(--text-secondary);">🟢 Gelir &nbsp; 🔴 Gider/Düzenli</span>
           </div>
           <div class="cal-grid">
             <div class="cal-day-name">PZT</div>
@@ -1464,15 +1488,15 @@
 
         <div class="card-box">
           ${selTx.length === 0 && selSubs.length === 0 ? `
-            <div style="font-size:12px; color:var(--text-muted);">Bu tarihte kayıtlı işlem veya abonelik bulunmuyor.</div>
+            <div style="font-size:12px; color:var(--text-muted);">Bu tarihte kayıtlı işlem veya düzenli ödeme bulunmuyor.</div>
           ` : `
             ${selSubs.map(s => `
               <div class="tx-row">
                 <div class="tx-left">
-                  <div class="tx-ico">🔁</div>
+                  <div class="tx-ico">${s.kind === 'rent' ? '🏠' : (s.kind === 'dues' ? '🏢' : '🔁')}</div>
                   <div class="tx-info">
-                    <div class="tx-title">${escapeHtml(s.name)} (Abonelik)</div>
-                    <div class="tx-sub">Otomatik tekrarlayan ödeme</div>
+                    <div class="tx-title">${escapeHtml(s.name)}</div>
+                    <div class="tx-sub">${getSubMonthStatus(s, viewYear, viewMonth).label}</div>
                   </div>
                 </div>
                 <div class="tx-amount" style="color:var(--rose);">-${fmtMoney(s.amount)}</div>
@@ -1797,8 +1821,26 @@
             </div>
           </div>
           <div class="card-box" style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px;">
-            <span style="font-size:12.5px; font-weight:700;">Aylık Abonelik Olarak da Kaydet</span>
-            <input type="checkbox" id="wizIsSubCheck" ${wiz.isSub ? 'checked' : ''} style="width:18px; height:18px;" />
+            <span style="font-size:12.5px; font-weight:700;">Aylık Düzenli Ödeme / Abonelik Yap</span>
+            <input type="checkbox" id="wizIsSubCheck" ${wiz.isSub ? 'checked' : ''} onchange="document.getElementById('wizSubOptions').style.display=this.checked?'block':'none'" style="width:18px; height:18px;" />
+          </div>
+          <div id="wizSubOptions" style="display:${wiz.isSub ? 'block' : 'none'}; background:var(--bg-elevated); border:1px solid var(--border-strong); border-radius:14px; padding:12px; margin-bottom:10px;">
+            <div class="field-block" style="margin-bottom:8px;">
+              <label class="field-label">Ne Zaman Sona Ersin / İptal Olsun?</label>
+              <select id="wizSubEndType" class="field-select" onchange="toggleWizSubEndFields()">
+                <option value="forever">Süresiz (Ben iptal edene kadar devam etsin)</option>
+                <option value="months">Belirli Ay / Taksit Sayısı Kadar</option>
+                <option value="date">Belirli Bir Tarihte Bitsin</option>
+              </select>
+            </div>
+            <div id="wizSubMonthsBox" style="display:none;">
+              <label class="field-label">Toplam Kaç Ay Ödenecek?</label>
+              <input type="number" id="wizSubMonths" class="field-input" min="1" max="120" value="12" placeholder="Örn: 12" />
+            </div>
+            <div id="wizSubDateBox" style="display:none;">
+              <label class="field-label">Bitiş / İptal Tarihi</label>
+              <input type="date" id="wizSubEndDate" class="field-input" />
+            </div>
           </div>
           <div class="grid-2" style="margin-top:10px;">
             <button type="button" class="btn-solid btn-dark" onclick="wiz.step=2; renderWizardSheet();">‹ Geri</button>
@@ -1806,6 +1848,12 @@
           </div>
         `);
       }
+    }
+
+    function toggleWizSubEndFields() {
+      const val = document.getElementById('wizSubEndType')?.value;
+      document.getElementById('wizSubMonthsBox').style.display = val === 'months' ? 'block' : 'none';
+      document.getElementById('wizSubDateBox').style.display = val === 'date' ? 'block' : 'none';
     }
 
     function selectWizardCat(catId) {
@@ -1856,11 +1904,20 @@
 
       if (isSub) {
         const dayNum = Number(date.split('-')[2]) || 1;
+        const endType = document.getElementById('wizSubEndType')?.value || 'forever';
+        const totalMonths = Number(document.getElementById('wizSubMonths')?.value) || 12;
+        const endDate = document.getElementById('wizSubEndDate')?.value || '';
+        const kindMap = wiz.category === 'ev' ? 'rent' : (wiz.subCategory === 'Aidat Ödemesi' ? 'dues' : 'sub');
         state.subscriptions.push({
           id: 'sub_' + Date.now(),
           name: title,
+          kind: kindMap,
           amount,
           billingDay: dayNum,
+          startDate: date,
+          endType,
+          totalMonths,
+          endDate,
           active: true
         });
       }
@@ -2024,11 +2081,11 @@
           <div class="grid-2">
             <div class="field-block">
               <label class="field-label">Toplam Limit (₺)</label>
-              <input type="text" id="accLimit" class="field-input" inputmode="decimal" value="${existing ? Number(existing.limit || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : ''}" placeholder="50.000,00" oninput="formatInputThousands(this)" />
+              <input type="text" id="accLimit" class="field-input" inputmode="decimal" value="${existing && existing.limit ? Number(existing.limit).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : ''}" placeholder="50.000,00" oninput="formatInputThousands(this)" />
             </div>
             <div class="field-block">
               <label class="field-label">Güncel Borç (₺)</label>
-              <input type="text" id="accDebt" class="field-input" inputmode="decimal" value="${existing ? Number(existing.debt || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : '0,00'}" oninput="formatInputThousands(this)" />
+              <input type="text" id="accDebt" class="field-input" inputmode="decimal" value="${existing && existing.debt ? Number(existing.debt).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : ''}" placeholder="0,00" oninput="formatInputThousands(this)" />
             </div>
           </div>
           <div class="grid-2">
@@ -2050,7 +2107,7 @@
         <div id="debitFields" style="display:${kind !== 'credit' ? 'block' : 'none'};">
           <div class="field-block">
             <label class="field-label">Mevcut Bakiye (₺)</label>
-            <input type="text" id="accBalance" class="field-input" inputmode="decimal" value="${existing ? Number(existing.balance || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : '0,00'}" oninput="formatInputThousands(this)" />
+            <input type="text" id="accBalance" class="field-input" inputmode="decimal" value="${existing && existing.balance ? Number(existing.balance).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : ''}" placeholder="0,00" oninput="formatInputThousands(this)" />
           </div>
         </div>
 
@@ -2251,48 +2308,120 @@
       openRemindersSheet();
     }
 
-    function openSubscriptionSheet() {
+    function openSubscriptionSheet(editId = '') {
+      const existing = editId ? state.subscriptions.find(s => s.id === editId) : null;
       let dayOpts = '';
-      for (let i = 1; i <= 31; i++) dayOpts += `<option value="${i}">Her ayın ${i}. günü</option>`;
+      for (let i = 1; i <= 31; i++) {
+        dayOpts += `<option value="${i}" ${(existing?.billingDay || 1) == i ? 'selected' : ''}>Her ayın ${i}. günü</option>`;
+      }
+      const endType = existing?.endType || 'forever';
+      const kind = existing?.kind || 'rent';
+
       openSheet(`
         <div class="sheet-top">
-          <div class="sheet-heading">Yeni Abonelik Ekle</div>
+          <div class="sheet-heading">${existing ? 'Düzenli Ödemeyi Düzenle' : 'Yeni Düzenli Ödeme / Abonelik'}</div>
           <button type="button" class="circle-x" onclick="closeSheet()">✕</button>
         </div>
-        <div class="pill-row">
-          ${SUB_PRESETS.map(p => `<button type="button" class="chip-btn" onclick="document.getElementById('subName').value='${p.name}'; document.getElementById('subAmt').value='${Number(p.price).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}';">${p.name}</button>`).join('')}
-        </div>
-        <div class="field-block">
-          <label class="field-label">Abonelik Adı</label>
-          <input type="text" id="subName" class="field-input" placeholder="Örn: YouTube Premium" />
-        </div>
+        ${!existing ? `
+          <div class="pill-row">
+            <button type="button" class="chip-btn" onclick="document.getElementById('subKind').value='rent'; document.getElementById('subName').value='Ev Kirası';">🏠 Kira</button>
+            <button type="button" class="chip-btn" onclick="document.getElementById('subKind').value='dues'; document.getElementById('subName').value='Apartman Aidatı';">🏢 Aidat</button>
+            ${SUB_PRESETS.slice(0, 3).map(p => `<button type="button" class="chip-btn" onclick="document.getElementById('subKind').value='sub'; document.getElementById('subName').value='${p.name}'; document.getElementById('subAmt').value='${Number(p.price).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}';">${p.name}</button>`).join('')}
+          </div>
+        ` : ''}
         <div class="grid-2">
           <div class="field-block">
-            <label class="field-label">Aylık Ücret (₺)</label>
-            <input type="text" id="subAmt" class="field-input" placeholder="79,99" oninput="formatInputThousands(this)" />
+            <label class="field-label">Ödeme Kategorisi</label>
+            <select id="subKind" class="field-select">
+              <option value="rent" ${kind === 'rent' ? 'selected' : ''}>Kira Ödemesi</option>
+              <option value="dues" ${kind === 'dues' ? 'selected' : ''}>Aidat Ödemesi</option>
+              <option value="sub" ${kind === 'sub' ? 'selected' : ''}>Dijital Abonelik / Taksit</option>
+            </select>
           </div>
           <div class="field-block">
-            <label class="field-label">Çekim Günü</label>
+            <label class="field-label">Ödeme Günü</label>
             <select id="subDay" class="field-select">${dayOpts}</select>
           </div>
         </div>
-        <button type="button" class="btn-solid btn-gold" onclick="saveSubscription()">Kaydet</button>
+        <div class="grid-2">
+          <div class="field-block">
+            <label class="field-label">Ödeme Adı</label>
+            <input type="text" id="subName" class="field-input" value="${escapeHtml(existing?.name || '')}" placeholder="Örn: Ev Kirası, Aidat..." />
+          </div>
+          <div class="field-block">
+            <label class="field-label">Aylık Tutar (₺)</label>
+            <input type="text" id="subAmt" class="field-input" inputmode="decimal" value="${existing ? Number(existing.amount).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : ''}" placeholder="0,00" oninput="formatInputThousands(this)" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field-block">
+            <label class="field-label">Başlangıç Tarihi</label>
+            <input type="date" id="subStartDate" class="field-input" value="${existing?.startDate || getTodayIso()}" />
+          </div>
+          <div class="field-block">
+            <label class="field-label">Bitiş / İptal Koşulu</label>
+            <select id="subEndType" class="field-select" onchange="toggleSubSheetEndFields()">
+              <option value="forever" ${endType === 'forever' ? 'selected' : ''}>Süresiz (İptal edene kadar)</option>
+              <option value="months" ${endType === 'months' ? 'selected' : ''}>Belirli Ay Sayısı</option>
+              <option value="date" ${endType === 'date' ? 'selected' : ''}>Belirli Bitiş Tarihi</option>
+            </select>
+          </div>
+        </div>
+        <div id="subSheetMonthsBox" class="field-block" style="display:${endType === 'months' ? 'block' : 'none'};">
+          <label class="field-label">Toplam Kaç Ay Devam Etsin?</label>
+          <input type="number" id="subTotalMonths" class="field-input" min="1" max="120" value="${existing?.totalMonths || 12}" />
+        </div>
+        <div id="subSheetDateBox" class="field-block" style="display:${endType === 'date' ? 'block' : 'none'};">
+          <label class="field-label">Otomatik Bitiş Tarihi</label>
+          <input type="date" id="subEndDate" class="field-input" value="${existing?.endDate || ''}" />
+        </div>
+        <button type="button" class="btn-solid btn-gold" onclick="saveSubscription('${editId}')">Kaydet</button>
       `);
     }
 
-    function saveSubscription() {
+    function toggleSubSheetEndFields() {
+      const val = document.getElementById('subEndType')?.value;
+      document.getElementById('subSheetMonthsBox').style.display = val === 'months' ? 'block' : 'none';
+      document.getElementById('subSheetDateBox').style.display = val === 'date' ? 'block' : 'none';
+    }
+
+    function saveSubscription(editId = '') {
       const name = document.getElementById('subName').value.trim();
+      const kind = document.getElementById('subKind').value;
       const amount = parseMoney(document.getElementById('subAmt').value);
       const billingDay = Number(document.getElementById('subDay').value) || 1;
+      const startDate = document.getElementById('subStartDate').value || getTodayIso();
+      const endType = document.getElementById('subEndType').value;
+      const totalMonths = Number(document.getElementById('subTotalMonths')?.value) || 12;
+      const endDate = document.getElementById('subEndDate')?.value || '';
+
       if (!name || amount <= 0) {
-        showToast('Abonelik adı ve tutar girin.');
+        showToast('Ödeme adı ve tutar girin.');
         return;
       }
-      state.subscriptions.push({ id: 'sub_' + Date.now(), name, amount, billingDay, active: true });
+      if (editId) {
+        const sub = state.subscriptions.find(s => s.id === editId);
+        if (sub) {
+          Object.assign(sub, { name, kind, amount, billingDay, startDate, endType, totalMonths, endDate });
+        }
+      } else {
+        state.subscriptions.push({
+          id: 'sub_' + Date.now(),
+          name,
+          kind,
+          amount,
+          billingDay,
+          startDate,
+          endType,
+          totalMonths,
+          endDate,
+          active: true
+        });
+      }
       saveState();
       closeSheet();
       renderAll();
-      showToast('Abonelik eklendi.');
+      showToast(editId ? 'Düzenli ödeme güncellendi.' : 'Düzenli ödeme planı kaydedildi.');
     }
 
     function toggleSubStatus(id) {
@@ -2306,7 +2435,7 @@
       state.subscriptions = state.subscriptions.filter(x => x.id !== id);
       saveState();
       renderAll();
-      showToast('Abonelik silindi.');
+      showToast('Düzenli ödeme silindi.');
     }
 
     function addPaymentTask() {
@@ -2536,7 +2665,6 @@
           ctx.drawImage(img, 0, 0, 512, 512);
           const pngDataUrl = canvas.toDataURL('image/png');
 
-          // Eğer GitHub deposunda logo.png yoksa otomatik üretilen PNG ikonu kullan
           const testLogo = new Image();
           testLogo.onload = function() {
             registerPwaManifest(new URL('logo.png', window.location.href).href);
