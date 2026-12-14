@@ -112,22 +112,99 @@
       renderAll();
       showToast(tx.type === 'income' ? 'Bekleyen gelir hesaba aktarıldı!' : 'Bekleyen gider bakiyeye işlendi!');
     }
-            }).catch(() => {});
-          }
-        }
-      } catch (e) {}
+
+    function deletePendingTransaction(id) {
+      const idx = state.transactions.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      const [removed] = state.transactions.splice(idx, 1);
+      if (!state.trash) state.trash = [];
+      state.trash.unshift({ ...removed, deletedAt: getTodayIso() });
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast('Bekleyen işlem silindi ve çöp kutusuna taşındı.');
     }
 
-    function getMonthTransactions() {
-      const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
-      return state.transactions.filter(t => t.book === state.activeBook && t.date.startsWith(prefix));
+    function openEditPendingSheet(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      const fmtAmt = Number(tx.amount || 0).toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      openSheet(`
+        <div class="sheet-top">
+          <span class="sheet-heading">✎ Bekleyen İşlemi Düzenle</span>
+          <button type="button" class="circle-x" onclick="closeSheet()">✕</button>
+        </div>
+        <div class="pill-row">
+          <button type="button" id="epExpBtn" class="chip-btn ${tx.type === 'expense' ? 'active' : ''}" onclick="window._epType='expense'; this.classList.add('active'); document.getElementById('epIncBtn').classList.remove('active');">Gider</button>
+          <button type="button" id="epIncBtn" class="chip-btn ${tx.type === 'income' ? 'active' : ''}" onclick="window._epType='income'; this.classList.add('active'); document.getElementById('epExpBtn').classList.remove('active');">Gelir</button>
+        </div>
+        <div class="field-block">
+          <label class="field-label">Başlık</label>
+          <input type="text" id="epTitle" class="field-input" value="${escapeHtml(tx.title)}" />
+        </div>
+        <div class="grid-2">
+          <div class="field-block">
+            <label class="field-label">Tutar (₺)</label>
+            <input type="text" id="epAmt" class="field-input" value="${fmtAmt}" oninput="formatInputThousands(this)" />
+          </div>
+          <div class="field-block">
+            <label class="field-label">Planlanan Tarih</label>
+            <input type="date" id="epDate" class="field-input" value="${tx.date}" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field-block">
+            <label class="field-label">Kategori</label>
+            <select id="epCat" class="field-select">
+              ${CATEGORIES.map(c => `<option value="${c.id}" ${tx.category === c.id ? 'selected' : ''}>${escapeHtml(c.id)}</option>`).join('')}
+              <option value="Maaş / Gelir" ${tx.category === 'Maaş / Gelir' ? 'selected' : ''}>Maaş / Gelir</option>
+            </select>
+          </div>
+          <div class="field-block">
+            <label class="field-label">Hesap / Kart</label>
+            <select id="epAcc" class="field-select">
+              <option value="">Hesapsız Kayıt</option>
+              ${state.accounts.map(a => `<option value="${a.id}" ${tx.accountId === a.id ? 'selected' : ''}>${escapeHtml(a.name)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button type="button" class="btn-solid" style="background:rgba(239,68,68,0.14); color:#FCA5A5; border:1px solid rgba(239,68,68,0.35); flex:1;" onclick="deletePendingTransaction('${tx.id}')">🗑 Sil</button>
+          <button type="button" class="btn-solid btn-gold" style="flex:2;" onclick="saveEditedPendingTx('${tx.id}')">Değişiklikleri Kaydet</button>
+        </div>
+      `);
+      window._epType = tx.type;
     }
 
-    function isFutureTransaction(dateStr, explicitPending) {
-      const today = getTodayIso();
-      if (String(dateStr || '') > today) return true;
-      if (typeof explicitPending === 'boolean') return explicitPending;
-      return false;
+    function saveEditedPendingTx(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      const title = document.getElementById('epTitle').value.trim();
+      const amount = parseMoney(document.getElementById('epAmt').value);
+      const date = document.getElementById('epDate').value || tx.date;
+      const category = document.getElementById('epCat').value;
+      const accountId = document.getElementById('epAcc').value;
+      if (!title || amount <= 0) return showToast('Lütfen geçerli bir başlık ve tutar girin.');
+
+      tx.type = window._epType || tx.type;
+      tx.title = title;
+      tx.amount = amount;
+      tx.date = date;
+      tx.category = category;
+      tx.accountId = accountId;
+
+      if (date <= getTodayIso()) {
+        tx.pending = false;
+        applyTransactionBalance(tx, false);
+        showToast('Tarih bugün veya öncesi olduğu için işlem bakiyeye aktarıldı!');
+      } else {
+        tx.pending = true;
+        showToast('Bekleyen işlem güncellendi.');
+      }
+
+      saveState();
+      closeSheet();
+      renderAll();
     }
 
     function applyTransactionBalance(tx, reverse = false) {
@@ -139,30 +216,30 @@
       wiz = { step: 1, type: 'expense', accountId: state.accounts[0]?.id || '', category: 'Market', subCategory: '', title: '', amount: '', date: defaultDate, isSub: false, subDay: 15 };
       renderWizardSheet();
     }
-<!-- ... existing code ... -->
-    function saveWizardTx() {
-      const amount = parseMoney(document.getElementById('wizAmtInp')?.value || wiz.amount);
-      if (amount <= 0) return showToast('Lütfen geçerli bir tutar girin.');
-      const title = (document.getElementById('wizTitleInp')?.value || wiz.title).trim() || wiz.subCategory || wiz.category;
-      const date = document.getElementById('wizDateInp')?.value || wiz.date;
-      const pending = date > getTodayIso();
-
-      const newTx = {
-        id: 'tx_' + Date.now(),
-        book: state.activeBook,
-        type: wiz.type,
-        category: wiz.category,
-        subCategory: wiz.subCategory,
-        title,
-        amount,
-        accountId: wiz.accountId,
-        date,
-        pending,
-        note: ''
-      };
-
-      if (!pending) {
-        applyTransactionBalance(newTx, false);
+      /* Bekleyen İleri Tarihli İşlemler */
+      if (pendingTxs.length > 0) {
+        html += `<div class="sec-head"><span>BEKLEYEN / İLERİ TARİHLİ İŞLEMLER</span><span class="badge-pill">${pendingTxs.length} kayıt</span></div>`;
+        html += `<div class="card-box" style="border-color:rgba(212,175,55,0.32);">`;
+        pendingTxs.forEach(t => {
+          const acc = state.accounts.find(a => a.id === t.accountId);
+          html += `
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-size:13px; font-weight:700;">${escapeHtml(t.title)}</div>
+                  <div style="font-size:11px; color:var(--text-muted);">${t.date} • ${escapeHtml(acc ? acc.name : 'Hesapsız')}</div>
+                </div>
+                <span style="font-size:13px; font-weight:800; color:${t.type === 'income' ? 'var(--emerald)' : 'var(--rose)'};">${t.type === 'income' ? '+' : '-'}${fmtMoney(t.amount)}</span>
+              </div>
+              <div style="display:flex; gap:6px; margin-top:8px; justify-content:flex-end;">
+                <button type="button" class="mini-pill" onclick="openEditPendingSheet('${t.id}')">✎ Düzenle</button>
+                <button type="button" class="mini-pill" style="color:var(--rose); border-color:rgba(239,68,68,0.35);" onclick="deletePendingTransaction('${t.id}')">🗑 Sil</button>
+                <button type="button" class="mini-pill" style="color:var(--gold); border-color:rgba(212,175,55,0.4);" onclick="settlePendingTransaction('${t.id}')">✓ Şimdi İşle</button>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
       }
 
       state.transactions.push(newTx);
@@ -232,13 +309,6 @@
       if (!pending) {
         applyTransactionBalance(newTx, false);
       }
-
-      state.transactions.push(newTx);
-      saveState();
-      closeSheet();
-      renderAll();
-      showToast(pending ? `İleri tarihli (${date}) bekleyen kayıt olarak eklendi.` : 'Hızlı kayıt eklendi.');
-    }
 
       state.transactions.push(newTx);
       saveState();
