@@ -745,8 +745,43 @@
       background: var(--purple-soft);
     }
 
+    .cal-cell.has-inc {
+      border-color: var(--income);
+      background: var(--income-soft);
+    }
+
     .cal-cell.is-today {
       border-color: var(--accent);
+    }
+
+    .cal-cell.is-selected {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+
+    .cal-dots-row {
+      display: flex;
+      gap: 3px;
+      margin-top: 3px;
+      height: 5px;
+      align-items: center;
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--purple);
+    }
+
+    .cal-dot.inc {
+      background: var(--income);
+    }
+
+    .cal-dot.empty {
+      background: var(--text-tertiary);
+      opacity: 0.45;
     }
 
     .cal-dot {
@@ -1400,6 +1435,7 @@
     let aramaType = 'all';
     let borcTab = 'payable';
     let selectedCardIdInView = null;
+    let selectedCalDay = new Date().getDate();
     let periodOffset = 0;
     let bottomDockOpen = false;
 
@@ -2290,6 +2326,95 @@
       }
 
       const filtered = subViewTab === 'faturalar' ? rules.filter(r => r.category === 'Fatura' || r.category === 'Ev') : rules;
+      if (subViewTab === 'takvim') {
+        const now = new Date();
+        const y = now.getFullYear(), m = now.getMonth();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const todayNum = now.getDate();
+        const ymPrefix = `${y}-${String(m + 1).padStart(2, '0')}`;
+        const bookTxs = getBookTransactions();
+
+        const dayCells = Array.from({ length: daysInMonth }, (_, i) => {
+          const d = i + 1;
+          const iso = `${ymPrefix}-${String(d).padStart(2, '0')}`;
+          const dayRules = rules.filter(r => Number(r.startDate.split('-')[2]) === d);
+          const dayTxs = bookTxs.filter(t => t.date === iso);
+          const hasExp = dayRules.length > 0 || dayTxs.some(t => t.type === 'expense');
+          const hasInc = dayTxs.some(t => t.type === 'income');
+          const isSel = selectedCalDay === d;
+
+          let dotsHtml = '';
+          if (hasInc) dotsHtml += `<span class="cal-dot inc"></span>`;
+          if (hasExp) dotsHtml += `<span class="cal-dot"></span>`;
+          if (!hasInc && !hasExp) dotsHtml += `<span class="cal-dot empty"></span>`;
+
+          return `
+            <div class="cal-cell ${hasExp ? 'has-sub' : (hasInc ? 'has-inc' : '')} ${d === todayNum ? 'is-today' : ''} ${isSel ? 'is-selected' : ''}" onclick="selectedCalDay=${d}; renderSubsView();">
+              <span>${d}</span>
+              <div class="cal-dots-row">${dotsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        const selIso = `${ymPrefix}-${String(selectedCalDay).padStart(2, '0')}`;
+        const selRules = rules.filter(r => Number(r.startDate.split('-')[2]) === selectedCalDay);
+        const selTxs = bookTxs.filter(t => t.date === selIso);
+
+        let detailListHtml = '';
+        selRules.forEach(r => {
+          detailListHtml += `
+            <div class="ios-row" style="cursor:default;">
+              <div class="tx-info">
+                <div class="tx-title">↻ ${escapeHtml(r.note)}</div>
+                <div class="tx-meta">Planlı Abonelik / Gider</div>
+              </div>
+              <span class="nums c-expense" style="font-weight:700;">-${fmtMoney(r.amount)}</span>
+            </div>
+          `;
+        });
+        selTxs.forEach(t => {
+          const isInc = t.type === 'income';
+          detailListHtml += `
+            <div class="ios-row" style="cursor:default;">
+              <div class="tx-info">
+                <div class="tx-title">${escapeHtml(t.note || t.category)}</div>
+                <div class="tx-meta">${isInc ? 'Beklenen / Planlı Gelir' : escapeHtml(t.category)}</div>
+              </div>
+              <span class="nums ${isInc ? 'c-income' : 'c-expense'}" style="font-weight:700;">${isInc ? '+' : '-'}${fmtMoney(t.amount)}</span>
+            </div>
+          `;
+        });
+
+        el.innerHTML = `
+          <div class="ios-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:14px; font-weight:700;">Gelir & Ödeme Takvimi</span>
+              <div style="display:flex; gap:8px; font-size:10.5px; color:var(--text-secondary);">
+                <span><b style="color:var(--income);">●</b> Gelir</span>
+                <span><b style="color:var(--purple);">●</b> Gider</span>
+              </div>
+            </div>
+            <div style="font-size:12px; color:var(--text-secondary);">İstediğin güne dokunarak o güne gelir veya gider ekleyebilirsin.</div>
+            <div class="cal-grid">${dayCells}</div>
+          </div>
+
+          <div class="ios-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div>
+                <div style="font-size:14.5px; font-weight:700;">${fmtDateTR(selIso)}</div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">${detailListHtml ? 'Bu güne ait planlı hareketler' : 'Bu günde kayıtlı etkinlik yok'}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="ios-btn ios-btn-green ios-btn-sm" onclick="openWizardForDate('income', '${selIso}')">+ Gelir</button>
+                <button type="button" class="ios-btn ios-btn-primary ios-btn-sm" onclick="openWizardForDate('expense', '${selIso}')">+ Gider</button>
+              </div>
+            </div>
+            ${detailListHtml ? `<div class="ios-group" style="margin-bottom:0;">${detailListHtml}</div>` : ''}
+          </div>
+        `;
+        return;
+      }
+
       if (filtered.length === 0) {
         el.innerHTML = `<div style="font-size:13.5px; color:var(--text-secondary); padding:10px 4px;">Henüz abonelik yok. Sağ üstteki + ile ekleyebilirsin.</div>`;
         return;
@@ -2433,11 +2558,13 @@
       const acc = state.accounts.find(a => a.id === selectedCardIdInView);
       const bal = getAccountBalance(acc);
       const isCC = acc.type === 'credit';
+      const isBankAcc = acc.type === 'bank_account';
       const displayBal = isCC ? -bal : bal;
       const period = getPeriodBounds(0);
       const cardTxs = getBookTransactions().filter(t => t.accountId === acc.id && t.date >= period.startISO && t.date <= period.endISO);
       const giris = cardTxs.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
       const cikis = cardTxs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+      const typeLabel = isCC ? 'KREDİ KARTI' : (isBankAcc ? 'BANKA HESABI (MAAŞ)' : (acc.type === 'bank' ? 'BANKA KARTI' : 'NAKİT'));
 
       const pillsHtml = state.accounts.map(a => `
         <button class="ios-pill ${a.id === acc.id ? 'active-solid' : ''}" onclick="selectedCardIdInView='${a.id}'; renderKartlarView();">
@@ -2449,7 +2576,7 @@
       el.innerHTML = `
         <div class="pill-row" style="margin-top:0; margin-bottom:12px;">
           ${pillsHtml}
-          <button class="ios-pill" onclick="openAddCardSheet(false)">+ Kart ekle</button>
+          <button class="ios-pill" onclick="openAddCardSheet(false)">+ Hesap / Kart</button>
         </div>
 
         <div class="ios-row ios-card" style="padding:12px 14px;" onclick="switchView('borclar')">
@@ -2469,7 +2596,7 @@
               ${renderBankEmblem(acc.bankId, 'rgba(255,255,255,0.22)', acc.bankShort, 36)}
               <div>
                 <div style="font-size:15.5px; font-weight:700;">${escapeHtml(acc.name)}</div>
-                <div style="font-size:10.5px; opacity:0.82; letter-spacing:0.05em;">${isCC ? 'KREDİ KARTI' : (acc.type === 'bank' ? 'BANKA KARTI' : 'NAKİT')}</div>
+                <div style="font-size:10.5px; opacity:0.82; letter-spacing:0.05em;">${typeLabel}${isCC ? ` • KESİM: ${acc.statementDay || 1}. GÜN` : ''}</div>
               </div>
             </div>
             <svg width="24" height="18" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="26" height="18" rx="4" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/><line x1="9" y1="1" x2="9" y2="19" stroke="rgba(255,255,255,0.4)"/><line x1="19" y1="1" x2="19" y2="19" stroke="rgba(255,255,255,0.4)"/></svg>
@@ -2479,15 +2606,17 @@
               <div>
                 <div style="font-size:11px; color:var(--text-secondary); font-weight:700;">${isCC ? 'GÜNCEL BORÇ' : 'BAKİYE'}</div>
                 <div class="nums ${displayBal < 0 ? 'c-expense' : 'c-income'}" style="font-size:24px; font-weight:700; margin-top:2px;">${fmtMoney(displayBal)}</div>
+                ${isCC && acc.creditLimit > 0 ? `<div class="nums" style="font-size:11.5px; color:var(--text-secondary); margin-top:3px;">Limit: ${fmtMoney(acc.creditLimit)} • Kalan: ${fmtMoney(Math.max(0, acc.creditLimit - bal))}</div>` : ''}
               </div>
               <button class="sheet-close" onclick="state.settings.privacyMode=!state.settings.privacyMode; saveState(); renderAll();">👁</button>
             </div>
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-          <button class="ios-btn ios-btn-secondary" onclick="openWizardSheet('transfer', false)">⇄ Transfer</button>
-          <button class="ios-btn ios-btn-secondary" onclick="deleteAccountItem('${acc.id}')">🗑 Kartı Sil</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+          <button class="ios-btn ios-btn-secondary ios-btn-sm" onclick="openEditAccountSheet('${acc.id}')">✎ Düzenle</button>
+          <button class="ios-btn ios-btn-secondary ios-btn-sm" onclick="openWizardSheet('transfer', false)">⇄ Transfer</button>
+          <button class="ios-btn ios-btn-danger ios-btn-sm" onclick="deleteAccountItem('${acc.id}')">🗑 Sil</button>
         </div>
 
         <div class="ios-group">
@@ -2745,6 +2874,12 @@
       renderWizardSheet();
     }
 
+    function openWizardForDate(type, targetIso) {
+      openWizardSheet(type, false);
+      wiz.date = targetIso;
+      renderWizardSheet();
+    }
+
     function selectSubPreset(name) {
       const preset = POPULAR_SUB_PRESETS.find(p => p.name === name);
       if (!preset) return;
@@ -2868,7 +3003,7 @@
           <div class="radio-card" onclick="openAddCardSheet(true)">
             <div style="display:flex; align-items:center; gap:10px;">
               <div class="squircle" style="width:32px;height:32px;background:var(--bg-card-2);color:var(--text-primary);">+</div>
-              <span style="font-size:15px; font-weight:600;">Kart ekle</span>
+              <span style="font-size:15px; font-weight:600;">Hesap / Kart ekle</span>
             </div>
             <span style="color:var(--text-secondary);">›</span>
           </div>
@@ -3154,7 +3289,7 @@
     }
 
     /* ============================================================
-       KART EKLE (BANKA LOGOLARI İLE), YARDIM & AYARLAR
+       KART & BANKA HESABI EKLE / DÜZENLE (KESİM GÜNÜ, LİMİT, BORÇ)
        ============================================================ */
     let selectedNewBankId = 'akbank';
 
@@ -3163,11 +3298,22 @@
       renderAddCardSheet(fromWizard);
     }
 
+    function onAccountTypeSelectChange() {
+      const t = document.getElementById('newCardType')?.value;
+      const isCC = t === 'credit';
+      const lbl = document.getElementById('newCardLimitLbl');
+      const cutWrap = document.getElementById('newCardCutWrap');
+      const debtWrap = document.getElementById('newCardInitDebtWrap');
+      if (lbl) lbl.textContent = isCC ? 'Toplam Limit (₺)' : 'Başlangıç Bakiyesi (₺)';
+      if (cutWrap) cutWrap.classList.toggle('hidden', !isCC);
+      if (debtWrap) debtWrap.classList.toggle('hidden', !isCC);
+    }
+
     function renderAddCardSheet(fromWizard) {
       openSheet(`
-        <div class="sheet-head"><span class="sheet-title">Kart ekle</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
+        <div class="sheet-head"><span class="sheet-title">Hesap / Kart ekle</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
         <div class="form-group">
-          <label class="form-label">Banka Seç (Hızlı Logo)</label>
+          <label class="form-label">Banka veya Cüzdan Seç</label>
           <div class="pill-row" style="margin-top:0;">
             ${TURKISH_BANKS.map(b => `
               <button type="button" class="ios-pill ${selectedNewBankId === b.id ? 'active-solid' : ''}" onclick="selectedNewBankId='${b.id}'; renderAddCardSheet(${fromWizard});">
@@ -3178,30 +3324,37 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Kart türü</label>
-          <select id="newCardType" class="ios-select">
-            <option value="credit">Kredi kartı</option>
-            <option value="bank">Banka kartı</option>
+          <label class="form-label">Hesap / Kart Türü</label>
+          <select id="newCardType" class="ios-select" onchange="onAccountTypeSelectChange()">
+            <option value="bank_account">Banka Hesabı (Maaş / Vadesiz)</option>
+            <option value="credit">Kredi Kartı</option>
+            <option value="bank">Banka Kartı</option>
             <option value="cash">Nakit Cüzdan</option>
           </select>
         </div>
         <div class="form-group">
-          <input type="text" id="newCardName" class="ios-input" placeholder="Kart adı (isteğe bağlı)" />
+          <input type="text" id="newCardName" class="ios-input" placeholder="Hesap / Kart adı (Örn: Maaş Hesabı)" />
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Toplam limit / Bakiye</label><input type="number" step="0.01" id="newCardLimit" class="ios-input nums" placeholder="0,00" /></div>
-          <div class="form-group"><label class="form-label">Kesim günü (1-28)</label><input type="number" min="1" max="28" id="newCardCut" class="ios-input nums" value="1" /></div>
+          <div class="form-group"><label class="form-label" id="newCardLimitLbl">Başlangıç Bakiyesi (₺)</label><input type="number" step="0.01" id="newCardLimit" class="ios-input nums" placeholder="0,00" /></div>
+          <div class="form-group hidden" id="newCardInitDebtWrap"><label class="form-label">Mevcut Borç (₺)</label><input type="number" step="0.01" id="newCardInitDebt" class="ios-input nums" placeholder="0,00" /></div>
         </div>
-        <button class="ios-btn ios-btn-primary ios-btn-full" onclick="saveCardQuick(${fromWizard})">Ekle</button>
+        <div class="form-group hidden" id="newCardCutWrap">
+          <label class="form-label">Hesap Kesim Günü (1-28)</label>
+          <input type="number" min="1" max="28" id="newCardCut" class="ios-input nums" value="1" />
+        </div>
+        <button type="button" class="ios-btn ios-btn-primary ios-btn-full" onclick="saveCardQuick(${fromWizard})">Ekle</button>
       `);
     }
 
     function saveCardQuick(fromWizard) {
       const bank = TURKISH_BANKS.find(b => b.id === selectedNewBankId) || TURKISH_BANKS[0];
       const type = document.getElementById('newCardType').value;
-      const name = document.getElementById('newCardName').value.trim() || bank.name;
+      const defaultName = type === 'bank_account' ? `${bank.name} Hesabı` : bank.name;
+      const name = document.getElementById('newCardName').value.trim() || defaultName;
       const limitOrBal = Number(document.getElementById('newCardLimit').value) || 0;
-      const cut = Number(document.getElementById('newCardCut').value) || 1;
+      const initDebt = Number(document.getElementById('newCardInitDebt')?.value) || 0;
+      const cut = Math.min(28, Math.max(1, Number(document.getElementById('newCardCut')?.value) || 1));
 
       const newAcc = {
         id: uid(),
@@ -3210,7 +3363,7 @@
         bankId: bank.id,
         bankBg: bank.bg,
         bankShort: bank.short,
-        initialBalance: type === 'credit' ? 0 : limitOrBal,
+        initialBalance: type === 'credit' ? initDebt : limitOrBal,
         creditLimit: type === 'credit' ? limitOrBal : 0,
         statementDay: cut,
         dueOffsetDays: 10,
@@ -3220,6 +3373,65 @@
       selectedCardIdInView = newAcc.id;
       saveState(); closeSheet(); renderAll(); showToast(`${name} eklendi`);
       if (fromWizard) openWizardSheet('expense', false);
+    }
+
+    function openEditAccountSheet(id) {
+      const acc = state.accounts.find(a => a.id === id);
+      if (!acc) return;
+      const isCC = acc.type === 'credit';
+      const curBal = getAccountBalance(acc);
+
+      openSheet(`
+        <div class="sheet-head"><span class="sheet-title">Hesap / Kart Düzenle</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
+        <div class="form-group">
+          <label class="form-label">Hesap / Kart Adı</label>
+          <input type="text" id="editAccName" class="ios-input" value="${escapeHtml(acc.name)}" />
+        </div>
+        ${isCC ? `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Toplam Limit (₺)</label>
+              <input type="number" step="0.01" id="editAccLimit" class="ios-input nums" value="${acc.creditLimit || 0}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kesim Günü (1-28)</label>
+              <input type="number" min="1" max="28" id="editAccCut" class="ios-input nums" value="${acc.statementDay || 1}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Güncel Mevcut Borç (₺)</label>
+            <input type="number" step="0.01" id="editAccCurDebt" class="ios-input nums" value="${curBal}" />
+            <div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">Kartın güncel ekstre/dönem borcunu buradan düzeltebilirsin.</div>
+          </div>
+        ` : `
+          <div class="form-group">
+            <label class="form-label">Güncel Hesap Bakiyesi (₺)</label>
+            <input type="number" step="0.01" id="editAccCurBal" class="ios-input nums" value="${curBal}" />
+          </div>
+        `}
+        <button type="button" class="ios-btn ios-btn-primary ios-btn-full" onclick="saveAccountEdits('${acc.id}')">Değişiklikleri Kaydet</button>
+      `);
+    }
+
+    function saveAccountEdits(id) {
+      const acc = state.accounts.find(a => a.id === id);
+      if (!acc) return;
+      const newName = document.getElementById('editAccName')?.value.trim();
+      if (newName) acc.name = newName;
+
+      const oldBal = getAccountBalance(acc);
+      if (acc.type === 'credit') {
+        acc.creditLimit = Number(document.getElementById('editAccLimit')?.value) || 0;
+        acc.statementDay = Math.min(28, Math.max(1, Number(document.getElementById('editAccCut')?.value) || 1));
+        const desiredDebt = Number(document.getElementById('editAccCurDebt')?.value) || 0;
+        acc.initialBalance = Number(((Number(acc.initialBalance) || 0) + (desiredDebt - oldBal)).toFixed(2));
+      } else {
+        const desiredBal = Number(document.getElementById('editAccCurBal')?.value) || 0;
+        acc.initialBalance = Number(((Number(acc.initialBalance) || 0) + (desiredBal - oldBal)).toFixed(2));
+      }
+
+      logActivity('Kart/Hesap Güncellendi', acc.name);
+      saveState(); closeSheet(); renderAll(); showToast('Bilgiler güncellendi');
     }
 
     function deleteAccountItem(id) {
