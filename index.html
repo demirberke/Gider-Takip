@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" id="metaThemeColor" content="#121212" />
+  <meta name="theme-color" id="metaThemeColor" content="#0D0F14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gider Takip" />
@@ -13,65 +13,65 @@
   <link rel="apple-touch-icon" href="icon.svg">
   <style>
     /* ============================================================
-       FAST MATTE DARK & LIGHT TOKENS (ULTRA-SNAPPY NATIVE UI)
+       CONTEMPORARY HIGH-SPEED AURORA SLATE & LIGHT DESIGN TOKENS
        ============================================================ */
     :root,
     [data-theme="dark"] {
-      --bg-page: #121212;
-      --bg-desktop: #0A0A0A;
-      --bg-card: #1C1C1E;
-      --bg-card-2: #262629;
-      --bg-sheet: #19191B;
-      --bg-input: #242427;
+      --bg-page: #0D0F14;
+      --bg-desktop: #07080B;
+      --bg-card: #161922;
+      --bg-card-2: #1E222E;
+      --bg-sheet: #141720;
+      --bg-input: #1C202B;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.15);
-      --text-primary: #F5F5F7;
-      --text-secondary: #8E8E93;
-      --text-tertiary: #5C5C60;
-      --accent: #5E7CE2;
-      --accent-soft: rgba(94, 124, 226, 0.18);
-      --income: #32D74B;
-      --income-soft: rgba(50, 215, 75, 0.15);
-      --expense: #E06C75;
-      --expense-soft: rgba(224, 108, 117, 0.16);
-      --warning: #F59E0B;
-      --warning-soft: rgba(245, 158, 11, 0.16);
-      --purple: #A855F7;
-      --purple-soft: rgba(168, 85, 247, 0.16);
-      --green-btn: #3B7A57;
-      --green-border: #4C9A6E;
-      --gold-grad: linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #D97706 100%);
-      --sheet-backdrop: rgba(0, 0, 0, 0.74);
-      --grabber: rgba(255, 255, 255, 0.24);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-tertiary: #64748B;
+      --accent: #38BDF8;
+      --accent-solid: #0284C7;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --income: #34D399;
+      --income-soft: rgba(52, 211, 153, 0.14);
+      --expense: #FB7185;
+      --expense-soft: rgba(251, 113, 133, 0.15);
+      --warning: #FBBF24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --purple: #C084FC;
+      --purple-soft: rgba(192, 132, 252, 0.15);
+      --green-btn: #10B981;
+      --green-border: #34D399;
+      --sheet-backdrop: rgba(4, 6, 10, 0.78);
+      --grabber: rgba(255, 255, 255, 0.22);
     }
 
     [data-theme="light"] {
-      --bg-page: #F3F4F6;
-      --bg-desktop: #E5E7EB;
+      --bg-page: #F1F5F9;
+      --bg-desktop: #E2E8F0;
       --bg-card: #FFFFFF;
-      --bg-card-2: #F1F3F5;
+      --bg-card-2: #F8FAFC;
       --bg-sheet: #FFFFFF;
-      --bg-input: #F3F4F6;
-      --border: rgba(0, 0, 0, 0.08);
-      --border-strong: rgba(0, 0, 0, 0.15);
-      --text-primary: #111827;
-      --text-secondary: #6B7280;
-      --text-tertiary: #9CA3AF;
-      --accent: #3B5BDB;
-      --accent-soft: rgba(59, 91, 219, 0.12);
-      --income: #16A34A;
-      --income-soft: rgba(22, 163, 74, 0.12);
-      --expense: #DC2626;
-      --expense-soft: rgba(220, 38, 38, 0.11);
+      --bg-input: #F1F5F9;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text-primary: #0F172A;
+      --text-secondary: #64748B;
+      --text-tertiary: #94A3B8;
+      --accent: #0284C7;
+      --accent-solid: #0284C7;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --income: #059669;
+      --income-soft: rgba(5, 150, 105, 0.11);
+      --expense: #E11D48;
+      --expense-soft: rgba(225, 29, 72, 0.10);
       --warning: #D97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
-      --purple: #7E22CE;
-      --purple-soft: rgba(126, 34, 206, 0.12);
-      --green-btn: #2F855A;
-      --green-border: #38A169;
-      --gold-grad: linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #D97706 100%);
-      --sheet-backdrop: rgba(17, 24, 39, 0.45);
-      --grabber: rgba(0, 0, 0, 0.22);
+      --warning-soft: rgba(217, 119, 6, 0.11);
+      --purple: #7C3AED;
+      --purple-soft: rgba(124, 58, 237, 0.11);
+      --green-btn: #059669;
+      --green-border: #10B981;
+      --sheet-backdrop: rgba(15, 23, 42, 0.45);
+      --grabber: rgba(15, 23, 42, 0.2);
     }
 
     * {
@@ -131,121 +131,120 @@
         height: calc(100vh - 32px);
         border-radius: 36px;
         border: 1px solid var(--border-strong);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
         overflow: hidden;
       }
     }
 
     /* ============================================================
-       TOP NIGHT-SKY CAPSULE BAR
+       CONTEMPORARY TOP HEADER & QUICK BAR
        ============================================================ */
     .top-dock-wrap {
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 10px;
       background: var(--bg-page);
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
-    .night-capsule {
-      background: radial-gradient(ellipse at 78% 25%, rgba(64, 86, 148, 0.44) 0%, rgba(22, 27, 44, 0.96) 62%, #151720 100%);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 28px;
-      padding: 10px 10px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      gap: 2px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .capsule-star {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
-      pointer-events: none;
-    }
-
-    .cap-item {
+    .aurora-bar {
+      background: linear-gradient(135deg, rgba(24, 31, 48, 0.96) 0%, rgba(16, 22, 36, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 24px;
+      padding: 10px 12px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    [data-theme="light"] .aurora-bar {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    }
+
+    .profile-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       background: none;
       border: none;
       cursor: pointer;
-      color: #E5E7EB;
-      font-family: inherit;
-      font-size: 10.5px;
-      font-weight: 500;
-      transition: transform 0.1s ease;
+      color: #F8FAFC;
+      text-align: left;
+      min-width: 0;
+      flex: 1;
     }
 
-    .cap-item:active { transform: scale(0.92); }
+    .profile-trigger:active { transform: scale(0.96); }
 
-    .cap-circle {
+    .avatar-ring {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
-      background: rgba(38, 38, 42, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      background: linear-gradient(135deg, #0284C7, #6366F1);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #D1D5DB;
-      font-weight: 700;
-      font-size: 16px;
+      flex-shrink: 0;
       overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
     }
 
-    .cap-circle.avatar {
-      width: 50px;
-      height: 50px;
-      background: linear-gradient(145deg, #374151, #1F2937);
-      color: #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-    }
-
-    .cap-circle.avatar img {
+    .avatar-ring img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .cap-circle.gold {
-      background: var(--gold-grad);
-      color: #111827;
-      border: none;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    .quick-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .cap-item.active .cap-circle:not(.gold):not(.avatar) {
-      background: rgba(94, 124, 226, 0.32);
-      border-color: #5E7CE2;
-      color: #FFFFFF;
+    .q-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease;
+    }
+
+    .q-icon-btn:active { transform: scale(0.91); }
+    .q-icon-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38BDF8;
+      color: #38BDF8;
     }
 
     /* ============================================================
-       MAIN SCROLL AREA & SUMMARY CARD
+       MAIN SCROLL AREA & MODERN HERO SUMMARY CARD
        ============================================================ */
     .main-content {
       flex: 1;
       overflow-y: auto;
-      padding: 6px 14px calc(120px + env(safe-area-inset-bottom, 0px));
+      padding: 4px 14px calc(120px + env(safe-area-inset-bottom, 0px));
     }
 
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
     .summary-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 14px 16px;
+      background: linear-gradient(155deg, var(--bg-card) 0%, var(--bg-card-2) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 15px 16px;
       margin-bottom: 14px;
     }
 
@@ -262,10 +261,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--bg-card-2);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 14px;
+      border-radius: 14px;
+      padding: 7px 12px;
     }
 
     .month-arrow {
@@ -284,7 +283,7 @@
     .month-title {
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text-primary);
     }
@@ -292,8 +291,8 @@
     .ring-btn {
       width: 38px;
       height: 38px;
-      border-radius: 50%;
-      background: var(--bg-card-2);
+      border-radius: 14px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -319,9 +318,9 @@
     }
 
     .metric-badge-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
       background: var(--expense-soft);
       color: var(--expense);
       display: flex;
@@ -338,14 +337,14 @@
     .metric-kicker {
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text-secondary);
     }
 
     .metric-val {
-      font-size: 23px;
-      font-weight: 700;
+      font-size: 25px;
+      font-weight: 800;
       color: var(--expense);
       margin-top: 2px;
     }
@@ -371,24 +370,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 6px 2px 10px;
+      margin: 4px 2px 10px;
       gap: 8px;
     }
 
     .mode-dropdown-btn {
-      background: none;
-      border: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
-      padding: 4px 2px;
+      padding: 6px 11px;
     }
 
     .toolbar-right {
@@ -400,7 +400,7 @@
     .tool-chip-btn {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 6px 10px;
       color: var(--text-secondary);
       font-family: inherit;
@@ -423,14 +423,14 @@
       bottom: calc(18px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-end;
       gap: 10px;
       z-index: 35;
-      transition: bottom 0.18s ease;
+      transition: bottom 0.16s ease;
     }
 
     .fab-cluster.dock-open {
-      bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     }
 
     @media (min-width: 480px) {
@@ -440,44 +440,44 @@
         bottom: 18px;
       }
       .fab-cluster.dock-open {
-        bottom: 86px;
+        bottom: 82px;
       }
     }
 
     .fab-mini-rocket {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
+      border-radius: 16px;
       border: none;
-      background: #F59E0B;
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
       transition: transform 0.1s ease;
     }
 
     .fab-main-plus {
       width: 56px;
       height: 56px;
-      border-radius: 50%;
+      border-radius: 20px;
       border: none;
-      background: #5E7CE2;
+      background: linear-gradient(135deg, #0EA5E9, #2563EB);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(94, 124, 226, 0.42);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
       transition: transform 0.1s ease;
     }
 
     .fab-grid-menu {
       width: 48px;
       height: 48px;
-      border-radius: 50%;
+      border-radius: 17px;
       border: 1px solid var(--border-strong);
       background: var(--bg-card-2);
       color: var(--text-primary);
@@ -493,7 +493,7 @@
     .fab-main-plus:active,
     .fab-grid-menu:active { transform: scale(0.91); }
 
-    /* Expandable Bottom Dock (Video 0:12 - Analiz, Kartlar, Arama, Borçlar) */
+    /* Expandable Bottom Dock (No small back button on bottom-left) */
     .bottom-dock-bar {
       position: fixed;
       bottom: 0;
@@ -509,7 +509,7 @@
       grid-template-columns: repeat(4, 1fr);
       align-items: center;
       z-index: 34;
-      transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+      transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
     .bottom-dock-bar.open {
@@ -540,28 +540,12 @@
     }
 
     .dock-tab-btn.active {
-      color: var(--text-primary);
+      color: var(--accent);
       font-weight: 700;
     }
 
-    .dock-collapse-pill {
-      position: absolute;
-      top: -26px;
-      left: 14px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card-2);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
     /* ============================================================
-       CARDS, ROWS, PROFILE & PRO BANNERS
+       CARDS, BANK EMBLEMS, ROWS & PROFILE
        ============================================================ */
     .ios-card {
       background: var(--bg-card);
@@ -665,7 +649,6 @@
     .badge-red { background: var(--expense-soft); color: var(--expense); }
     .badge-orange { background: var(--warning-soft); color: var(--warning); }
     .badge-purple { background: var(--purple-soft); color: var(--purple); }
-    .badge-gold { background: rgba(245, 158, 11, 0.2); color: #FBBF24; }
     .badge-muted { background: var(--bg-card-2); color: var(--text-secondary); }
 
     .del-icon-btn {
@@ -707,23 +690,7 @@
       cursor: pointer;
     }
 
-    /* Gold Pro Banner (Video 0:03) */
-    .pro-gold-banner {
-      background: var(--gold-grad);
-      color: #111827;
-      border-radius: 18px;
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
-
-    .pro-gold-banner:active { transform: scale(0.98); }
-
-    /* Profile 4-Stat Grid (Video 0:03) */
+    /* Profile 4-Stat Grid */
     .stat-4-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -751,7 +718,7 @@
       color: var(--text-secondary);
     }
 
-    /* Calendar Grid for Abone/Fatura Takvim View (Video 0:05) */
+    /* Calendar Grid */
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -770,7 +737,6 @@
       justify-content: center;
       font-size: 12px;
       font-weight: 600;
-      position: relative;
       cursor: pointer;
     }
 
@@ -789,6 +755,33 @@
       border-radius: 50%;
       background: var(--purple);
       margin-top: 2px;
+    }
+
+    /* Popular Subscription Quick Grid */
+    .sub-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .sub-preset-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .sub-preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     /* ============================================================
@@ -810,9 +803,8 @@
     }
 
     .ios-btn:active { transform: scale(0.97); }
-    .ios-btn-primary { background: var(--accent); color: #FFFFFF; }
+    .ios-btn-primary { background: var(--accent-solid); color: #FFFFFF; }
     .ios-btn-green { background: var(--green-btn); color: #FFFFFF; }
-    .ios-btn-gold { background: var(--gold-grad); color: #111827; font-weight: 700; }
     .ios-btn-secondary { background: var(--bg-card-2); color: var(--text-primary); border: 1px solid var(--border); }
     .ios-btn-danger { background: var(--expense-soft); color: var(--expense); }
     .ios-btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 11px; }
@@ -892,6 +884,9 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .ios-pill.active-solid {
@@ -924,11 +919,11 @@
       padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px));
       overflow-y: auto;
       border-top: 1px solid var(--border-strong);
-      animation: fastSlideUp 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+      animation: fastSlideUp 0.15s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
     @keyframes fastSlideUp {
-      from { transform: translateY(34px); opacity: 0.75; }
+      from { transform: translateY(30px); opacity: 0.78; }
       to { transform: translateY(0); opacity: 1; }
     }
 
@@ -986,7 +981,7 @@
       border: 1px solid var(--border);
       background: var(--bg-input);
       border-radius: 16px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       margin-bottom: 9px;
       display: flex;
       align-items: center;
@@ -1002,7 +997,7 @@
 
     .radio-card.green-sel.selected {
       border-color: var(--green-border);
-      background: rgba(59, 122, 87, 0.14);
+      background: rgba(16, 185, 129, 0.14);
     }
 
     .cat-grid {
@@ -1071,7 +1066,7 @@
       top: calc(14px + env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(-80px);
-      background: #262629;
+      background: #1E222E;
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 9px 16px;
@@ -1079,7 +1074,7 @@
       font-size: 12.5px;
       font-weight: 600;
       z-index: 100;
-      transition: transform 0.18s ease;
+      transition: transform 0.16s ease;
       pointer-events: none;
     }
 
@@ -1097,46 +1092,35 @@
   <div class="ios-toast" id="iosToast"></div>
 
   <div class="app-shell">
-    <!-- Top Night-Sky Quick Capsule Bar -->
+    <!-- Contemporary Aurora Top Bar -->
     <div class="top-dock-wrap">
-      <div class="night-capsule">
-        <span class="capsule-star" style="top:10px; left:24%;"></span>
-        <span class="capsule-star" style="top:18px; left:46%;"></span>
-        <span class="capsule-star" style="top:8px; left:68%;"></span>
-        <span class="capsule-star" style="bottom:12px; left:58%;"></span>
-
-        <button class="cap-item" id="cap-profil" onclick="switchView('profil')" title="Profil & Yedekler">
-          <div class="cap-circle avatar" id="topAvatarBox">B</div>
-        </button>
-
-        <button class="cap-item" id="cap-abone" onclick="switchView('abone')">
-          <div class="cap-circle">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 14v4l2.5 1.5"/></svg>
+      <div class="aurora-bar">
+        <button class="profile-trigger" onclick="switchView('profil')" title="Profil ve Ayarlar">
+          <div class="avatar-ring" id="topAvatarBox">B</div>
+          <div style="min-width:0;">
+            <div id="topGreetingName" style="font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Merhaba</div>
+            <div id="topActiveBookLabel" style="font-size:11px; color:#94A3B8;">Kişisel Defter</div>
           </div>
-          <span>Abone/Fatura</span>
         </button>
 
-        <button class="cap-item" id="cap-hatirlatici" onclick="openRemindersSheet()">
-          <div class="cap-circle" style="position:relative;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span id="bellBadgeDot" class="hidden" style="position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:#FF453A;"></span>
-          </div>
-          <span>Hatırlatıcı</span>
-        </button>
+        <div class="quick-icon-row">
+          <button class="q-icon-btn" id="cap-abone" onclick="switchView('abone')" title="Abonelik ve Faturalar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 14v4l2.5 1.5"/></svg>
+          </button>
 
-        <button class="cap-item" id="cap-yardim" onclick="openHelpSheet()">
-          <div class="cap-circle">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <span>Yardım</span>
-        </button>
+          <button class="q-icon-btn" id="cap-hatirlatici" onclick="openRemindersSheet()" title="Hatırlatıcılar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="bellBadgeDot" class="hidden" style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:#FB7185;"></span>
+          </button>
 
-        <button class="cap-item" onclick="openProFeaturesSheet()">
-          <div class="cap-circle gold">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <span>Pro Paket</span>
-        </button>
+          <button class="q-icon-btn" id="cap-yardim" onclick="openHelpSheet()" title="Kısayollar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+
+          <button class="q-icon-btn" onclick="openSettingsSheet()" title="Ayarlar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1156,11 +1140,11 @@
               </button>
             </div>
             <button class="ring-btn" onclick="switchView('analiz')" title="Harcama Analizi">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="8" stroke="#3B82F6" stroke-width="3.2" stroke-dasharray="16 50" stroke-dashoffset="0"/>
-                <circle cx="12" cy="12" r="8" stroke="#10B981" stroke-width="3.2" stroke-dasharray="14 50" stroke-dashoffset="-16"/>
-                <circle cx="12" cy="12" r="8" stroke="#F59E0B" stroke-width="3.2" stroke-dasharray="12 50" stroke-dashoffset="-30"/>
-                <circle cx="12" cy="12" r="8" stroke="#EF4444" stroke-width="3.2" stroke-dasharray="10 50" stroke-dashoffset="-42"/>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" stroke="#38BDF8" stroke-width="3.2" stroke-dasharray="16 50" stroke-dashoffset="0"/>
+                <circle cx="12" cy="12" r="8" stroke="#34D399" stroke-width="3.2" stroke-dasharray="14 50" stroke-dashoffset="-16"/>
+                <circle cx="12" cy="12" r="8" stroke="#FBBF24" stroke-width="3.2" stroke-dasharray="12 50" stroke-dashoffset="-30"/>
+                <circle cx="12" cy="12" r="8" stroke="#FB7185" stroke-width="3.2" stroke-dasharray="10 50" stroke-dashoffset="-42"/>
               </svg>
             </button>
           </div>
@@ -1181,7 +1165,7 @@
 
           <div class="toolbar-right">
             <button class="tool-chip-btn" onclick="switchView('arama')" aria-label="Geçmiş Arama">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="15" y2="6"/><line x1="3" y1="12" x2="12" y2="12"/><line x1="3" y1="18" x2="10" y2="18"/><circle cx="17" cy="15" r="3"/><line x1="21" y1="19" x2="19.2" y2="17.2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
             <div class="tool-chip-btn nums" id="homeRecordCount">0 kayıt</div>
           </div>
@@ -1190,7 +1174,7 @@
         <div id="homeRecordsContainer"></div>
       </section>
 
-      <!-- VIEW 2: PROFIL, ALIŞKANLIKLAR & YEDEKLER (VIDEO 0:01 - 0:03) -->
+      <!-- VIEW 2: PROFIL, FOTOĞRAF YÜKLEME, ALIŞKANLIKLAR & YEDEKLER -->
       <section id="view-profil" class="tab-view">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
           <button class="sheet-close" onclick="switchView('home')">
@@ -1204,7 +1188,7 @@
         <div id="profileViewContent"></div>
       </section>
 
-      <!-- VIEW 3: ABONELİK VE FATURALAR (TAKVİM / TÜMÜ / FATURALAR - VIDEO 0:05) -->
+      <!-- VIEW 3: ABONELİK VE FATURALAR (TAKVİM / TÜMÜ / FATURALAR) -->
       <section id="view-abone" class="tab-view">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
           <button class="sheet-close" onclick="switchView('home')">
@@ -1223,7 +1207,7 @@
         <div id="subsViewContainer"></div>
       </section>
 
-      <!-- VIEW 4: HARCAMA ANALİZİ (GÜN / HAFTA / AY / YIL - VIDEO 0:21) -->
+      <!-- VIEW 4: HARCAMA ANALİZİ (GÜN / HAFTA / AY / YIL) -->
       <section id="view-analiz" class="tab-view">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
           <span style="font-size:20px; font-weight:700;">Harcamalar</span>
@@ -1240,7 +1224,7 @@
         <div id="analizViewContainer"></div>
       </section>
 
-      <!-- VIEW 5: KARTLAR & HESAPLAR (VIDEO 0:20) -->
+      <!-- VIEW 5: KARTLAR & HESAPLAR (BANKA AMBLEMLERİ İLE) -->
       <section id="view-kartlar" class="tab-view">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
           <span style="font-size:22px; font-weight:700;">Kartlar</span>
@@ -1249,7 +1233,7 @@
         <div id="kartlarViewContainer"></div>
       </section>
 
-      <!-- VIEW 6: GEÇMİŞ ARAMA (VIDEO 0:18) -->
+      <!-- VIEW 6: GEÇMİŞ ARAMA -->
       <section id="view-arama" class="tab-view">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
           <div>
@@ -1269,7 +1253,7 @@
         <div id="aramaResultsContainer"></div>
       </section>
 
-      <!-- VIEW 7: BORÇLAR & ALACAKLAR + BİRİKİM HEDEFLERİ (VIDEO 0:15) -->
+      <!-- VIEW 7: BORÇLAR & ALACAKLAR -->
       <section id="view-borclar" class="tab-view">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
           <span style="font-size:22px; font-weight:700;">Borçlar</span>
@@ -1294,11 +1278,8 @@
       </button>
     </div>
 
-    <!-- Expandable Bottom Dock Bar (Analiz, Kartlar, Arama, Borçlar - Video 0:13) -->
+    <!-- Expandable Bottom Dock Bar (Analiz, Kartlar, Arama, Borçlar - No bottom-left back arrow) -->
     <nav class="bottom-dock-bar" id="bottomDockBar">
-      <button class="dock-collapse-pill" onclick="toggleBottomDock()" aria-label="Menüyü Kapat">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
       <button class="dock-tab-btn" id="dock-analiz" onclick="switchView('analiz')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span>Analiz</span>
@@ -1335,10 +1316,10 @@
 
   <script>
     /* ============================================================
-       STATE, BOOKS (ORTAK BÜTÇE), LOGS, TRASH & STORAGE
+       STATE, BOOKS, LOGS, TRASH & STORAGE
        ============================================================ */
-    const STORAGE_KEY = 'gidertakip_v8_pro_suite';
-    const THEME_KEY = 'gidertakip_theme_v8';
+    const STORAGE_KEY = 'gidertakip_v9_aurora';
+    const THEME_KEY = 'gidertakip_theme_v9';
     let memFallback = null;
 
     function createEmptyState() {
@@ -1349,7 +1330,6 @@
           userEmail: '',
           avatarData: '',
           activeBookId: 'personal',
-          notificationsEnabled: false,
           privacyMode: false,
           wizardViewMode: 'new'
         },
@@ -1360,27 +1340,25 @@
         accounts: [],
         transactions: [],
         recurringRules: [],
-        subscriptions: [],
         reminders: [],
         savingsGoals: [],
         customCategories: [],
         activityLog: [],
         trash: [],
-        assets: [],
         debts: []
       };
     }
 
     function loadState() {
       try {
-        const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem('gidertakip_v7_fast_dark');
+        const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem('gidertakip_v8_pro_suite');
         if (!raw) return createEmptyState();
         const parsed = JSON.parse(raw);
         const base = createEmptyState();
         Object.assign(base, parsed);
         base.settings = Object.assign(createEmptyState().settings, parsed.settings || {});
         base.books = (parsed.books && parsed.books.length) ? parsed.books : base.books;
-        base.reminders = parsed.reminders || parsed.tasks || [];
+        base.reminders = parsed.reminders || [];
         base.savingsGoals = parsed.savingsGoals || [];
         base.customCategories = parsed.customCategories || [];
         base.activityLog = parsed.activityLog || [];
@@ -1410,7 +1388,7 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       const meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#121212' : '#F3F4F6');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0D0F14' : '#F1F5F9');
       try { window.localStorage.setItem(THEME_KEY, theme); } catch (e) {}
     }
 
@@ -1426,7 +1404,7 @@
     let bottomDockOpen = false;
 
     /* ============================================================
-       ICONS & CATALOGS
+       ICONS, BANK EMBLEMS & POPULAR SUBSCRIPTION CATALOG
        ============================================================ */
     const ICONS = {
       cart: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
@@ -1447,46 +1425,68 @@
       trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`
     };
 
+    const POPULAR_SUB_PRESETS = [
+      { name: 'YouTube Premium', badge: 'YT', color: '#EF4444', tariffInfo: 'Güncel Tarife: Bireysel 79,99 ₺ • Aile 159,99 ₺ • Öğrenci 52,99 ₺ / ay' },
+      { name: 'Spotify', badge: 'SP', color: '#22C55E', tariffInfo: 'Güncel Tarife: Bireysel 59,99 ₺ • Duo 79,99 ₺ • Aile 99,99 ₺ / ay' },
+      { name: 'Netflix', badge: 'NF', color: '#DC2626', tariffInfo: 'Güncel Tarife: Temel 149,99 ₺ • Standart 229,99 ₺ • Özel 299,99 ₺ / ay' },
+      { name: 'iCloud+', badge: 'iC', color: '#38BDF8', tariffInfo: 'Güncel Tarife: 50 GB 24,99 ₺ • 200 GB 79,99 ₺ • 2 TB 249,99 ₺ / ay' },
+      { name: 'Amazon Prime', badge: 'PR', color: '#0284C7', tariffInfo: 'Güncel Tarife: Prime Üyelik 49,90 ₺ / ay' },
+      { name: 'Disney+', badge: 'D+', color: '#2563EB', tariffInfo: 'Güncel Tarife: Aylık Paket 164,90 ₺ / ay' }
+    ];
+
     const BASE_EXPENSE_CATS = [
-      { id: 'Market', icon: 'cart', color: '#16A34A' },
-      { id: 'Yeme içme', icon: 'food', color: '#DC2626' },
-      { id: 'Ulaşım', icon: 'car', color: '#3B82F6' },
-      { id: 'Fatura', icon: 'bolt', color: '#059669' },
-      { id: 'Abonelik', icon: 'film', color: '#7C3AED' },
-      { id: 'Alışveriş', icon: 'bag', color: '#D97706' },
-      { id: 'Sağlık', icon: 'heart', color: '#E11D48' },
-      { id: 'Ev', icon: 'home', color: '#4F46E5' },
-      { id: 'Eğlence', icon: 'film', color: '#9333EA' },
+      { id: 'Market', icon: 'cart', color: '#10B981' },
+      { id: 'Yeme içme', icon: 'food', color: '#F43F5E' },
+      { id: 'Ulaşım', icon: 'car', color: '#0EA5E9' },
+      { id: 'Fatura', icon: 'bolt', color: '#14B8A6' },
+      { id: 'Abonelik', icon: 'film', color: '#8B5CF6' },
+      { id: 'Alışveriş', icon: 'bag', color: '#F59E0B' },
+      { id: 'Sağlık', icon: 'heart', color: '#EC4899' },
+      { id: 'Ev', icon: 'home', color: '#6366F1' },
+      { id: 'Eğlence', icon: 'film', color: '#A855F7' },
       { id: 'Eğitim', icon: 'book', color: '#0284C7' },
       { id: 'Seyahat', icon: 'plane', color: '#0D9488' },
-      { id: 'Finans', icon: 'bank', color: '#334155' },
-      { id: 'Diğer', icon: 'box', color: '#6B7280' }
+      { id: 'Finans', icon: 'bank', color: '#475569' },
+      { id: 'Diğer', icon: 'box', color: '#64748B' }
     ];
 
     const INCOME_CATS = [
-      { id: 'Maaş', icon: 'briefcase', color: '#16A34A' },
-      { id: 'Ek Gelir', icon: 'trend', color: '#3B82F6' },
+      { id: 'Maaş', icon: 'briefcase', color: '#10B981' },
+      { id: 'Ek Gelir', icon: 'trend', color: '#0EA5E9' },
       { id: 'Yatırım', icon: 'bank', color: '#6366F1' },
-      { id: 'Diğer', icon: 'box', color: '#6B7280' }
+      { id: 'Diğer', icon: 'box', color: '#64748B' }
     ];
 
     const OTHER_SUB_CATS = ['Aidat Ödemesi', 'Yakıt Ödemesi', 'Vergi / Ceza', 'Bakım / Tamir', 'Hediye / Bağış'];
 
     const TURKISH_BANKS = [
-      { id: 'akbank', name: 'Akbank', badgeText: 'AKBANK', bg: '#DC2626' },
-      { id: 'garanti', name: 'Garanti BBVA', badgeText: 'GARANTİ', bg: '#059669' },
-      { id: 'yapikredi', name: 'Yapı Kredi', badgeText: 'YAPI KREDİ', bg: '#4F46E5' },
-      { id: 'isbank', name: 'İş Bankası', badgeText: 'İŞ BANK', bg: '#1D4ED8' },
-      { id: 'qnb', name: 'QNB', badgeText: 'QNB', bg: '#1E3A8A' },
-      { id: 'ziraat', name: 'Ziraat Bankası', badgeText: 'ZİRAAT', bg: '#B91C1C' },
-      { id: 'enpara', name: 'Enpara.com', badgeText: 'ENPARA', bg: '#7C3AED' },
-      { id: 'denizbank', name: 'DenizBank', badgeText: 'DENİZ', bg: '#0284C7' },
-      { id: 'papara', name: 'Papara', badgeText: 'PAPARA', bg: '#27272A' },
-      { id: 'cuzdan', name: 'Cüzdan (Nakit)', badgeText: 'CÜZDAN', bg: '#6D28D9' }
+      { id: 'akbank', name: 'Akbank', short: 'AK', bg: '#DC2626' },
+      { id: 'garanti', name: 'Garanti BBVA', short: 'GB', bg: '#059669' },
+      { id: 'yapikredi', name: 'Yapı Kredi', short: 'YK', bg: '#4F46E5' },
+      { id: 'isbank', name: 'İş Bankası', short: 'İŞ', bg: '#1D4ED8' },
+      { id: 'qnb', name: 'QNB', short: 'QNB', bg: '#1E3A8A' },
+      { id: 'ziraat', name: 'Ziraat Bankası', short: 'ZB', bg: '#B91C1C' },
+      { id: 'enpara', name: 'Enpara.com', short: 'EN', bg: '#7C3AED' },
+      { id: 'denizbank', name: 'DenizBank', short: 'DZ', bg: '#0284C7' },
+      { id: 'papara', name: 'Papara', short: 'PP', bg: '#27272A' },
+      { id: 'cuzdan', name: 'Cüzdan (Nakit)', short: '₺', bg: '#0D9488' }
     ];
 
+    function renderBankEmblem(bankId, bankBg, bankShort, size = 32) {
+      const b = TURKISH_BANKS.find(x => x.id === bankId) || { bg: bankBg || '#0284C7', short: bankShort || '₺' };
+      const bg = bankBg || b.bg;
+      const lbl = bankShort || b.short;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 36 36" style="border-radius:10px; flex-shrink:0;">
+          <rect width="36" height="36" rx="10" fill="${bg}" />
+          <circle cx="29" cy="7" r="9" fill="rgba(255,255,255,0.14)" />
+          <text x="18" y="22" text-anchor="middle" fill="#FFFFFF" font-size="${lbl.length > 2 ? '10' : '12.5'}" font-weight="800" font-family="system-ui, sans-serif">${escapeHtml(lbl)}</text>
+        </svg>
+      `;
+    }
+
     function getAllExpenseCats() {
-      const custom = (state.customCategories || []).map(c => ({ id: c.name, icon: 'box', color: c.color || '#5E7CE2' }));
+      const custom = (state.customCategories || []).map(c => ({ id: c.name, icon: 'box', color: c.color || '#0284C7' }));
       return [...BASE_EXPENSE_CATS.slice(0, -1), ...custom, BASE_EXPENSE_CATS[BASE_EXPENSE_CATS.length - 1]];
     }
 
@@ -1505,23 +1505,11 @@
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
-    function getCurrentYM() {
-      const d = new Date();
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-    }
-
     function fmtDateTR(iso) {
       if (!iso) return '';
       const [y, m, d] = iso.split('-').map(Number);
       const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
       return `${d} ${months[m - 1]} ${y}`;
-    }
-
-    function fmtShortDate(iso) {
-      if (!iso) return '';
-      const [, m, d] = iso.split('-').map(Number);
-      const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
-      return `${months[m - 1]} ${d}`;
     }
 
     function fmtYMTR(ym, upper = false) {
@@ -1545,7 +1533,7 @@
     }
 
     function getCatMeta(type, catName) {
-      if (type === 'transfer') return { icon: ICONS.card, color: '#5E7CE2' };
+      if (type === 'transfer') return { icon: ICONS.card, color: '#0284C7' };
       const list = type === 'income' ? INCOME_CATS : getAllExpenseCats();
       const found = list.find(c => c.id === catName) || list[list.length - 1];
       return { icon: ICONS[found.icon] || ICONS.box, color: found.color };
@@ -1659,34 +1647,36 @@
       return Number(bal.toFixed(2));
     }
 
-    function getDueDayForCard(acc) {
-      if (acc.dueDay) return Number(acc.dueDay);
-      const cut = Number(acc.statementDay) || 1;
-      const offset = Number(acc.dueOffsetDays) || 10;
-      return ((cut - 1 + offset) % 28) + 1;
-    }
-
-    function getDaysUntilDueDay(dueDay) {
-      const targetDay = Math.min(28, Math.max(1, Number(dueDay) || 10));
-      const now = new Date();
-      const todayDay = now.getDate();
-      if (todayDay === targetDay) return 0;
-      if (todayDay < targetDay) return targetDay - todayDay;
-      const nextMonthDue = new Date(now.getFullYear(), now.getMonth() + 1, targetDay);
-      const todayZero = new Date(now.getFullYear(), now.getMonth(), todayDay);
-      return Math.round((nextMonthDue - todayZero) / 86400000);
-    }
-
     function checkRemindersBell() {
       const dot = document.getElementById('bellBadgeDot');
       const hasPendingRem = (state.reminders || []).some(r => !r.done);
-      const hasDueCard = state.accounts.some(a => a.type === 'credit' && getAccountBalance(a) > 0 && getDaysUntilDueDay(getDueDayForCard(a)) <= 3);
-      if (dot) dot.classList.toggle('hidden', !(hasPendingRem || hasDueCard));
+      if (dot) dot.classList.toggle('hidden', !hasPendingRem);
     }
 
     /* ============================================================
-       NAVIGATION & BOTTOM DOCK (4-SQUARE BUTTON)
+       NAVIGATION, FAB RESET & BOTTOM DOCK
        ============================================================ */
+    function resetMainPlusButton(viewId) {
+      const plusBtn = document.getElementById('mainPlusBtn');
+      if (!plusBtn) return;
+      if (viewId === 'kartlar') {
+        plusBtn.style.borderRadius = '16px';
+        plusBtn.style.width = 'auto';
+        plusBtn.style.padding = '0 16px';
+        plusBtn.innerHTML = `<span style="font-size:14.5px;font-weight:700;">+ Kart</span>`;
+      } else if (viewId === 'borclar') {
+        plusBtn.style.borderRadius = '16px';
+        plusBtn.style.width = 'auto';
+        plusBtn.style.padding = '0 16px';
+        plusBtn.innerHTML = `<span style="font-size:14.5px;font-weight:700;">+ Borç</span>`;
+      } else {
+        plusBtn.style.borderRadius = '20px';
+        plusBtn.style.width = '56px';
+        plusBtn.style.padding = '0';
+        plusBtn.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
+      }
+    }
+
     function toggleBottomDock() {
       bottomDockOpen = !bottomDockOpen;
       document.getElementById('bottomDockBar').classList.toggle('open', bottomDockOpen);
@@ -1709,7 +1699,7 @@
       const target = document.getElementById('view-' + viewId);
       if (target) target.classList.add('active');
 
-      document.querySelectorAll('.cap-item').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.q-icon-btn').forEach(btn => btn.classList.remove('active'));
       const capBtn = document.getElementById('cap-' + viewId);
       if (capBtn) capBtn.classList.add('active');
 
@@ -1717,26 +1707,7 @@
       const dockBtn = document.getElementById('dock-' + viewId);
       if (dockBtn) dockBtn.classList.add('active');
 
-      const plusBtn = document.getElementById('mainPlusBtn');
-      if (plusBtn) {
-        if (viewId === 'kartlar') {
-          plusBtn.style.borderRadius = '18px';
-          plusBtn.style.width = 'auto';
-          plusBtn.style.padding = '0 16px';
-          plusBtn.innerHTML = `<span style="font-size:15px;font-weight:700;">+ Kart</span>`;
-        } else if (viewId === 'borclar') {
-          plusBtn.style.borderRadius = '18px';
-          plusBtn.style.width = 'auto';
-          plusBtn.style.padding = '0 16px';
-          plusBtn.innerHTML = `<span style="font-size:15px;font-weight:700;">+ Borç</span>`;
-        } else {
-          plusBtn.style.borderRadius = '50%';
-          plusBtn.style.width = '56px';
-          plusBtn.style.padding = '0';
-          plusBtn.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
-        }
-      }
-
+      resetMainPlusButton(viewId);
       renderAll();
     }
 
@@ -1747,6 +1718,7 @@
 
     function closeSheet() {
       document.getElementById('sheetBackdrop').classList.remove('open');
+      resetMainPlusButton(currentView);
     }
 
     function openSubModal(html) {
@@ -1766,12 +1738,15 @@
       document.getElementById('periodMonthTitle').textContent = period.monthHeader;
 
       const uName = (state.settings.userName || '').trim();
+      const activeBook = state.books.find(b => b.id === state.settings.activeBookId) || state.books[0];
       const avBox = document.getElementById('topAvatarBox');
       if (state.settings.avatarData) {
         avBox.innerHTML = `<img src="${state.settings.avatarData}" alt="Profil" />`;
       } else {
         avBox.textContent = uName ? uName[0].toUpperCase() : 'B';
       }
+      document.getElementById('topGreetingName').textContent = uName ? `Merhaba ${uName}` : 'Merhaba';
+      document.getElementById('topActiveBookLabel').textContent = `${activeBook.name} Defteri`;
 
       const bookTxs = getBookTransactions();
       let periodIncome = 0, periodExpense = 0;
@@ -1787,7 +1762,7 @@
         metricBlock.innerHTML = `
           <div class="metric-left">
             <div class="metric-badge-icon income">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg>
             </div>
             <div>
               <div class="metric-kicker">TOPLAM GELİR</div>
@@ -1799,7 +1774,7 @@
         metricBlock.innerHTML = `
           <div class="metric-left">
             <div class="metric-badge-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </div>
             <div>
               <div class="metric-kicker">TOPLAM GİDER</div>
@@ -1940,25 +1915,23 @@
     }
 
     /* ============================================================
-       RENDER 2: PROFIL (VIDEO 0:01 - 0:03)
+       RENDER 2: PROFIL (FOTOĞRAF YÜKLEME, ALIŞKANLIKLAR & YEDEKLER)
        ============================================================ */
     function renderProfileView() {
       const el = document.getElementById('profileViewContent');
       const uName = (state.settings.userName || '').trim() || 'Kullanıcı';
-      const uMail = (state.settings.userEmail || '').trim() || 'Yerel Hesap • Cihazda Saklı';
+      const uMail = (state.settings.userEmail || '').trim() || 'Profil fotoğrafı ve isim eklemek için dokun';
       const bookTxs = getBookTransactions();
       const period = getPeriodBounds(0);
       const thisMonthCount = bookTxs.filter(t => t.date >= period.startISO && t.date <= period.endISO).length;
 
-      // Alışkanlıkların: En Çok Harcadığın Kategori
       const catSums = {};
       bookTxs.filter(t => t.type === 'expense').forEach(t => {
         catSums[t.category] = (catSums[t.category] || 0) + Number(t.amount);
       });
       const topCatEntry = Object.entries(catSums).sort((a, b) => b[1] - a[1])[0];
-      const topCatMeta = topCatEntry ? getCatMeta('expense', topCatEntry[0]) : { icon: ICONS.box, color: '#5E7CE2' };
+      const topCatMeta = topCatEntry ? getCatMeta('expense', topCatEntry[0]) : { icon: ICONS.box, color: '#0284C7' };
 
-      // En Çok Kullandığın Kart
       const accCounts = {};
       bookTxs.forEach(t => {
         const key = t.accountId || 'cardless';
@@ -1971,43 +1944,33 @@
       const activeBook = state.books.find(b => b.id === state.settings.activeBookId) || state.books[0];
 
       el.innerHTML = `
-        <div style="text-align:center; margin-bottom:14px;">
-          <div onclick="openEditProfileSheet()" style="width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(145deg,#374151,#1F2937);border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#FFF;overflow:hidden;cursor:pointer;">
+        <div style="text-align:center; margin-bottom:16px;">
+          <div onclick="openEditProfileSheet()" style="position:relative; width:82px; height:82px; border-radius:26px; margin:0 auto 10px; background:linear-gradient(135deg,#0284C7,#6366F1); border:2px solid var(--border-strong); display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700; color:#FFF; overflow:hidden; cursor:pointer;">
             ${state.settings.avatarData ? `<img src="${state.settings.avatarData}" style="width:100%;height:100%;object-fit:cover;" />` : uName[0].toUpperCase()}
           </div>
+          <button class="ios-pill active-solid" onclick="openEditProfileSheet()" style="margin-bottom:8px;">📷 Fotoğraf Yükle / Düzenle</button>
           <div style="font-size:20px; font-weight:700;">${escapeHtml(uName)}</div>
           <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">${escapeHtml(uMail)}</div>
         </div>
 
-        <div class="pro-gold-banner" onclick="openProFeaturesSheet()">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="font-size:18px;">★</span>
-            <div>
-              <div style="font-size:14px; font-weight:800;">Pro Özellikler Aktif</div>
-              <div style="font-size:11.5px; opacity:0.85;">Takvim • PDF Rapor • Ortak Bütçe • Çöp Kutusu</div>
-            </div>
-          </div>
-          <span style="font-weight:800; font-size:16px;">›</span>
-        </div>
-
         <div class="stat-4-grid">
           <div class="stat-4-card" onclick="switchView('arama')">
-            <div style="color:#60A5FA;">☰</div>
+            <div style="color:#38BDF8;">☰</div>
             <div class="stat-4-num nums">${bookTxs.length}</div>
             <div class="stat-4-lbl">Toplam kayıt</div>
           </div>
           <div class="stat-4-card" onclick="switchView('home')">
-            <div style="color:#F59E0B;">📅</div>
+            <div style="color:#FBBF24;">📅</div>
             <div class="stat-4-num nums">${thisMonthCount}</div>
             <div class="stat-4-lbl">Bu ay kayıt</div>
           </div>
           <div class="stat-4-card" onclick="switchView('kartlar')">
-            <div style="color:#A855F7;">💳</div>
+            <div style="color:#C084FC;">💳</div>
             <div class="stat-4-num nums">${state.accounts.length}</div>
             <div class="stat-4-lbl">Kart ve hesap</div>
           </div>
           <div class="stat-4-card" onclick="openSavingsGoalsSheet()">
-            <div style="color:#32D74B;">🎯</div>
+            <div style="color:#34D399;">🎯</div>
             <div class="stat-4-num nums">${state.savingsGoals.length}</div>
             <div class="stat-4-lbl">Birikim hedefi</div>
           </div>
@@ -2032,7 +1995,7 @@
           <div class="ios-card" style="margin-bottom:0;">
             <div style="font-size:11px; color:var(--text-secondary); margin-bottom:8px;">En Çok Kullandığın</div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <div class="squircle" style="width:32px;height:32px;background:#D97706;">${ICONS.card}</div>
+              ${topAccObj ? renderBankEmblem(topAccObj.bankId, topAccObj.bankBg, topAccObj.bankShort, 32) : `<div class="squircle" style="width:32px;height:32px;background:#0284C7;">${ICONS.card}</div>`}
               <div style="min-width:0;">
                 <div style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(topAccName)}</div>
                 <div style="font-size:11.5px; color:var(--text-secondary);">${topAccEntry ? `${topAccEntry[1]} işlem` : '0 işlem'}</div>
@@ -2045,20 +2008,10 @@
         <div class="ios-group">
           <div class="ios-row" onclick="openEditProfileSheet()">
             <div class="tx-left">
-              <div class="squircle" style="background:#3B82F6;">👤</div>
+              <div class="squircle" style="background:#0284C7;">📷</div>
               <div class="tx-info">
-                <div class="tx-title">Ad ve fotoğraf</div>
+                <div class="tx-title">Profil Fotoğrafı ve İsim</div>
                 <div class="tx-meta">${escapeHtml(uName)}</div>
-              </div>
-            </div>
-            <span style="color:var(--text-secondary);">›</span>
-          </div>
-          <div class="ios-row" onclick="openEditProfileSheet()">
-            <div class="tx-left">
-              <div class="squircle" style="background:#6366F1;">✉</div>
-              <div class="tx-info">
-                <div class="tx-title">E-posta ve Not</div>
-                <div class="tx-meta">${escapeHtml(uMail)}</div>
               </div>
             </div>
             <span style="color:var(--text-secondary);">›</span>
@@ -2103,7 +2056,7 @@
           </div>
           <div class="ios-row" onclick="openTrashSheet()">
             <div class="tx-left">
-              <div class="squircle" style="background:#DC2626;">🗑</div>
+              <div class="squircle" style="background:#E11D48;">🗑</div>
               <div class="tx-info">
                 <div class="tx-title">Çöp Kutusu</div>
                 <div class="tx-meta">${state.trash.length > 0 ? `${state.trash.length} silinen kayıt` : 'Silinen kayıt yok'}</div>
@@ -2117,18 +2070,24 @@
 
     function openEditProfileSheet() {
       openSheet(`
-        <div class="sheet-head"><span class="sheet-title">Ad ve Fotoğraf</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
+        <div class="sheet-head"><span class="sheet-title">Profil Fotoğrafı ve İsim</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
+        <div style="text-align:center; margin-bottom:14px;">
+          <div id="previewAvatarBox" style="width:84px;height:84px;border-radius:26px;margin:0 auto 10px;background:linear-gradient(135deg,#0284C7,#6366F1);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#FFF;overflow:hidden;">
+            ${state.settings.avatarData ? `<img src="${state.settings.avatarData}" style="width:100%;height:100%;object-fit:cover;" />` : ((state.settings.userName || 'B')[0].toUpperCase())}
+          </div>
+          <label class="ios-btn ios-btn-secondary ios-btn-sm" style="cursor:pointer;">
+            📷 Galeriden Fotoğraf Seç
+            <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+          </label>
+          ${state.settings.avatarData ? `<button type="button" class="ios-btn ios-btn-danger ios-btn-sm" style="margin-left:6px;" onclick="state.settings.avatarData=''; saveState(); openEditProfileSheet(); renderAll();">Kaldır</button>` : ''}
+        </div>
         <div class="form-group">
-          <label class="form-label">Ad Soyad</label>
+          <label class="form-label">Adınız</label>
           <input type="text" id="profNameInp" class="ios-input" value="${escapeHtml(state.settings.userName || '')}" placeholder="Adınız" />
         </div>
         <div class="form-group">
           <label class="form-label">E-posta (İsteğe bağlı)</label>
           <input type="email" id="profEmailInp" class="ios-input" value="${escapeHtml(state.settings.userEmail || '')}" placeholder="ornek@mail.com" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Profil Fotoğrafı</label>
-          <input type="file" accept="image/*" class="ios-input" style="font-size:13px;" onchange="handleAvatarUpload(event)" />
         </div>
         <button class="ios-btn ios-btn-primary ios-btn-full" onclick="saveProfileEdit()">Kaydet</button>
       `);
@@ -2139,10 +2098,22 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        state.settings.avatarData = ev.target.result;
-        saveState();
-        renderAll();
-        showToast('Profil fotoğrafı güncellendi');
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSide = 220;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          state.settings.avatarData = canvas.toDataURL('image/jpeg', 0.82);
+          saveState();
+          openEditProfileSheet();
+          renderAll();
+          showToast('Profil fotoğrafı yüklendi');
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -2352,7 +2323,7 @@
     }
 
     /* ============================================================
-       RENDER 4: ANALİZ (GÜN / HAFTA / AY / YIL + PDF RAPOR - VIDEO 0:21)
+       RENDER 4: ANALİZ (GÜN / HAFTA / AY / YIL + PDF RAPOR)
        ============================================================ */
     function setAnalizRange(range) {
       analizRange = range;
@@ -2440,7 +2411,7 @@
     }
 
     /* ============================================================
-       RENDER 5: KARTLAR (VIDEO 0:20)
+       RENDER 5: KARTLAR (BANKA AMBLEMLERİ İLE)
        ============================================================ */
     function renderKartlarView() {
       const el = document.getElementById('kartlarViewContainer');
@@ -2469,7 +2440,10 @@
       const cikis = cardTxs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
 
       const pillsHtml = state.accounts.map(a => `
-        <button class="ios-pill ${a.id === acc.id ? 'active-solid' : ''}" onclick="selectedCardIdInView='${a.id}'; renderKartlarView();">${escapeHtml(a.name)}</button>
+        <button class="ios-pill ${a.id === acc.id ? 'active-solid' : ''}" onclick="selectedCardIdInView='${a.id}'; renderKartlarView();">
+          ${renderBankEmblem(a.bankId, a.bankBg, a.bankShort, 18)}
+          <span>${escapeHtml(a.name)}</span>
+        </button>
       `).join('');
 
       el.innerHTML = `
@@ -2490,12 +2464,15 @@
         </div>
 
         <div class="ios-card" style="padding:0; overflow:hidden;">
-          <div style="background:linear-gradient(135deg, ${acc.bankBg || '#6D28D9'}, #3B0764); padding:14px 16px; display:flex; align-items:center; gap:10px; color:#FFF;">
-            <div style="width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">${ICONS.card}</div>
-            <div>
-              <div style="font-size:15px; font-weight:700;">${escapeHtml(acc.name)}</div>
-              <div style="font-size:10.5px; opacity:0.8; letter-spacing:0.05em;">${isCC ? 'KREDİ KARTI' : (acc.type === 'bank' ? 'BANKA HESABI' : 'NAKİT')}</div>
+          <div style="background:linear-gradient(135deg, ${acc.bankBg || '#0284C7'}, #0F172A); padding:15px 16px; display:flex; align-items:center; justify-content:space-between; color:#FFF;">
+            <div style="display:flex; align-items:center; gap:11px;">
+              ${renderBankEmblem(acc.bankId, 'rgba(255,255,255,0.22)', acc.bankShort, 36)}
+              <div>
+                <div style="font-size:15.5px; font-weight:700;">${escapeHtml(acc.name)}</div>
+                <div style="font-size:10.5px; opacity:0.82; letter-spacing:0.05em;">${isCC ? 'KREDİ KARTI' : (acc.type === 'bank' ? 'BANKA KARTI' : 'NAKİT')}</div>
+              </div>
             </div>
+            <svg width="24" height="18" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="26" height="18" rx="4" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/><line x1="9" y1="1" x2="9" y2="19" stroke="rgba(255,255,255,0.4)"/><line x1="19" y1="1" x2="19" y2="19" stroke="rgba(255,255,255,0.4)"/></svg>
           </div>
           <div style="padding:16px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2547,7 +2524,7 @@
     }
 
     /* ============================================================
-       RENDER 6: GEÇMİŞ ARAMA (VIDEO 0:18)
+       RENDER 6: GEÇMİŞ ARAMA
        ============================================================ */
     function setAramaType(t) {
       aramaType = t;
@@ -2575,7 +2552,7 @@
     }
 
     /* ============================================================
-       RENDER 7: BORÇLAR & ALACAKLAR (VIDEO 0:15)
+       RENDER 7: BORÇLAR & ALACAKLAR
        ============================================================ */
     function renderBorclarView() {
       const el = document.getElementById('borclarViewContainer');
@@ -2656,7 +2633,7 @@
     }
 
     /* ============================================================
-       ROCKET BUTTON -> "HIZLI EKLE" SHEET (VIDEO 0:25)
+       ROCKET BUTTON -> "HIZLI EKLE" SHEET
        ============================================================ */
     let fastType = 'expense';
 
@@ -2718,7 +2695,7 @@
     }
 
     /* ============================================================
-       3-STEP WIZARD SHEET + ESKİ GÖRÜNÜM (VIDEO 0:27 - 0:39)
+       3-STEP WIZARD SHEET + POPULAR SUBSCRIPTION PRESETS & TARIFFS
        ============================================================ */
     let wiz = {
       step: 1,
@@ -2733,6 +2710,7 @@
       date: '',
       receiptData: '',
       isSubscription: false,
+      selectedSubPreset: null,
       durationType: 'unlimited',
       paymentCount: 12,
       endYM: ''
@@ -2747,10 +2725,10 @@
     function openWizardSheet(type = 'expense', asSub = false) {
       const quickAcc = state.accounts.find(a => a.useInQuickEntry) || state.accounts[0];
       wiz = {
-        step: 1,
+        step: asSub ? 3 : 1,
         type,
         accountId: quickAcc ? quickAcc.id : 'cardless',
-        category: type === 'income' ? 'Maaş' : 'Market',
+        category: asSub ? 'Abonelik' : (type === 'income' ? 'Maaş' : 'Market'),
         subCategory: '',
         title: '',
         description: '',
@@ -2759,11 +2737,40 @@
         date: todayISO(),
         receiptData: '',
         isSubscription: asSub,
+        selectedSubPreset: null,
         durationType: 'unlimited',
         paymentCount: 12,
         endYM: getDefaultEndYM(12)
       };
       renderWizardSheet();
+    }
+
+    function selectSubPreset(name) {
+      const preset = POPULAR_SUB_PRESETS.find(p => p.name === name);
+      if (!preset) return;
+      wiz.selectedSubPreset = preset;
+      wiz.title = preset.name;
+      wiz.category = 'Abonelik';
+      wiz.isSubscription = true;
+      renderWizardSheet();
+    }
+
+    function renderSubPresetBox() {
+      if (!wiz.isSubscription && wiz.category !== 'Abonelik') return '';
+      return `
+        <div class="ios-card" style="padding:11px; margin-bottom:10px; background:var(--bg-input);">
+          <div style="font-size:11px; font-weight:700; color:var(--text-secondary); margin-bottom:7px;">POPÜLER ABONELİKLER (HIZLI SEÇİM)</div>
+          <div class="sub-preset-grid">
+            ${POPULAR_SUB_PRESETS.map(p => `
+              <button type="button" class="sub-preset-btn ${wiz.title === p.name ? 'active' : ''}" onclick="selectSubPreset('${p.name}')">
+                <span style="width:24px;height:24px;border-radius:7px;background:${p.color};color:#FFF;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;">${p.badge}</span>
+                <span style="font-size:10.5px; font-weight:600; text-align:center;">${p.name}</span>
+              </button>
+            `).join('')}
+          </div>
+          ${wiz.selectedSubPreset ? `<div style="font-size:11.5px; color:var(--accent); font-weight:600; line-height:1.4;">ℹ ${wiz.selectedSubPreset.tariffInfo}</div>` : `<div style="font-size:11px; color:var(--text-secondary);">Seçtiğiniz platformun güncel Türkiye tarife ücretleri burada görünür; tutarı kendiniz girin.</div>`}
+        </div>
+      `;
     }
 
     function renderWizardSheet() {
@@ -2777,7 +2784,7 @@
         </div>
       `;
 
-      // ESKİ GÖRÜNÜM (VIDEO 0:29 - SINGLE SCREEN)
+      // ESKİ GÖRÜNÜM
       if (!isNew) {
         const cats = wiz.type === 'income' ? INCOME_CATS : getAllExpenseCats();
         openSheet(`
@@ -2787,13 +2794,14 @@
             <button class="sheet-close" onclick="closeSheet()">✕</button>
           </div>
           <div class="pill-row" style="margin-top:0; margin-bottom:10px;">
-            ${state.accounts.map(a => `<button type="button" class="ios-pill ${wiz.accountId === a.id ? 'active-solid' : ''}" onclick="wiz.accountId='${a.id}'; renderWizardSheet();">💳 ${escapeHtml(a.name)}</button>`).join('')}
+            ${state.accounts.map(a => `<button type="button" class="ios-pill ${wiz.accountId === a.id ? 'active-solid' : ''}" onclick="wiz.accountId='${a.id}'; renderWizardSheet();">${renderBankEmblem(a.bankId, a.bankBg, a.bankShort, 16)} ${escapeHtml(a.name)}</button>`).join('')}
             <button type="button" class="ios-pill ${wiz.accountId === 'cardless' ? 'active-solid' : ''}" onclick="wiz.accountId='cardless'; renderWizardSheet();">⇄ Kartsız</button>
             <button type="button" class="ios-pill" onclick="openAddCardSheet(true)">+ Kart ekle</button>
           </div>
           <div class="pill-row" style="margin-top:0; margin-bottom:12px;">
-            ${cats.map(c => `<button type="button" class="ios-pill ${wiz.category === c.id ? 'active-solid' : ''}" onclick="wiz.category='${c.id}'; renderWizardSheet();">${escapeHtml(c.id)}</button>`).join('')}
+            ${cats.map(c => `<button type="button" class="ios-pill ${wiz.category === c.id ? 'active-solid' : ''}" onclick="wiz.category='${c.id}'; if(c.id==='Abonelik') wiz.isSubscription=true; renderWizardSheet();">${escapeHtml(c.id)}</button>`).join('')}
           </div>
+          ${renderSubPresetBox()}
           <div class="form-group">
             <input type="text" class="ios-input" value="${escapeHtml(wiz.title)}" placeholder="Başlık (isteğe bağlı)" oninput="wiz.title=this.value" />
           </div>
@@ -2814,7 +2822,7 @@
         return;
       }
 
-      // YENİ GÖRÜNÜM: 3 ADIMLI AKIŞ (VIDEO 0:27 -> 0:32 -> 0:34)
+      // YENİ GÖRÜNÜM: 3 ADIMLI AKIŞ
       const stepHeader = `
         ${toggleBar}
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -2832,11 +2840,10 @@
       `;
 
       if (wiz.step === 1) {
-        // ADIM 1 / 3: Hangi kartla ödedin?
         const cardsHtml = state.accounts.map(a => `
           <div class="radio-card ${wiz.accountId === a.id ? 'selected' : ''}" onclick="wiz.accountId='${a.id}'; wiz.step=2; renderWizardSheet();">
             <div style="display:flex; align-items:center; gap:10px;">
-              <div class="squircle" style="width:32px;height:32px;background:${a.bankBg || '#6D28D9'};">${ICONS.card}</div>
+              ${renderBankEmblem(a.bankId, a.bankBg, a.bankShort, 32)}
               <span style="font-size:15px; font-weight:600;">${escapeHtml(a.name)}</span>
             </div>
             <span style="color:var(--accent); font-weight:700;">${wiz.accountId === a.id ? '✓' : '›'}</span>
@@ -2867,7 +2874,6 @@
           </div>
         `);
       } else if (wiz.step === 2) {
-        // ADIM 2 / 3: Ne için harcadın?
         const selAcc = state.accounts.find(a => a.id === wiz.accountId);
         const cats = wiz.type === 'income' ? INCOME_CATS : getAllExpenseCats();
 
@@ -2906,7 +2912,6 @@
           ${otherBox}
         `);
       } else {
-        // ADIM 3 / 3: Ne kadar? (Video 0:34)
         const selAcc = state.accounts.find(a => a.id === wiz.accountId);
         openSheet(`
           ${stepHeader}
@@ -2914,7 +2919,9 @@
             <span class="ios-pill active-solid">${wiz.accountId === 'cardless' ? 'Kartsız' : escapeHtml(selAcc ? selAcc.name : 'Cüzdan')}</span>
             <span class="ios-pill">${escapeHtml(wiz.subCategory || wiz.category)}</span>
           </div>
-          <h2 style="font-size:24px; font-weight:700; margin-bottom:14px;">Ne kadar?</h2>
+          <h2 style="font-size:24px; font-weight:700; margin-bottom:12px;">Ne kadar?</h2>
+
+          ${renderSubPresetBox()}
 
           <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:10px;">
             <input type="text" class="ios-input" value="${escapeHtml(wiz.title)}" placeholder="Başlık (isteğe bağlı)" oninput="wiz.title=this.value" />
@@ -2995,7 +3002,7 @@
     function saveCustomCategory() {
       const name = document.getElementById('newCatNameInp')?.value.trim();
       if (!name) return;
-      state.customCategories.push({ name, color: '#5E7CE2' });
+      state.customCategories.push({ name, color: '#0284C7' });
       wiz.category = name;
       wiz.step = 3;
       saveState(); closeSubModal(); renderWizardSheet();
@@ -3009,7 +3016,7 @@
 
       openSubModal(`
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-          <div style="width:38px;height:38px;border-radius:12px;background:#ECFDF5;color:#16A34A;display:flex;align-items:center;justify-content:center;">📅</div>
+          <div style="width:38px;height:38px;border-radius:12px;background:var(--income-soft);color:var(--income);display:flex;align-items:center;justify-content:center;">📅</div>
           <span style="font-size:18px; font-weight:700;">Abonelik süresi</span>
         </div>
         <p style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">İlk ödeme bugünün tarihine göre planlanır. Sonradan değiştirebilirsin.</p>
@@ -3089,7 +3096,7 @@
     }
 
     /* ============================================================
-       HATIRLATICILAR SHEET (VIDEO 0:09)
+       HATIRLATICILAR SHEET
        ============================================================ */
     function openRemindersSheet() {
       const listHtml = state.reminders.map(r => `
@@ -3116,12 +3123,7 @@
 
         <div class="ios-card" style="margin-bottom:12px;">
           <div style="font-size:14px; font-weight:700; margin-bottom:4px;">Unutmak istemediğin her şey burada</div>
-          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">Bir ödemeyi, bir işi ya da bir notu yaz. Tarih verirsen zamanı gelince bildirim gelir; bildirimden "Yapıldı" diyebilirsin.</div>
-          <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
-            <div>📅 Kart ödemesini 10 Kasım'da hatırlat</div>
-            <div>📅 Ayın 5'inde kiramı öde</div>
-            <div>☰ Market listesi gibi tarihsiz notlar</div>
-          </div>
+          <div style="font-size:12px; color:var(--text-secondary);">Bir ödemeyi, bir işi ya da bir notu yaz. Tarih verirsen zamanı gelince hatırlatılır.</div>
         </div>
 
         ${state.reminders.length > 0 ? `<div class="ios-group">${listHtml}</div>` : ''}
@@ -3152,16 +3154,28 @@
     }
 
     /* ============================================================
-       KART EKLE, YARDIM, PRO PAKET & AYARLAR
+       KART EKLE (BANKA LOGOLARI İLE), YARDIM & AYARLAR
        ============================================================ */
+    let selectedNewBankId = 'akbank';
+
     function openAddCardSheet(fromWizard = false) {
+      selectedNewBankId = 'akbank';
+      renderAddCardSheet(fromWizard);
+    }
+
+    function renderAddCardSheet(fromWizard) {
       openSheet(`
         <div class="sheet-head"><span class="sheet-title">Kart ekle</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
         <div class="form-group">
-          <label class="form-label">Banka</label>
-          <select id="newCardBank" class="ios-select">
-            ${TURKISH_BANKS.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}
-          </select>
+          <label class="form-label">Banka Seç (Hızlı Logo)</label>
+          <div class="pill-row" style="margin-top:0;">
+            ${TURKISH_BANKS.map(b => `
+              <button type="button" class="ios-pill ${selectedNewBankId === b.id ? 'active-solid' : ''}" onclick="selectedNewBankId='${b.id}'; renderAddCardSheet(${fromWizard});">
+                ${renderBankEmblem(b.id, b.bg, b.short, 20)}
+                <span>${b.name}</span>
+              </button>
+            `).join('')}
+          </div>
         </div>
         <div class="form-group">
           <label class="form-label">Kart türü</label>
@@ -3183,7 +3197,7 @@
     }
 
     function saveCardQuick(fromWizard) {
-      const bank = TURKISH_BANKS.find(b => b.id === document.getElementById('newCardBank').value) || TURKISH_BANKS[0];
+      const bank = TURKISH_BANKS.find(b => b.id === selectedNewBankId) || TURKISH_BANKS[0];
       const type = document.getElementById('newCardType').value;
       const name = document.getElementById('newCardName').value.trim() || bank.name;
       const limitOrBal = Number(document.getElementById('newCardLimit').value) || 0;
@@ -3193,8 +3207,9 @@
         id: uid(),
         type,
         name,
+        bankId: bank.id,
         bankBg: bank.bg,
-        bankBadge: bank.badgeText,
+        bankShort: bank.short,
         initialBalance: type === 'credit' ? 0 : limitOrBal,
         creditLimit: type === 'credit' ? limitOrBal : 0,
         statementDay: cut,
@@ -3215,31 +3230,13 @@
 
     function openHelpSheet() {
       openSheet(`
-        <div class="sheet-head"><span class="sheet-title">Yardım & Kısayollar</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
+        <div class="sheet-head"><span class="sheet-title">Kısayollar</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
         <div class="ios-card" style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
           <p><strong style="color:var(--text-primary);">⚡ Turuncu Roket:</strong> Başlık ve tutarı yazıp saniyeler içinde kayıt ekler.</p>
           <p style="margin-top:6px;"><strong style="color:var(--text-primary);">+ Mavi Buton:</strong> 3 adımlı seri kayıt veya tek ekranlı eski görünümü açar.</p>
           <p style="margin-top:6px;"><strong style="color:var(--text-primary);">⊞ Sağ Alt 4 Kare:</strong> Analiz, Kartlar, Arama ve Borçlar alt menüsünü açar/kapatır.</p>
-          <p style="margin-top:6px;"><strong style="color:var(--text-primary);">👤 Sol Üst Avatar:</strong> Profil, Alışkanlıklar, Ortak Bütçe Defterleri ve Çöp Kutusuna erişir.</p>
+          <p style="margin-top:6px;"><strong style="color:var(--text-primary);">👤 Sol Üst Avatar:</strong> Profil fotoğrafı yükleme, Alışkanlıklar, Ortak Bütçe Defterleri ve Çöp Kutusuna erişir.</p>
         </div>
-      `);
-    }
-
-    function openProFeaturesSheet() {
-      openSheet(`
-        <div style="text-align:center; padding:8px 0 12px;">
-          <div style="width:52px;height:52px;border-radius:16px;background:var(--gold-grad);color:#111827;display:inline-flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px;">★</div>
-          <div style="font-size:20px; font-weight:800;">Tüm Pro Özellikler Açık</div>
-          <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Herhangi bir ücret veya kısıtlama olmadan tüm özellikler aktif.</div>
-        </div>
-        <div class="ios-card" style="font-size:13px; line-height:1.8;">
-          <div>✅ Ay ay abonelik & fatura takvim yaprağı</div>
-          <div>✅ Gün / Hafta / Ay / Yıl detaylı harcama analizi</div>
-          <div>✅ Yazdırılabilir PDF hesap ve dönem ekstre raporu</div>
-          <div>✅ Ortak Bütçe & çoklu defter yönetimi</div>
-          <div>✅ Sınırsız fiş fotoğrafı ekleme & Çöp Kutusu geri alma</div>
-        </div>
-        <button class="ios-btn ios-btn-gold ios-btn-full" onclick="closeSheet()">Harika, Kullanmaya Devam Et</button>
       `);
     }
 
@@ -3299,6 +3296,7 @@
        MASTER RENDER & ZERO-LAG BOOT
        ============================================================ */
     function renderAll() {
+      resetMainPlusButton(currentView);
       if (currentView === 'home') renderHome();
       if (currentView === 'profil') renderProfileView();
       if (currentView === 'abone') renderSubsView();
