@@ -19,19 +19,19 @@
     [data-theme="light"] {
       --bg-page: #EEF2F8;
       --bg-desktop: #DDE3EE;
-      --bg-card: rgba(255, 255, 255, 0.68);
+      --bg-card: rgba(255, 255, 255, 0.72);
       --bg-card-solid: #FFFFFF;
       --bg-secondary: rgba(120, 120, 128, 0.14);
-      --bg-tertiary: rgba(255, 255, 255, 0.56);
-      --bg-glass: rgba(244, 247, 252, 0.62);
-      --bg-glass-tab: rgba(255, 255, 255, 0.68);
-      --bg-sheet: rgba(248, 250, 254, 0.84);
-      --border: rgba(255, 255, 255, 0.65);
+      --bg-tertiary: rgba(255, 255, 255, 0.62);
+      --bg-glass: rgba(244, 247, 252, 0.68);
+      --bg-glass-tab: rgba(255, 255, 255, 0.74);
+      --bg-sheet: rgba(248, 250, 254, 0.90);
+      --border: rgba(255, 255, 255, 0.68);
       --border-subtle: rgba(60, 60, 67, 0.10);
       --border-strong: rgba(60, 60, 67, 0.18);
       --liquid-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.95), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
       --liquid-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --liquid-pill-active: rgba(255, 255, 255, 0.88);
+      --liquid-pill-active: rgba(255, 255, 255, 0.90);
       --text-primary: #0B0D12;
       --text-secondary: #6E7380;
       --text-tertiary: #9CA3AF;
@@ -50,11 +50,11 @@
       --pink: #FF2D55;
       --shadow-card: var(--liquid-shadow);
       --shadow-float: 0 16px 40px rgba(15, 23, 42, 0.14);
-      --hero-bg: linear-gradient(135deg, rgba(22, 28, 42, 0.92) 0%, rgba(16, 46, 86, 0.90) 55%, rgba(28, 35, 54, 0.94) 100%);
+      --hero-bg: linear-gradient(135deg, rgba(22, 28, 42, 0.94) 0%, rgba(16, 46, 86, 0.92) 55%, rgba(28, 35, 54, 0.95) 100%);
       --hero-text: #FFFFFF;
       --hero-sub: rgba(255, 255, 255, 0.72);
       --hero-box: rgba(255, 255, 255, 0.12);
-      --sheet-backdrop: rgba(15, 23, 42, 0.32);
+      --sheet-backdrop: rgba(15, 23, 42, 0.34);
       --grabber: rgba(60, 60, 67, 0.28);
       --orb-1: rgba(56, 189, 248, 0.24);
       --orb-2: rgba(99, 102, 241, 0.18);
@@ -64,19 +64,19 @@
     [data-theme="dark"] {
       --bg-page: #05070C;
       --bg-desktop: #0C0F17;
-      --bg-card: rgba(28, 31, 40, 0.58);
+      --bg-card: rgba(28, 31, 40, 0.64);
       --bg-card-solid: #1C1F28;
       --bg-secondary: rgba(120, 120, 128, 0.22);
-      --bg-tertiary: rgba(38, 42, 54, 0.62);
-      --bg-glass: rgba(14, 17, 25, 0.62);
-      --bg-glass-tab: rgba(26, 29, 38, 0.68);
-      --bg-sheet: rgba(24, 27, 36, 0.84);
+      --bg-tertiary: rgba(38, 42, 54, 0.68);
+      --bg-glass: rgba(14, 17, 25, 0.68);
+      --bg-glass-tab: rgba(26, 29, 38, 0.74);
+      --bg-sheet: rgba(24, 27, 36, 0.90);
       --border: rgba(255, 255, 255, 0.14);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.18);
       --liquid-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), inset 0 0 0 0.5px rgba(255, 255, 255, 0.09);
       --liquid-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      --liquid-pill-active: rgba(255, 255, 255, 0.14);
+      --liquid-pill-active: rgba(255, 255, 255, 0.16);
       --text-primary: #F8FAFC;
       --text-secondary: #949BA8;
       --text-tertiary: #646B78;
@@ -95,11 +95,11 @@
       --pink: #FF375F;
       --shadow-card: var(--liquid-shadow);
       --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.65);
-      --hero-bg: linear-gradient(135deg, rgba(22, 26, 36, 0.82) 0%, rgba(10, 52, 108, 0.78) 55%, rgba(36, 22, 64, 0.82) 100%);
+      --hero-bg: linear-gradient(135deg, rgba(22, 26, 36, 0.88) 0%, rgba(10, 52, 108, 0.84) 55%, rgba(36, 22, 64, 0.88) 100%);
       --hero-text: #FFFFFF;
       --hero-sub: rgba(255, 255, 255, 0.68);
       --hero-box: rgba(255, 255, 255, 0.09);
-      --sheet-backdrop: rgba(0, 0, 0, 0.62);
+      --sheet-backdrop: rgba(0, 0, 0, 0.64);
       --grabber: rgba(255, 255, 255, 0.30);
       --orb-1: rgba(10, 132, 255, 0.24);
       --orb-2: rgba(191, 90, 242, 0.18);
@@ -718,6 +718,7 @@
     .badge-red { background: var(--expense-soft); color: var(--expense); }
     .badge-orange { background: var(--warning-soft); color: var(--warning); }
     .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-muted { background: var(--bg-secondary); color: var(--text-secondary); }
 
     .del-icon-btn {
       width: 28px;
@@ -748,21 +749,28 @@
     .h-strip::-webkit-scrollbar { display: none; }
 
     .acc-pill-card {
-      min-width: 162px;
+      min-width: 164px;
       background: var(--bg-card);
       backdrop-filter: blur(24px) saturate(190%);
       -webkit-backdrop-filter: blur(24px) saturate(190%);
       border-radius: 20px;
-      padding: 14px;
+      padding: 13px;
       box-shadow: var(--liquid-rim), var(--liquid-shadow);
       flex-shrink: 0;
+    }
+
+    .dash-cc-mini-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .acc-pill-type {
       font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 4px;
     }
 
     .acc-pill-name {
@@ -772,7 +780,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .acc-pill-bal {
@@ -796,6 +804,143 @@
     }
 
     .acc-pill-pay-btn:active { transform: scale(0.95); }
+
+    /* Sembolik Kredi Kartı Görselleri & Banka Hızlı Seçim */
+    .bank-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .bank-preset-tile {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-tertiary);
+      border-radius: 13px;
+      padding: 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .bank-preset-tile:active { transform: scale(0.95); }
+
+    .bank-preset-tile.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mini-card-art {
+      width: 48px;
+      height: 30px;
+      border-radius: 7px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 4px 5px;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .mini-card-chip {
+      width: 9px;
+      height: 7px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #FDE68A, #D97706);
+      opacity: 0.92;
+    }
+
+    .mini-card-brand {
+      font-size: 7px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      opacity: 0.95;
+    }
+
+    .bank-preset-name {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .symbolic-cc-visual {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 12px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    .symbolic-cc-sheen {
+      position: absolute;
+      top: -40%;
+      right: -15%;
+      width: 130%;
+      height: 110%;
+      background: radial-gradient(circle at 70% 25%, rgba(255, 255, 255, 0.24), transparent 65%);
+      pointer-events: none;
+    }
+
+    .symbolic-cc-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .symbolic-cc-bank {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    .symbolic-cc-chip-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .symbolic-cc-chip {
+      width: 34px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 60%, #B45309 100%);
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .symbolic-cc-bottom {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .symbolic-cc-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .symbolic-cc-meta {
+      font-size: 11px;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
 
     /* Empty State */
     .empty-card {
@@ -1373,7 +1518,7 @@
       top: calc(16px + env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(-90px);
-      background: rgba(24, 28, 38, 0.86);
+      background: rgba(24, 28, 38, 0.88);
       color: #FFFFFF;
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -1388,7 +1533,7 @@
     }
 
     [data-theme="dark"] .ios-toast {
-      background: rgba(244, 247, 252, 0.90);
+      background: rgba(244, 247, 252, 0.92);
       color: #0B0D12;
     }
 
@@ -1423,12 +1568,8 @@
         <div class="header-subtitle" id="headerCycle">Bütçe Dönemi</div>
       </div>
       <div class="header-actions">
-        <button class="ios-circle-btn" id="privacyToggleBtn" onclick="togglePrivacyMode()" aria-label="Bakiyeleri Gizle / Göster" title="Gizlilik Modu">
-          <!-- Icon injected by JS -->
-        </button>
-        <button class="ios-circle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Tema Değiştir" title="Açık / Koyu Mod">
-          <!-- Icon injected by JS -->
-        </button>
+        <button class="ios-circle-btn" id="privacyToggleBtn" onclick="togglePrivacyMode()" aria-label="Bakiyeleri Gizle / Göster" title="Gizlilik Modu"></button>
+        <button class="ios-circle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Tema Değiştir" title="Açık / Koyu Mod"></button>
         <button class="ios-circle-btn" onclick="openSettingsSheet()" aria-label="Ayarlar" title="Ayarlar">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
@@ -1439,7 +1580,6 @@
     <main class="main-content">
       <!-- TAB 1: ÖZET -->
       <section id="tab-ozet" class="tab-view active">
-        <!-- Son Ödeme Günü Borç Hatırlatma Kartı -->
         <div id="dashDueAlertContainer"></div>
 
         <div class="period-bar">
@@ -1525,6 +1665,7 @@
           <button class="sec-action" onclick="openSubSheet()">+ Ekle</button>
         </div>
         <div id="subsListContainer"></div>
+        <div id="cancelledSubsSection"></div>
 
         <div class="sec-head">
           <span class="sec-title">Kategori Dağılımı</span>
@@ -1605,6 +1746,7 @@
         Object.assign(base, parsed);
         base.settings = Object.assign({ salaryDay: 1, userName: '', nameAsked: false, notificationsEnabled: false, privacyMode: false }, parsed.settings || {});
         base.recurringRules = parsed.recurringRules || [];
+        base.subscriptions = (parsed.subscriptions || []).map(s => Object.assign({ status: 'active', cancelledDate: '', cancelledYM: '', priceChanges: [] }, s));
         return base;
       } catch (e) {
         return memFallback ? JSON.parse(memFallback) : createEmptyState();
@@ -1699,6 +1841,18 @@
       { id: 'Diğer', icon: 'box', color: '#8E8E93' }
     ];
 
+    const BANK_CARD_PRESETS = [
+      { id: 'garanti-bonus', bank: 'Garanti BBVA', name: 'Garanti Bonus', shortCode: 'BONUS', defaultType: 'credit', gradient: 'linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%)' },
+      { id: 'yk-world', bank: 'Yapı Kredi', name: 'Yapı Kredi World', shortCode: 'WORLD', defaultType: 'credit', gradient: 'linear-gradient(135deg, #6D28D9 0%, #4C1D95 58%, #2E1065 100%)' },
+      { id: 'is-maximum', bank: 'İş Bankası', name: 'İş Bankası Maximum', shortCode: 'MAX', defaultType: 'credit', gradient: 'linear-gradient(135deg, #EC4899 0%, #9D174D 55%, #1E1B4B 100%)' },
+      { id: 'akbank-axess', bank: 'Akbank', name: 'Akbank Axess', shortCode: 'AXESS', defaultType: 'credit', gradient: 'linear-gradient(135deg, #EF4444 0%, #B91C1C 58%, #7F1D1D 100%)' },
+      { id: 'qnb-finans', bank: 'QNB', name: 'QNB CardFinans', shortCode: 'QNB', defaultType: 'credit', gradient: 'linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 60%, #172554 100%)' },
+      { id: 'ziraat-bankkart', bank: 'Ziraat Bankası', name: 'Ziraat Bankkart', shortCode: 'ZİRAAT', defaultType: 'credit', gradient: 'linear-gradient(135deg, #DC2626 0%, #991B1B 60%, #450A0A 100%)' },
+      { id: 'enpara', bank: 'Enpara.com', name: 'Enpara Kart', shortCode: 'ENPARA', defaultType: 'bank', gradient: 'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 60%, #3B0764 100%)' },
+      { id: 'deniz-bonus', bank: 'DenizBank', name: 'DenizBank Bonus', shortCode: 'DENİZ', defaultType: 'credit', gradient: 'linear-gradient(135deg, #0284C7 0%, #0369A1 60%, #0C4A6E 100%)' },
+      { id: 'papara', bank: 'Papara', name: 'Papara Card', shortCode: 'PAPARA', defaultType: 'bank', gradient: 'linear-gradient(135deg, #334155 0%, #1E293B 55%, #090D16 100%)' }
+    ];
+
     function uid() {
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     }
@@ -1755,6 +1909,27 @@
       const list = type === 'income' ? INCOME_CATS : EXPENSE_CATS;
       const found = list.find(c => c.id === catName) || list[list.length - 1];
       return { icon: ICONS[found.icon] || ICONS.box, color: found.color };
+    }
+
+    function getCardVisualMeta(acc) {
+      if (acc.presetId) {
+        const found = BANK_CARD_PRESETS.find(p => p.id === acc.presetId);
+        if (found) {
+          return { bankLabel: acc.bankName || found.bank, shortCode: found.shortCode, gradient: acc.cardGradient || found.gradient };
+        }
+      }
+      const lower = (acc.name || '').toLowerCase();
+      const matched = BANK_CARD_PRESETS.find(p => lower.includes(p.bank.toLowerCase()) || lower.includes(p.shortCode.toLowerCase()));
+      if (matched) {
+        return { bankLabel: acc.bankName || matched.bank, shortCode: matched.shortCode, gradient: acc.cardGradient || matched.gradient };
+      }
+      if (acc.type === 'credit') {
+        return { bankLabel: acc.bankName || 'Kredi Kartı', shortCode: 'CARD', gradient: acc.cardGradient || 'linear-gradient(135deg, #1E293B 0%, #0F172A 60%, #020617 100%)' };
+      }
+      if (acc.type === 'cash') {
+        return { bankLabel: 'Nakit Cüzdan', shortCode: 'NAKİT', gradient: 'linear-gradient(135deg, #10B981 0%, #047857 65%, #064E3B 100%)' };
+      }
+      return { bankLabel: acc.bankName || 'Banka Hesabı', shortCode: 'BANKA', gradient: acc.cardGradient || 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 60%, #1E3A8A 100%)' };
     }
 
     /* ============================================================
@@ -1818,7 +1993,7 @@
         const ccWithDebt = state.accounts.find(a => a.type === 'credit' && getAccountBalance(a) > 0);
         const title = 'Gider Takip — Son Ödeme Günü!';
         const body = ccWithDebt
-          ? `${ccWithDebt.name} kartınızın ${fmtMoney(getAccountBalance(ccWithDebt))} tutarındaki borcu için bugün son ödeme günü.`
+          ? `${ccWithDebt.name} kartınızın ${fmtMoney(getAccountBalance(ccWithDebt), true)} tutarındaki borcu için bugün son ödeme günü.`
           : 'Kredi kartı son ödeme günü borç hatırlatma bildirimleri aktif.';
         sendPhoneNotification(title, body, 'gider-takip-test');
         showToast('Örnek hatırlatma bildirimi gönderildi');
@@ -1862,7 +2037,7 @@
             if (isNotificationSupported() && Notification.permission === 'granted') {
               sendPhoneNotification(
                 `Son Ödeme Günü: ${acc.name}`,
-                `${acc.name} kartınızın ${fmtMoney(bal)} borcu bulunuyor. Tek tıkla ekstre ödemesi yapabilirsiniz.`,
+                `${acc.name} kartınızın ${fmtMoney(bal, true)} borcu bulunuyor. Tek tıkla ekstre ödemesi yapabilirsiniz.`,
                 `due_${acc.id}_${today}`
               );
             }
@@ -1873,7 +2048,7 @@
     }
 
     /* ============================================================
-       SALARY-DAY BUDGET PERIOD & UNLIMITED RECURRING SYNC
+       SALARY-DAY BUDGET PERIOD & UNLIMITED RECURRING / CARD SUBS SYNC
        ============================================================ */
     function getPeriodBounds(offset) {
       const salaryDay = Math.min(28, Math.max(1, Number(state.settings.salaryDay) || 1));
@@ -1895,6 +2070,7 @@
     function changePeriod(delta) {
       periodOffset += delta;
       syncUnlimitedRecurringRules();
+      syncCreditCardSubscriptions();
       renderAll();
     }
 
@@ -1944,6 +2120,52 @@
           }
           i++;
           if (i > 240) break;
+        }
+      });
+
+      if (changed) saveState();
+    }
+
+    function syncCreditCardSubscriptions() {
+      if (!state.subscriptions || state.subscriptions.length === 0) return;
+      const today = todayISO();
+      let changed = false;
+
+      state.subscriptions.forEach(sub => {
+        if (sub.status === 'cancelled') return;
+        const acc = state.accounts.find(a => a.id === sub.accountId);
+        if (!acc || acc.type !== 'credit') return;
+
+        const payDay = Math.min(28, Math.max(1, Number(sub.day) || 1));
+        const startISO = sub.createdDate || today;
+        const [sy, sm] = startISO.split('-').map(Number);
+
+        for (let i = 0; i <= 24; i++) {
+          const dt = new Date(sy, (sm - 1) + i, payDay);
+          const iso = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+          if (iso < startISO) continue;
+          if (iso > today) break;
+          if (sub.cancelledYM && iso.slice(0, 7) >= sub.cancelledYM) break;
+
+          const ym = iso.slice(0, 7);
+          const exists = state.transactions.some(t => t.subscriptionId === sub.id && t.date.startsWith(ym));
+          if (!exists) {
+            state.transactions.push({
+              id: uid(),
+              type: 'expense',
+              amount: getSubEffectivePrice(sub, ym),
+              accountId: acc.id,
+              category: 'Fatura',
+              date: iso,
+              note: `${sub.name} (Otomatik Kart Çekimi)`,
+              vatRate: 0,
+              installmentNo: 1,
+              installmentTotal: 1,
+              subscriptionId: sub.id,
+              createdAt: Date.now() + i
+            });
+            changed = true;
+          }
         }
       });
 
@@ -2001,9 +2223,6 @@
       return { netWorth, periodIncome, periodExpense, remaining: periodIncome - periodExpense, cardDebt, period };
     }
 
-    /* ============================================================
-       GÜNLÜK GÜVENLİ HARCAMA LİMİTİ (SAFE-TO-SPEND)
-       ============================================================ */
     function computeSafeToSpend(period, periodIncome, periodExpense, remaining) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -2021,19 +2240,17 @@
       }
 
       const daysRemaining = Math.max(1, Math.round((endDt - today) / 86400000) + 1);
-      const daysToSalary = Math.max(1, Math.round((endDt - today) / 86400000) + 1);
-
       if (periodIncome === 0 && periodExpense === 0) {
-        return { label: `Maaş gününe ${daysToSalary} gün var`, valueText: 'Gelir eklenince hesaplanır', isDanger: false };
+        return { label: `Maaş gününe ${daysRemaining} gün var`, valueText: 'Gelir eklenince hesaplanır', isDanger: false };
       }
 
       if (remaining <= 0) {
-        return { label: `Maaş gününe ${daysToSalary} gün var`, valueText: 'Dönem limiti aşıldı', isDanger: true };
+        return { label: `Maaş gününe ${daysRemaining} gün var`, valueText: 'Dönem limiti aşıldı', isDanger: true };
       }
 
       const dailySafe = remaining / daysRemaining;
       return {
-        label: `Maaş gününe ${daysToSalary} gün var`,
+        label: `Maaş gününe ${daysRemaining} gün var`,
         valueText: `Günlük limit: ${fmtMoney(dailySafe)}`,
         isDanger: false
       };
@@ -2213,7 +2430,6 @@
         `;
       }
 
-      // Son Ödeme Günü Uyarı & Tek Tıkla Ödeme Banner'ı
       const dueAlertEl = document.getElementById('dashDueAlertContainer');
       const dueCards = getDueCardsInfo().filter(item => item.daysLeft <= 3);
       if (dueCards.length > 0) {
@@ -2254,10 +2470,17 @@
         const cardsHtml = state.accounts.map(acc => {
           const bal = getAccountBalance(acc);
           const isCC = acc.type === 'credit';
-          const typeLabel = isCC ? `Kredi Kartı • Son Ödeme: ${acc.dueDay || 10}` : (acc.type === 'bank' ? 'Banka Hesabı' : 'Nakit');
+          const visual = getCardVisualMeta(acc);
+          const typeLabel = isCC ? `Son Ödeme: ${acc.dueDay || 10}` : (acc.type === 'bank' ? 'Banka Hesabı' : 'Nakit');
           return `
             <div class="acc-pill-card">
-              <div class="acc-pill-type">${typeLabel}</div>
+              <div class="dash-cc-mini-header">
+                <div class="mini-card-art" style="width:42px;height:26px;background:${visual.gradient};">
+                  <span class="mini-card-chip"></span>
+                  <span class="mini-card-brand">${visual.shortCode}</span>
+                </div>
+                <span class="acc-pill-type">${typeLabel}</span>
+              </div>
               <div class="acc-pill-name">${escapeHtml(acc.name)}</div>
               <div class="acc-pill-bal nums ${isCC ? 'c-expense' : 'c-income'}">${fmtMoney(bal)}</div>
               ${isCC && bal > 0 ? `<button class="acc-pill-pay-btn" onclick="openPayCardSheet('${acc.id}')">Tek Tıkla Öde</button>` : ''}
@@ -2273,7 +2496,6 @@
         `;
       }
 
-      // Yaklaşan Tekrarlı Talimatlar (Kira vb.)
       const today = todayISO();
       const upcomingEl = document.getElementById('dashUpcomingRecurringContainer');
       const upcomingRec = state.transactions
@@ -2499,7 +2721,6 @@
           </div>
         </div>
 
-        <!-- Kira Kategorisinde Tutar Yazıldığında Açılan Akıllı Tekrarlama Sorusu -->
         <div class="rent-recurring-box hidden" id="rentRecurringBox">
           <div class="rent-recurring-head">
             <div>
@@ -2844,9 +3065,13 @@
             </div>
           `;
         } else {
+          const contactlessSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><path d="M8.5 14.5a3.5 3.5 0 0 1 0-5"/><path d="M12 17a7 7 0 0 1 0-10"/><path d="M15.5 19.5a10.5 10.5 0 0 1 0-15"/></svg>`;
+          const networkCircles = `<div style="display:flex;align-items:center;"><span style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.55);display:inline-block;"></span><span style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.32);display:inline-block;margin-left:-6px;"></span></div>`;
+
           const cards = state.accounts.map(acc => {
             const bal = getAccountBalance(acc);
             const isCC = acc.type === 'credit';
+            const visual = getCardVisualMeta(acc);
             const limit = Number(acc.creditLimit) || 0;
             const pct = isCC && limit > 0 ? Math.min(100, Math.round((bal / limit) * 100)) : 0;
             const daysLeft = isCC ? getDaysUntilDueDay(acc.dueDay || 10) : null;
@@ -2858,25 +3083,43 @@
 
             return `
               <div class="ios-card">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div class="symbolic-cc-visual" style="background:${visual.gradient};">
+                  <div class="symbolic-cc-sheen"></div>
+                  <div class="symbolic-cc-top">
+                    <span class="symbolic-cc-bank">${escapeHtml(visual.bankLabel)}</span>
+                    <button class="del-icon-btn" style="color:rgba(255,255,255,0.85);background:rgba(0,0,0,0.18);" onclick="deleteAccount('${acc.id}')" aria-label="Sil">${ICONS.trash}</button>
+                  </div>
+                  <div class="symbolic-cc-chip-row">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="symbolic-cc-chip"></span>
+                      ${contactlessSvg}
+                    </div>
+                    ${networkCircles}
+                  </div>
+                  <div class="symbolic-cc-bottom">
+                    <div>
+                      <div class="symbolic-cc-name">${escapeHtml(acc.name)}</div>
+                      <div class="symbolic-cc-meta">
+                        ${isCC ? `Kesim: ${acc.statementDay || 1}. gün • Son Ödeme: ${acc.dueDay || 10}. gün` : (acc.type === 'bank' ? 'Vadesiz Banka Hesabı' : 'Nakit Cüzdan')}
+                      </div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div style="font-size:10px;opacity:0.8;">${isCC ? 'Güncel Borç' : 'Bakiye'}</div>
+                      <div class="nums" style="font-size:17px;font-weight:700;">${fmtMoney(bal)}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
                   <div>
                     <span class="ios-badge ${isCC ? 'badge-red' : 'badge-blue'}">${isCC ? 'Kredi Kartı' : acc.type === 'bank' ? 'Banka' : 'Nakit'}</span>
                     ${dueBadge}
-                    <div style="font-size:17px; font-weight:700; margin-top:6px;">${escapeHtml(acc.name)}</div>
-                    ${isCC ? `<div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Kesim: Ayın ${acc.statementDay || 1}. günü • Son Ödeme: ${acc.dueDay || 10}. günü</div>` : ''}
                   </div>
-                  <button class="del-icon-btn" onclick="deleteAccount('${acc.id}')">${ICONS.trash}</button>
+                  ${isCC && limit > 0 ? `<span class="nums" style="font-size:12px; color:var(--text-secondary);">Limit: ${fmtMoney(limit)} (%${pct})</span>` : ''}
                 </div>
-                <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:baseline;">
-                  <span style="font-size:13px; color:var(--text-secondary);">${isCC ? 'Toplam Borç' : 'Güncel Bakiye'}</span>
-                  <span class="nums ${isCC ? 'c-expense' : 'c-income'}" style="font-size:18px; font-weight:700;">${fmtMoney(bal)}</span>
-                </div>
+
                 ${isCC && limit > 0 ? `
                   <div class="ios-progress"><div class="ios-progress-fill" style="width:${pct}%; background:${pct > 80 ? 'var(--expense)' : 'var(--accent)'};"></div></div>
-                  <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-secondary); margin-top:6px;">
-                    <span>Kullanım: %${pct}</span>
-                    <span class="nums">Limit: ${fmtMoney(limit)}</span>
-                  </div>
                 ` : ''}
                 ${isCC ? `
                   <button class="ios-btn ${bal > 0 ? 'ios-btn-primary' : 'ios-btn-secondary'} ios-btn-sm ios-btn-full" style="margin-top:12px;" onclick="openPayCardSheet('${acc.id}')">
@@ -2966,24 +3209,39 @@
     }
 
     function openAccountSheet() {
+      window._selectedCardPreset = null;
+      const presetsHtml = BANK_CARD_PRESETS.map((p, idx) => `
+        <button type="button" class="bank-preset-tile" id="bankPreset-${idx}" onclick="selectBankCardPreset(${idx})">
+          <div class="mini-card-art" style="background:${p.gradient};">
+            <span class="mini-card-chip"></span>
+            <span class="mini-card-brand">${p.shortCode}</span>
+          </div>
+          <span class="bank-preset-name">${p.name}</span>
+        </button>
+      `).join('');
+
       openSheet('Hesap / Kart Ekle', `
+        <div class="form-group">
+          <label class="form-label">Popüler Banka & Kartlar (Hızlı Seç & Özelleştir)</label>
+          <div class="bank-preset-grid">${presetsHtml}</div>
+        </div>
         <div class="form-group">
           <label class="form-label">Tür</label>
           <select id="accType" class="ios-select" onchange="toggleCCFields()">
-            <option value="bank">Banka Hesabı</option>
             <option value="credit">Kredi Kartı</option>
+            <option value="bank">Banka Hesabı</option>
             <option value="cash">Nakit Cüzdan</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">Hesap / Kart Adı</label>
-          <input type="text" id="accName" class="ios-input" placeholder="Örn: Maaş Hesabı, Bonus Kart" />
+          <label class="form-label">Kart / Hesap Adı (Özelleştirilebilir)</label>
+          <input type="text" id="accName" class="ios-input" placeholder="Örn: Garanti Bonus, Maaş Hesabı" />
         </div>
         <div class="form-group">
-          <label class="form-label" id="accBalLabel">Başlangıç Bakiyesi (₺)</label>
+          <label class="form-label" id="accBalLabel">Mevcut Kart Borcu (₺)</label>
           <input type="number" step="0.01" id="accInitBal" class="ios-input nums" value="0" />
         </div>
-        <div id="ccFields" class="hidden">
+        <div id="ccFields">
           <div class="form-group">
             <label class="form-label">Kart Limiti (₺)</label>
             <input type="number" step="0.01" id="accLimit" class="ios-input nums" placeholder="50000" />
@@ -3004,6 +3262,23 @@
         </div>
         <button class="ios-btn ios-btn-primary ios-btn-full" onclick="saveAccount()">Kaydet</button>
       `);
+      toggleCCFields();
+    }
+
+    function selectBankCardPreset(idx) {
+      const preset = BANK_CARD_PRESETS[idx];
+      if (!preset) return;
+      window._selectedCardPreset = preset;
+      document.querySelectorAll('.bank-preset-tile').forEach((el, i) => el.classList.toggle('active', i === idx));
+
+      const typeEl = document.getElementById('accType');
+      const nameEl = document.getElementById('accName');
+      if (typeEl) typeEl.value = preset.defaultType;
+      if (nameEl) {
+        nameEl.value = preset.name;
+        nameEl.focus();
+      }
+      toggleCCFields();
     }
 
     function toggleCCFields() {
@@ -3015,9 +3290,15 @@
     function saveAccount() {
       const type = document.getElementById('accType').value;
       const name = document.getElementById('accName').value.trim();
-      if (!name) { showToast('Hesap adı girin'); return; }
+      if (!name) { showToast('Hesap veya kart adı girin'); return; }
+      const preset = window._selectedCardPreset;
       state.accounts.push({
-        id: uid(), type, name,
+        id: uid(),
+        type,
+        name,
+        presetId: preset ? preset.id : '',
+        bankName: preset ? preset.bank : '',
+        cardGradient: preset ? preset.gradient : '',
         initialBalance: Number(document.getElementById('accInitBal').value) || 0,
         creditLimit: type === 'credit' ? (Number(document.getElementById('accLimit').value) || 0) : 0,
         statementDay: type === 'credit' ? (Number(document.getElementById('accCutDay').value) || 15) : 1,
@@ -3032,7 +3313,7 @@
       } else {
         checkDueDateReminders();
       }
-      showToast('Hesap eklendi');
+      showToast('Hesap / kart eklendi');
     }
 
     function deleteAccount(id) {
@@ -3190,7 +3471,10 @@
           }
         });
 
-        const subsAmt = (state.subscriptions || []).reduce((sum, s) => sum + getSubEffectivePrice(s, ym), 0);
+        const subsAmt = (state.subscriptions || [])
+          .filter(s => s.status !== 'cancelled' && (!s.cancelledYM || ym < s.cancelledYM))
+          .reduce((sum, s) => sum + getSubEffectivePrice(s, ym), 0);
+
         const total = recurringAmt + installmentAmt + subsAmt;
         if (total > maxTotal) maxTotal = total;
         sixMonthGrandTotal += total;
@@ -3254,7 +3538,11 @@
     function renderAnalytics() {
       renderFixedLoadProjection();
       const subEl = document.getElementById('subsListContainer');
+      const cancelledEl = document.getElementById('cancelledSubsSection');
       const activeRules = (state.recurringRules || []).filter(r => r.active);
+      const activeSubs = (state.subscriptions || []).filter(s => s.status !== 'cancelled');
+      const cancelledSubs = (state.subscriptions || []).filter(s => s.status === 'cancelled');
+
       const rulesHtml = activeRules.map(r => {
         const acc = state.accounts.find(a => a.id === r.accountId);
         return `
@@ -3272,18 +3560,19 @@
         `;
       }).join('');
 
-      if (state.subscriptions.length === 0 && !rulesHtml) {
+      if (activeSubs.length === 0 && !rulesHtml) {
         subEl.innerHTML = `
           <div class="empty-card" style="padding:20px;">
-            <div class="empty-title" style="font-size:15px;">Kayıtlı abonelik veya talimat yok</div>
-            <div class="empty-desc" style="margin-bottom:12px;">Düzenli ödemelerini ekleyip tek dokunuşla gider olarak işleyebilirsin.</div>
+            <div class="empty-title" style="font-size:15px;">Aktif abonelik veya talimat yok</div>
+            <div class="empty-desc" style="margin-bottom:12px;">Düzenli aboneliklerini ekleyip zam planlaması veya iptal takibi yapabilirsin.</div>
             <button class="ios-btn ios-btn-secondary ios-btn-sm" onclick="openSubSheet()">+ Abonelik Ekle</button>
           </div>
         `;
       } else {
         const curYM = getCurrentYM();
-        const subsHtml = state.subscriptions.map(s => {
+        const subsHtml = activeSubs.map(s => {
           const acc = state.accounts.find(a => a.id === s.accountId);
+          const isCreditCard = acc && acc.type === 'credit';
           const currentPrice = getSubEffectivePrice(s, curYM);
           const futureChanges = (s.priceChanges || [])
             .filter(pc => pc.effectiveYM > curYM)
@@ -3293,30 +3582,79 @@
             ? `<div style="margin-top:6px;"><span class="ios-badge badge-orange">↻ Yeni Fiyat: ${fmtMoney(nextChange.amount)} (${fmtYMTR(nextChange.effectiveYM)}'den itibaren)</span></div>`
             : '';
 
+          const autoCardBadge = isCreditCard
+            ? `<span class="ios-badge badge-blue" style="margin-left:4px;">Otomatik Kart Çekimi</span>`
+            : '';
+
+          const actionsHtml = isCreditCard
+            ? `<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+                <button class="ios-btn ios-btn-secondary ios-btn-sm" style="color:var(--accent);" onclick="openSubPriceSheet('${s.id}')">Fiyat Güncelle / Zam</button>
+                <button class="ios-btn ios-btn-danger ios-btn-sm" onclick="confirmCancelSub('${s.id}')">İptal Et</button>
+              </div>`
+            : `<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+                <button class="ios-btn ios-btn-secondary ios-btn-sm" onclick="paySubscription('${s.id}')">Bu Ay Ödendi İşle</button>
+                <button class="ios-btn ios-btn-secondary ios-btn-sm" style="color:var(--accent);" onclick="openSubPriceSheet('${s.id}')">Fiyat Güncelle / Zam</button>
+              </div>
+              <button class="ios-btn ios-btn-danger ios-btn-sm ios-btn-full" style="margin-top:8px;" onclick="confirmCancelSub('${s.id}')">Aboneliği İptal Et</button>`;
+
           return `
             <div class="ios-card" style="padding:14px;">
               <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                 <div>
-                  <div style="font-size:15px; font-weight:600;">${escapeHtml(s.name)}</div>
-                  <div style="font-size:12px; color:var(--text-secondary);">Her ayın ${s.day}. günü • ${acc ? escapeHtml(acc.name) : 'Hesap yok'}</div>
+                  <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+                    <span style="font-size:15px; font-weight:600;">${escapeHtml(s.name)}</span>
+                    ${autoCardBadge}
+                  </div>
+                  <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Her ayın ${s.day}. günü • ${acc ? escapeHtml(acc.name) : 'Hesap yok'}</div>
                   ${nextBadge}
                 </div>
-                <div style="display:flex; align-items:center; gap:6px;">
-                  <span class="nums c-expense" style="font-weight:700; font-size:14px;">${fmtMoney(currentPrice)}</span>
-                  <button class="del-icon-btn" onclick="deleteSub('${s.id}')">${ICONS.trash}</button>
-                </div>
+                <span class="nums c-expense" style="font-weight:700; font-size:14px; flex-shrink:0;">${fmtMoney(currentPrice)}</span>
               </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-                <button class="ios-btn ios-btn-secondary ios-btn-sm" onclick="paySubscription('${s.id}')">Bu Ay Ödendi İşle</button>
-                <button class="ios-btn ios-btn-secondary ios-btn-sm" style="color:var(--accent);" onclick="openSubPriceSheet('${s.id}')">Fiyat Güncelle / Zam</button>
-              </div>
+              ${actionsHtml}
             </div>
           `;
         }).join('');
         subEl.innerHTML = rulesHtml + subsHtml;
       }
 
-      // Donut Chart
+      if (cancelledEl) {
+        if (cancelledSubs.length === 0) {
+          cancelledEl.innerHTML = '';
+        } else {
+          const histHtml = cancelledSubs.map(s => {
+            const acc = state.accounts.find(a => a.id === s.accountId);
+            const pastTxs = state.transactions.filter(t => t.subscriptionId === s.id || (t.note && t.note.startsWith(s.name + ' (')));
+            const totalSpent = pastTxs.reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+            return `
+              <div class="ios-card" style="padding:14px; opacity:0.86;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                  <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span style="font-size:15px; font-weight:600; color:var(--text-primary);">${escapeHtml(s.name)}</span>
+                      <span class="ios-badge badge-muted">İptal Edildi</span>
+                    </div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:3px;">
+                      İptal Tarihi: ${s.cancelledDate ? fmtDateTR(s.cancelledDate) : 'Belirtilmedi'} • ${acc ? escapeHtml(acc.name) : 'Hesap'}
+                    </div>
+                    <div style="font-size:11.5px; color:var(--text-secondary); margin-top:4px;">
+                      Son Aylık Tutar: <strong class="nums">${fmtMoney(s.amount)}</strong>${pastTxs.length > 0 ? ` • Kayıtlı Geçmiş Ödeme: <strong class="nums">${fmtMoney(totalSpent)}</strong> (${pastTxs.length} ay)` : ''}
+                    </div>
+                  </div>
+                </div>
+                <button class="ios-btn ios-btn-secondary ios-btn-sm ios-btn-full" style="margin-top:10px; color:var(--accent);" onclick="reactivateSub('${s.id}')">Yeniden Başlat</button>
+              </div>
+            `;
+          }).join('');
+
+          cancelledEl.innerHTML = `
+            <div class="sec-head">
+              <span class="sec-title">Eski / İptal Edilen Abonelikler (${cancelledSubs.length})</span>
+            </div>
+            ${histHtml}
+          `;
+        }
+      }
+
       const period = getPeriodBounds(periodOffset);
       const catTotals = {};
       let totalExp = 0;
@@ -3364,7 +3702,6 @@
         `;
       }
 
-      // 6-Month Bar Chart
       const barEl = document.getElementById('barChartCard');
       const now = new Date();
       const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
@@ -3474,7 +3811,7 @@
 
     function openSubSheet() {
       const accOpts = state.accounts.length
-        ? state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')
+        ? state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)} (${a.type === 'credit' ? 'Kredi Kartı' : a.type === 'bank' ? 'Banka' : 'Nakit'})</option>`).join('')
         : `<option value="">Önce hesap ekleyin</option>`;
 
       const presetsHtml = POPULAR_SUBS.map((p, idx) => `
@@ -3506,10 +3843,24 @@
         <div id="subRefInfoBox" class="sub-ref-box hidden"></div>
         <div class="form-group" style="margin-top:12px;">
           <label class="form-label">Hesap / Kart</label>
-          <select id="subAcc" class="ios-select">${accOpts}</select>
+          <select id="subAcc" class="ios-select" onchange="updateSubAccHint()">${accOpts}</select>
+          <div id="subAccHint" style="font-size:11.5px; color:var(--text-secondary); margin-top:6px;"></div>
         </div>
         <button class="ios-btn ios-btn-primary ios-btn-full" onclick="saveSub()">Kaydet</button>
       `);
+      updateSubAccHint();
+    }
+
+    function updateSubAccHint() {
+      const accId = document.getElementById('subAcc')?.value;
+      const hintEl = document.getElementById('subAccHint');
+      if (!hintEl) return;
+      const acc = state.accounts.find(a => a.id === accId);
+      if (acc && acc.type === 'credit') {
+        hintEl.textContent = 'Kredi kartı seçildiğinde abonelik tutarı ödeme günü geldiğinde kart ekstresine otomatik yansır.';
+      } else {
+        hintEl.textContent = '';
+      }
     }
 
     function selectSubPreset(idx) {
@@ -3536,12 +3887,58 @@
       const amount = Number(document.getElementById('subAmt').value);
       if (!name || !amount || amount <= 0) { showToast('Ad ve geçerli bir tutar girin'); return; }
       state.subscriptions.push({
-        id: uid(), name, amount,
+        id: uid(),
+        name,
+        amount,
         day: Number(document.getElementById('subDay').value) || 1,
         accountId: document.getElementById('subAcc').value,
+        status: 'active',
+        createdDate: todayISO(),
+        cancelledDate: '',
+        cancelledYM: '',
         priceChanges: []
       });
+      syncCreditCardSubscriptions();
       saveState(); closeSheet(); renderAll(); showToast('Abonelik eklendi');
+    }
+
+    function confirmCancelSub(id) {
+      const s = state.subscriptions.find(x => x.id === id);
+      if (!s) return;
+      openSheet('Aboneliği İptal Et', `
+        <p style="font-size:14px; color:var(--text-secondary); line-height:1.5; margin-bottom:16px;">
+          <strong>${escapeHtml(s.name)}</strong> aboneliği iptal edilecek. Geçmiş ödemeleriniz ve abonelik kaydınız silinmeyecek, <strong>Eski / İptal Edilen Abonelikler</strong> altında saklanmaya devam edecektir.
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button class="ios-btn ios-btn-secondary" onclick="closeSheet()">Vazgeç</button>
+          <button class="ios-btn ios-btn-danger" onclick="cancelSub('${id}')">İptal Et</button>
+        </div>
+      `);
+    }
+
+    function cancelSub(id) {
+      const s = state.subscriptions.find(x => x.id === id);
+      if (!s) return;
+      s.status = 'cancelled';
+      s.cancelledDate = todayISO();
+      s.cancelledYM = getCurrentYM();
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast(`${s.name} iptal edildi, geçmiş kayıtlar korundu`);
+    }
+
+    function reactivateSub(id) {
+      const s = state.subscriptions.find(x => x.id === id);
+      if (!s) return;
+      s.status = 'active';
+      s.cancelledDate = '';
+      s.cancelledYM = '';
+      s.createdDate = todayISO();
+      syncCreditCardSubscriptions();
+      saveState();
+      renderAll();
+      showToast(`${s.name} yeniden başlatıldı`);
     }
 
     function openSubPriceSheet(id) {
@@ -3655,14 +4052,9 @@
       state.transactions.push({
         id: uid(), type: 'expense', amount: effectiveAmt, accountId: accId, category: 'Fatura',
         date: todayISO(), note: s.name + ' (Abonelik)', vatRate: 0,
-        installmentNo: 1, installmentTotal: 1, createdAt: Date.now()
+        installmentNo: 1, installmentTotal: 1, subscriptionId: s.id, createdAt: Date.now()
       });
       saveState(); renderAll(); showToast('Abonelik gider olarak işlendi');
-    }
-
-    function deleteSub(id) {
-      state.subscriptions = state.subscriptions.filter(s => s.id !== id);
-      saveState(); renderAll(); showToast('Abonelik silindi');
     }
 
     /* ============================================================
@@ -3862,6 +4254,7 @@
       initTheme();
       updatePrivacyIcon();
       syncUnlimitedRecurringRules();
+      syncCreditCardSubscriptions();
       renderAll();
 
       setTimeout(() => {
