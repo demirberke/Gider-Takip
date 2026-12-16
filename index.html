@@ -136,16 +136,21 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
       position: relative;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-pill:hover {
+      border-color: var(--line-strong);
+      color: var(--text);
     }
 
     .badge-dot {
       position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 6px;
-      height: 6px;
+      top: 6px;
+      right: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--red);
     }
@@ -168,8 +173,9 @@
       border: none;
       background: none;
       color: var(--sub);
-      font-size: 16px;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .p-label {
@@ -189,7 +195,7 @@
       padding: 18px 18px 92px;
     }
 
-    /* Midas Flat Hero */
+    /* Hero */
     .hero {
       margin-bottom: 22px;
     }
@@ -244,6 +250,9 @@
       color: var(--primary);
       font-size: 12px;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     /* Clean Flat List */
@@ -274,10 +283,11 @@
     }
 
     .tag-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: var(--input);
+      border: 1px solid var(--line);
       color: var(--text);
       font-size: 11.5px;
       font-weight: 800;
@@ -285,6 +295,25 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    /* Sleek Fintech Card/Bank Emblem Badges */
+    .acc-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    body.light-theme .acc-badge {
+      border-color: rgba(0, 0, 0, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
 
     .row-info { min-width: 0; }
@@ -295,11 +324,32 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .row-sub { font-size: 11px; color: var(--sub); margin-top: 2px; }
+    .row-sub { font-size: 11px; color: var(--sub); margin-top: 2px; line-height: 1.35; }
 
     .row-right { text-align: right; flex-shrink: 0; }
     .row-val { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .row-subval { font-size: 10.5px; color: var(--sub); margin-top: 2px; }
+
+    .action-links {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .act-link {
+      background: none;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 1px 2px;
+    }
+
+    .act-green { color: var(--green); }
+    .act-blue { color: var(--primary); }
+    .act-mute { color: var(--sub); }
+    .act-red { color: var(--red); }
 
     .del-link {
       background: none;
@@ -436,7 +486,9 @@
       border: 1px solid var(--line);
       background: var(--input);
       color: var(--sub);
-      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .field { margin-bottom: 11px; }
@@ -533,6 +585,15 @@
     .dot-g { width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
     .dot-r { width: 4px; height: 4px; border-radius: 50%; background: var(--red); }
 
+    .legend-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
     .toast {
       position: fixed;
       top: 14px;
@@ -604,19 +665,53 @@
     const MONTHS_SHORT = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 
     const BANKS = {
-      halkbank: { name: 'Halkbank', tag: 'HB' },
-      teb:      { name: 'TEB', tag: 'TEB' },
-      akbank:   { name: 'Akbank', tag: 'AK' },
-      garanti:  { name: 'Garanti BBVA', tag: 'BBVA' },
-      yapikredi:{ name: 'Yapı Kredi', tag: 'YK' },
-      isbank:   { name: 'İş Bankası', tag: 'İŞ' },
-      qnb:      { name: 'QNB', tag: 'QNB' },
-      ziraat:   { name: 'Ziraat Bankası', tag: 'ZB' },
-      enpara:   { name: 'Enpara', tag: 'EN' },
-      deniz:    { name: 'DenizBank', tag: 'DB' },
-      papara:   { name: 'Papara', tag: 'PP' },
-      nakit:    { name: 'Nakit', tag: '₺' }
+      halkbank: { name: 'Halkbank', tag: 'HB', accent: '#38BDF8', bgStart: 'rgba(56, 189, 248, 0.16)', bgEnd: 'rgba(14, 116, 144, 0.06)' },
+      teb:      { name: 'TEB', tag: 'TEB', accent: '#34D399', bgStart: 'rgba(52, 211, 153, 0.16)', bgEnd: 'rgba(6, 95, 70, 0.06)' },
+      akbank:   { name: 'Akbank', tag: 'AK', accent: '#F87171', bgStart: 'rgba(248, 113, 113, 0.16)', bgEnd: 'rgba(153, 27, 27, 0.06)' },
+      garanti:  { name: 'Garanti BBVA', tag: 'BBVA', accent: '#4ADE80', bgStart: 'rgba(74, 222, 128, 0.16)', bgEnd: 'rgba(22, 101, 52, 0.06)' },
+      yapikredi:{ name: 'Yapı Kredi', tag: 'YK', accent: '#60A5FA', bgStart: 'rgba(96, 165, 250, 0.16)', bgEnd: 'rgba(30, 64, 175, 0.06)' },
+      isbank:   { name: 'İş Bankası', tag: 'İŞ', accent: '#818CF8', bgStart: 'rgba(129, 140, 248, 0.16)', bgEnd: 'rgba(55, 48, 163, 0.06)' },
+      qnb:      { name: 'QNB', tag: 'QNB', accent: '#A78BFA', bgStart: 'rgba(167, 139, 250, 0.16)', bgEnd: 'rgba(91, 33, 182, 0.06)' },
+      ziraat:   { name: 'Ziraat Bankası', tag: 'ZB', accent: '#F87171', bgStart: 'rgba(239, 68, 68, 0.16)', bgEnd: 'rgba(127, 29, 29, 0.06)' },
+      enpara:   { name: 'Enpara', tag: 'EN', accent: '#E879F9', bgStart: 'rgba(232, 121, 249, 0.16)', bgEnd: 'rgba(112, 26, 117, 0.06)' },
+      deniz:    { name: 'DenizBank', tag: 'DB', accent: '#38BDF8', bgStart: 'rgba(56, 189, 248, 0.16)', bgEnd: 'rgba(3, 105, 161, 0.06)' },
+      papara:   { name: 'Papara', tag: 'PP', accent: '#C084FC', bgStart: 'rgba(192, 132, 252, 0.16)', bgEnd: 'rgba(88, 28, 135, 0.06)' },
+      nakit:    { name: 'Nakit', tag: '₺', accent: '#FBBF24', bgStart: 'rgba(251, 191, 36, 0.16)', bgEnd: 'rgba(146, 64, 14, 0.06)' }
     };
+
+    const ICONS = {
+      sun: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+      moon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+      bell: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+      eye: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      eyeOff: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`,
+      search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      close: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      chevLeft: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`,
+      chevRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+      checkSquare: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+      square: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--sub)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>`,
+      arrowUpRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`,
+      arrowDownLeft: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="7" x2="7" y2="17"/><polyline points="17 17 7 17 7 7"/></svg>`
+    };
+
+    function renderAccountBadge(accOrBankKey, kind = 'bank') {
+      const key = typeof accOrBankKey === 'string' ? accOrBankKey : (accOrBankKey?.bank || 'nakit');
+      const accKind = typeof accOrBankKey === 'object' && accOrBankKey !== null ? (accOrBankKey.kind || kind) : kind;
+      const b = BANKS[key] || BANKS.nakit;
+
+      let glyph = '';
+      if (accKind === 'credit') {
+        glyph = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${b.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`;
+      } else if (accKind === 'cash' || key === 'nakit') {
+        glyph = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${b.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>`;
+      } else {
+        glyph = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${b.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M5 10v8"/><path d="M10 10v8"/><path d="M14 10v8"/><path d="M19 10v8"/><path d="M2 18h20"/><polygon points="12 3 2 8 22 8 12 3"/></svg>`;
+      }
+
+      return `<div class="acc-badge" style="background:linear-gradient(145deg, ${b.bgStart}, ${b.bgEnd}); border-color:${b.accent}33;">${glyph}</div>`;
+    }
 
     const CATEGORIES = [
       { id: 'market', name: 'Market' },
@@ -662,7 +757,7 @@
 
     function getDefaultState() {
       return {
-        schemaVersion: 6,
+        schemaVersion: 7,
         onboarded: false,
         theme: 'dark',
         profile: { name: 'Kullanıcı', photo: '' },
@@ -692,7 +787,7 @@
       return {
         ...base,
         ...rawParsed,
-        schemaVersion: 6,
+        schemaVersion: 7,
         onboarded: rawParsed.onboarded === true || hasExistingData,
         theme: rawParsed.theme === 'light' ? 'light' : 'dark',
         periodStartDay: Math.min(28, Math.max(1, Number(rawParsed.periodStartDay) || 1)),
@@ -775,7 +870,7 @@
 
     function saveState() {
       try {
-        state.schemaVersion = 6;
+        state.schemaVersion = 7;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         saveToIndexedDB(state);
       } catch (e) {}
@@ -850,10 +945,8 @@
       const startDate = sub.startDate || '2000-01-01';
       const startKey = startDate.slice(0, 7);
 
-      // Start month check: must be >= startKey
       if (mKey < startKey) return false;
 
-      // Exact day check within start month
       if (mKey === startKey) {
         const startDay = Number(startDate.split('-')[2]) || 1;
         const billDay = Number(sub.billingDay) || startDay;
@@ -963,6 +1056,7 @@
             sub.processedMonths.push(currentMonthKey);
             state.transactions.push({
               id: 'tx_sub_' + sub.id + '_' + currentMonthKey,
+              subId: sub.id,
               book: sub.book || state.activeBook,
               type: 'expense',
               category: sub.category || 'abonelik',
@@ -1042,22 +1136,28 @@
           </button>
 
           <div class="icon-row">
-            <button type="button" class="icon-pill" title="Tema Değiştir" onclick="toggleTheme()">${state.theme === 'light' ? '🌙' : '☀️'}</button>
-            <button type="button" class="icon-pill" title="Hatırlatıcılar" onclick="openRemindersSheet()">
-              🔔${activeRemCount > 0 ? '<span class="badge-dot"></span>' : ''}
+            <button type="button" class="icon-pill" title="Tema Değiştir" onclick="toggleTheme()">
+              ${state.theme === 'light' ? ICONS.moon : ICONS.sun}
             </button>
-            <button type="button" class="icon-pill" title="Gizlilik" onclick="togglePrivacy()">${state.privacy ? '🙈' : '👁'}</button>
-            <button type="button" class="icon-pill" title="Ara" onclick="openSearchSheet()">🔍</button>
+            <button type="button" class="icon-pill" title="Hatırlatıcılar" onclick="openRemindersSheet()">
+              ${ICONS.bell}${activeRemCount > 0 ? '<span class="badge-dot"></span>' : ''}
+            </button>
+            <button type="button" class="icon-pill" title="Gizlilik" onclick="togglePrivacy()">
+              ${state.privacy ? ICONS.eyeOff : ICONS.eye}
+            </button>
+            <button type="button" class="icon-pill" title="Ara" onclick="openSearchSheet()">
+              ${ICONS.search}
+            </button>
           </div>
         </div>
 
         <div class="period-bar">
-          <button type="button" class="p-nav" onclick="changePeriod(-1)">‹</button>
+          <button type="button" class="p-nav" onclick="changePeriod(-1)">${ICONS.chevLeft}</button>
           <button type="button" class="p-label" onclick="openPeriodSettingSheet()">
             <strong>${bounds.title}</strong>
             <span>${bounds.subtitle}</span>
           </button>
-          <button type="button" class="p-nav" onclick="changePeriod(1)">›</button>
+          <button type="button" class="p-nav" onclick="changePeriod(1)">${ICONS.chevRight}</button>
         </div>
       `;
     }
@@ -1070,7 +1170,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">Dönem Hesaplama Günü</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
         <div class="field">
           <label>Maaş / Dönem Başlangıç Günü</label>
@@ -1152,7 +1252,7 @@
               return `
                 <div class="row-item" onclick="openAccountDetailSheet('${acc.id}')">
                   <div class="row-left">
-                    <div class="tag-box">${bank.tag}</div>
+                    ${renderAccountBadge(acc)}
                     <div class="row-info">
                       <div class="row-title">${escapeHtml(acc.name)}</div>
                       <div class="row-sub">${isCredit ? `Kalan Limit: ${fmtMoney(availLimit)}` : bank.name}</div>
@@ -1172,7 +1272,7 @@
 
         <div class="sec-row">
           <span>Dönem İşlemleri (${periodTx.length})</span>
-          ${pendingTx.length > 0 ? `<button type="button" class="text-btn" onclick="openPendingListSheet()">⏳ ${pendingTx.length} Planlı</button>` : ''}
+          ${pendingTx.length > 0 ? `<button type="button" class="text-btn" onclick="openPendingListSheet()">${ICONS.clock} ${pendingTx.length} Planlı</button>` : ''}
         </div>
 
         <div class="panel">
@@ -1184,7 +1284,9 @@
             return `
               <div class="row-item">
                 <div class="row-left">
-                  <div class="tag-box" style="color:${tx.type === 'income' ? 'var(--green)' : 'var(--sub)'};">${tx.type === 'income' ? '↗' : '↙'}</div>
+                  <div class="tag-box" style="color:${tx.type === 'income' ? 'var(--green)' : 'var(--sub)'};">
+                    ${tx.type === 'income' ? ICONS.arrowUpRight : ICONS.arrowDownLeft}
+                  </div>
                   <div class="row-info">
                     <div class="row-title">${escapeHtml(tx.title)}</div>
                     <div class="row-sub">${tx.date} • ${cat.name}${acc ? ' • ' + escapeHtml(acc.name) : ''}</div>
@@ -1244,13 +1346,12 @@
           ${list.length === 0 ? `
             <div class="panel" style="padding:18px; text-align:center; color:var(--sub); font-size:12.5px;">Vadeli hesap bulunmuyor.</div>
           ` : list.map(sav => {
-            const bank = BANKS[sav.bank] || BANKS.nakit;
             const m = calcSavingsMetrics(sav);
             return `
               <div class="panel" style="padding:14px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                   <div class="row-left">
-                    <div class="tag-box">${bank.tag}</div>
+                    ${renderAccountBadge(sav.bank, 'bank')}
                     <div>
                       <div class="row-title">${escapeHtml(sav.name)}</div>
                       <div class="row-sub">%${m.rate} Faiz • %${m.stopaj} Stopaj • ${m.termDays} gün</div>
@@ -1269,7 +1370,7 @@
                 </div>
 
                 <div style="display:flex; gap:8px;">
-                  <button type="button" class="chip-btn" style="flex:1; padding:7px; color:var(--green);" onclick="compoundSavingsProfit('${sav.id}')">✓ Getiriyi Ekle</button>
+                  <button type="button" class="chip-btn" style="flex:1; padding:7px; color:var(--green);" onclick="compoundSavingsProfit('${sav.id}')">Getiriyi Ekle</button>
                   <button type="button" class="chip-btn" style="padding:7px; color:var(--red);" onclick="deleteSavingsAccount('${sav.id}')">Sil</button>
                 </div>
               </div>
@@ -1325,7 +1426,7 @@
               return `
                 <div class="row-item" onclick="openAccountDetailSheet('${acc.id}')">
                   <div class="row-left">
-                    <div class="tag-box">${bank.tag}</div>
+                    ${renderAccountBadge(acc)}
                     <div class="row-info">
                       <div class="row-title">${escapeHtml(acc.name)}</div>
                       <div class="row-sub">${isCredit ? `Güncel Borç: ${fmtMoney(totalDebt)} • Kalan: ${fmtMoney(avail)}` : bank.name}</div>
@@ -1378,13 +1479,13 @@
       openSheet(`
         <div class="sheet-head">
           <div class="row-left">
-            <div class="tag-box">${bank.tag}</div>
+            ${renderAccountBadge(acc)}
             <div>
               <div class="sheet-title">${escapeHtml(acc.name)}</div>
               <div style="font-size:11px; color:var(--sub);">${bank.name}</div>
             </div>
           </div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
 
         <div class="panel" style="padding:14px;">
@@ -1442,9 +1543,9 @@
                 <div class="row-val" style="color:${t.type === 'income' ? 'var(--green)' : 'var(--text)'};">
                   ${t.type === 'income' ? '+' : '-'}${fmtMoney(t.amount)}
                 </div>
-                <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:2px;">
-                  ${t.pending ? `<button type="button" class="text-btn" style="font-size:11px; color:var(--green);" onclick="executePendingNow('${t.id}'); openAccountDetailSheet('${acc.id}', '${cardDetailFilter}');">İşle</button>` : ''}
-                  <button type="button" class="del-link" onclick="deleteTransaction('${t.id}'); openAccountDetailSheet('${acc.id}', '${cardDetailFilter}');">Sil</button>
+                <div class="action-links">
+                  ${t.pending ? `<button type="button" class="act-link act-green" onclick="executePendingNow('${t.id}'); openAccountDetailSheet('${acc.id}', '${cardDetailFilter}');">İşle</button>` : ''}
+                  <button type="button" class="act-link act-red" onclick="deleteTransaction('${t.id}'); openAccountDetailSheet('${acc.id}', '${cardDetailFilter}');">Sil</button>
                 </div>
               </div>
             </div>
@@ -1462,7 +1563,7 @@
       const diff = Number((bankVal - appVal).toFixed(2));
 
       if (Math.abs(diff) < 0.01) {
-        box.innerHTML = `<div style="font-size:12px; color:var(--green); font-weight:600;">✓ Tutar eşleşiyor.</div>`;
+        box.innerHTML = `<div style="font-size:12px; color:var(--green); font-weight:600;">Tutar eşleşiyor.</div>`;
         return;
       }
 
@@ -1520,7 +1621,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">Planlı & Gelecek Taksitler</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
         <div class="panel" style="margin-bottom:0;">
           ${pendingTx.length === 0 ? '<div style="padding:16px; text-align:center; color:var(--sub); font-size:12.5px;">Planlı işlem yok.</div>' : pendingTx.map(t => `
@@ -1547,7 +1648,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">${existing ? 'Birikim Düzenle' : 'Yeni Vadeli Birikim'}</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
 
         <div class="grid-2">
@@ -1688,6 +1789,45 @@
       showToast('Silindi.');
     }
 
+    function executeSubscriptionOccurrence(subId, isoDate) {
+      const sub = state.subscriptions.find(s => s.id === subId);
+      if (!sub) return;
+      const mKey = isoDate.slice(0, 7);
+      if (!Array.isArray(sub.processedMonths)) sub.processedMonths = [];
+
+      const existingTx = state.transactions.find(t =>
+        (t.subId === sub.id && t.date.startsWith(mKey)) ||
+        (t.title === sub.name && t.date === isoDate && Number(t.amount) === Number(sub.amount))
+      );
+
+      if (existingTx) {
+        if (existingTx.pending) {
+          existingTx.pending = false;
+          applyAccountEffect(existingTx.accountId, existingTx.type, existingTx.amount, 1);
+        }
+      } else {
+        state.transactions.push({
+          id: 'tx_sub_' + sub.id + '_' + mKey,
+          subId: sub.id,
+          book: sub.book || state.activeBook,
+          type: 'expense',
+          category: sub.category || 'abonelik',
+          subCategory: 'Düzenli Ödeme',
+          title: sub.name,
+          amount: Number(sub.amount) || 0,
+          date: isoDate,
+          accountId: sub.accountId || '',
+          pending: false
+        });
+        applyAccountEffect(sub.accountId || '', 'expense', Number(sub.amount) || 0, 1);
+      }
+
+      if (!sub.processedMonths.includes(mKey)) sub.processedMonths.push(mKey);
+      saveState();
+      renderAll();
+      showToast('Kayıt işlendi.');
+    }
+
     function renderCalendar() {
       const firstDay = new Date(viewYear, viewMonth, 1).getDay();
       const startOffset = firstDay === 0 ? 6 : firstDay - 1;
@@ -1719,14 +1859,54 @@
       }
 
       const selDayNum = Number(selectedCalDate.split('-')[2] || 1);
-      const selTx = monthTx.filter(t => t.date === selectedCalDate);
+      const selTxRaw = monthTx.filter(t => t.date === selectedCalDate);
       const selSubs = activeSubs.filter(s => Number(s.billingDay) === selDayNum);
+
+      // Merge recurring rules with matching transaction on the same day into one unified item
+      const consumedTxIds = new Set();
+      const unifiedItems = [];
+
+      selSubs.forEach(s => {
+        const matchedTx = selTxRaw.find(t =>
+          !consumedTxIds.has(t.id) &&
+          (t.subId === s.id || (t.title.trim().toLowerCase() === s.name.trim().toLowerCase() && Math.abs(Number(t.amount) - Number(s.amount)) < 0.01))
+        );
+        if (matchedTx) consumedTxIds.add(matchedTx.id);
+
+        const isExecuted = matchedTx ? !matchedTx.pending : (Array.isArray(s.processedMonths) && s.processedMonths.includes(mKey));
+        unifiedItems.push({
+          kind: 'recurring',
+          sub: s,
+          tx: matchedTx || null,
+          title: s.name,
+          amount: Number(s.amount) || 0,
+          type: 'expense',
+          isExecuted,
+          subtitle: `Düzenli Ödeme • ${getSubScheduleLabel(s)} • ${isExecuted ? 'Gerçekleşti' : 'Planlı / Taksit'}`
+        });
+      });
+
+      selTxRaw.forEach(t => {
+        if (consumedTxIds.has(t.id)) return;
+        unifiedItems.push({
+          kind: 'single',
+          tx: t,
+          title: t.title,
+          amount: Number(t.amount) || 0,
+          type: t.type,
+          isExecuted: !t.pending,
+          subtitle: t.pending ? 'Planlı / Taksit' : 'Gerçekleşti'
+        });
+      });
 
       return `
         <div class="panel" style="padding:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <span style="font-size:12px; font-weight:700; color:var(--sub);">${MONTHS_TR[viewMonth]} ${viewYear}</span>
-            <span style="font-size:11px; color:var(--sub);">🟢 Gelir   🔴 Gider</span>
+            <span style="font-size:11px; color:var(--sub); display:flex; align-items:center; gap:10px;">
+              <span><span class="legend-dot" style="background:var(--green);"></span>Gelir</span>
+              <span><span class="legend-dot" style="background:var(--red);"></span>Gider</span>
+            </span>
           </div>
           <div class="cal-grid">
             <div class="cal-wk">PZT</div><div class="cal-wk">SAL</div><div class="cal-wk">ÇAR</div>
@@ -1741,42 +1921,47 @@
         </div>
 
         <div class="panel">
-          ${selTx.length === 0 && selSubs.length === 0 ? `
+          ${unifiedItems.length === 0 ? `
             <div style="padding:16px; text-align:center; color:var(--sub); font-size:12.5px;">Bu tarihte kayıt bulunmuyor.</div>
-          ` : `
-            ${selSubs.map(s => `
-              <div class="row-item">
-                <div class="row-info">
-                  <div class="row-title">${escapeHtml(s.name)}</div>
-                  <div class="row-sub">Düzenli Ödeme • ${getSubScheduleLabel(s)}</div>
-                </div>
-                <div class="row-right">
-                  <div class="row-val" style="color:var(--red);">-${fmtMoney(s.amount)}</div>
-                  <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:2px;">
-                    <button type="button" class="text-btn" style="font-size:11px;" onclick="openSubscriptionSheet('${s.id}')">Düzenle</button>
-                    <button type="button" class="del-link" onclick="deleteSub('${s.id}')">Sil</button>
+          ` : unifiedItems.map(item => {
+            if (item.kind === 'recurring') {
+              return `
+                <div class="row-item">
+                  <div class="row-info">
+                    <div class="row-title">${escapeHtml(item.title)}</div>
+                    <div class="row-sub">${escapeHtml(item.subtitle)}</div>
+                  </div>
+                  <div class="row-right">
+                    <div class="row-val" style="color:var(--red);">-${fmtMoney(item.amount)}</div>
+                    <div class="action-links">
+                      ${!item.isExecuted ? `<button type="button" class="act-link act-green" onclick="executeSubscriptionOccurrence('${item.sub.id}', '${selectedCalDate}')">İşle</button>` : ''}
+                      <button type="button" class="act-link act-blue" onclick="openSubscriptionSheet('${item.sub.id}')">Düzenle</button>
+                      <button type="button" class="act-link act-mute" onclick="deleteSub('${item.sub.id}'${item.tx ? `, '${item.tx.id}'` : ''})">Sil</button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            `).join('')}
-            ${selTx.map(t => `
+              `;
+            }
+
+            const t = item.tx;
+            return `
               <div class="row-item">
                 <div class="row-info">
                   <div class="row-title">${escapeHtml(t.title)}</div>
-                  <div class="row-sub">${t.pending ? 'Planlı / Taksit' : 'Gerçekleşti'}</div>
+                  <div class="row-sub">${escapeHtml(item.subtitle)}</div>
                 </div>
                 <div class="row-right">
                   <div class="row-val" style="color:${t.type === 'income' ? 'var(--green)' : 'var(--text)'};">
                     ${t.type === 'income' ? '+' : '-'}${fmtMoney(t.amount)}
                   </div>
-                  <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:2px;">
-                    ${t.pending ? `<button type="button" class="text-btn" style="font-size:11px; color:var(--green);" onclick="executePendingNow('${t.id}')">İşle</button>` : ''}
-                    <button type="button" class="del-link" onclick="deleteTransaction('${t.id}')">Sil</button>
+                  <div class="action-links">
+                    ${t.pending ? `<button type="button" class="act-link act-green" onclick="executePendingNow('${t.id}')">İşle</button>` : ''}
+                    <button type="button" class="act-link act-red" onclick="deleteTransaction('${t.id}')">Sil</button>
                   </div>
                 </div>
               </div>
-            `).join('')}
-          `}
+            `;
+          }).join('')}
         </div>
       `;
     }
@@ -1834,7 +2019,7 @@
           ` : state.tasks.map(task => `
             <div class="row-item" style="padding:10px 0;">
               <div class="row-left" onclick="toggleTaskDone('${task.id}')">
-                <span style="font-size:15px;">${task.done ? '✅' : '⬜'}</span>
+                <span style="display:flex; align-items:center;">${task.done ? ICONS.checkSquare : ICONS.square}</span>
                 <div class="row-info">
                   <div class="row-title" style="${task.done ? 'text-decoration:line-through; opacity:0.55;' : ''}">${escapeHtml(task.title)}</div>
                   ${task.amount > 0 ? `<div class="row-sub">${fmtMoney(task.amount)}</div>` : ''}
@@ -1877,7 +2062,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">Yeni Kayıt</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
 
         <div class="seg-2">
@@ -1918,7 +2103,7 @@
           </div>
         </div>
 
-        <div id="entrySubPresetsBox" style="display:none; margin-bottom:10px; display:flex; flex-wrap:wrap; gap:6px;">
+        <div id="entrySubPresetsBox" style="display:none; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
           ${SUB_PRESETS.map(p => `<button type="button" class="chip-btn" onclick="applyEntrySubPreset('${p.name}', ${p.price})">${p.name}</button>`).join('')}
         </div>
 
@@ -2012,7 +2197,48 @@
 
       if (totalAmount <= 0) { showToast('Geçerli bir tutar girin.'); return; }
 
-      if (installments > 1) {
+      if (isRecurring) {
+        const endType = document.getElementById('entryRecEndType')?.value || 'unlimited';
+        const totalMonths = endType === 'months' ? (Number(document.getElementById('entryRecMonthsVal')?.value) || 12) : 0;
+        const endDate = endType === 'date' ? (document.getElementById('entryRecDateVal')?.value || '') : '';
+        const dayNum = Number(date.split('-')[2]) || 1;
+        const startMonthKey = date.slice(0, 7);
+        const pending = isFutureDate(date);
+        const subId = 'sub_' + Date.now();
+
+        state.subscriptions.push({
+          id: subId,
+          book: state.activeBook,
+          name: title,
+          amount: totalAmount,
+          category: catId,
+          accountId,
+          billingDay: dayNum,
+          startDate: date,
+          endType,
+          totalMonths,
+          endDate,
+          processedMonths: pending ? [] : [startMonthKey],
+          active: true
+        });
+
+        if (!pending) {
+          state.transactions.push({
+            id: 'tx_sub_' + subId + '_' + startMonthKey,
+            subId,
+            book: state.activeBook,
+            type,
+            category: catId,
+            subCategory: 'Düzenli Ödeme',
+            title,
+            amount: totalAmount,
+            date,
+            accountId,
+            pending: false
+          });
+          applyAccountEffect(accountId, type, totalAmount, 1);
+        }
+      } else if (installments > 1) {
         const baseInst = Math.floor((totalAmount / installments) * 100) / 100;
         const remainder = Number((totalAmount - baseInst * installments).toFixed(2));
         const groupId = 'inst_' + Date.now();
@@ -2053,31 +2279,6 @@
         });
 
         if (!pending) applyAccountEffect(accountId, type, totalAmount, 1);
-      }
-
-      if (isRecurring) {
-        const endType = document.getElementById('entryRecEndType')?.value || 'unlimited';
-        const totalMonths = endType === 'months' ? (Number(document.getElementById('entryRecMonthsVal')?.value) || 12) : 0;
-        const endDate = endType === 'date' ? (document.getElementById('entryRecDateVal')?.value || '') : '';
-        const dayNum = Number(date.split('-')[2]) || 1;
-        const startMonthKey = date.slice(0, 7);
-        const pending = isFutureDate(date);
-
-        state.subscriptions.push({
-          id: 'sub_' + Date.now(),
-          book: state.activeBook,
-          name: title,
-          amount: totalAmount,
-          category: catId,
-          accountId,
-          billingDay: dayNum,
-          startDate: date,
-          endType,
-          totalMonths,
-          endDate,
-          processedMonths: pending ? [] : [startMonthKey],
-          active: true
-        });
       }
 
       saveState();
@@ -2139,7 +2340,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">${existing ? 'Kart / Hesap Düzenle' : 'Yeni Kart veya Hesap'}</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
 
         <div class="grid-2">
@@ -2285,7 +2486,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">Borç Öde • ${escapeHtml(card.name)}</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
         <div class="summary-strip" style="grid-template-columns:1fr 1fr; margin-bottom:12px;">
           <div class="sum-cell">
@@ -2350,7 +2551,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">Hatırlatıcılar</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:12px;">
           <input type="text" id="newRemText" class="input" style="font-size:13px;" placeholder="Örn: Ayın 15'inde kira ödenecek..." />
@@ -2361,8 +2562,9 @@
             <div style="padding:16px; text-align:center; color:var(--sub); font-size:12.5px;">Hatırlatıcı yok.</div>
           ` : state.reminders.map(r => `
             <div class="row-item">
-              <div style="font-size:13px; font-weight:600; ${r.done ? 'text-decoration:line-through; opacity:0.5;' : ''}" onclick="toggleReminder('${r.id}')">
-                ${r.done ? '✅' : '🔔'} ${escapeHtml(r.text)}
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; ${r.done ? 'text-decoration:line-through; opacity:0.5;' : ''}" onclick="toggleReminder('${r.id}')">
+                ${r.done ? ICONS.checkSquare : ICONS.square}
+                <span>${escapeHtml(r.text)}</span>
               </div>
               <button type="button" class="del-link" onclick="deleteReminder('${r.id}')">Sil</button>
             </div>
@@ -2406,7 +2608,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">${existing ? 'Düzenli Ödeme Düzenle' : 'Yeni Düzenli Ödeme'}</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
         ${!existing ? `
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
@@ -2514,8 +2716,16 @@
       renderAll();
     }
 
-    function deleteSub(id) {
+    function deleteSub(id, linkedTxId = '') {
       state.subscriptions = state.subscriptions.filter(x => x.id !== id);
+      if (linkedTxId) {
+        const idx = state.transactions.findIndex(t => t.id === linkedTxId);
+        if (idx !== -1) {
+          const [removed] = state.transactions.splice(idx, 1);
+          if (!removed.pending) applyAccountEffect(removed.accountId, removed.type, removed.amount, -1);
+          state.trash.unshift(removed);
+        }
+      }
       saveState();
       renderAll();
       showToast('Silindi.');
@@ -2570,7 +2780,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">İşlem Ara</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
         <div class="field">
           <input type="text" id="searchQueryInput" class="input" placeholder="Başlık veya kategori ara..." oninput="runSearchFilter()" />
@@ -2614,7 +2824,7 @@
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">Ayarlar</div>
-          <button type="button" class="close-x" onclick="closeSheet()">✕</button>
+          <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
 
         <div class="field">
