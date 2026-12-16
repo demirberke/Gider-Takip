@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="dark">
 <head>
-  <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="apple-touch-icon" href="./logo.png">
-<meta name="theme-color" content="#050709">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#000000" id="metaThemeColor">
+  <meta name="theme-color" content="#050709" id="metaThemeColor">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NakitAkış">
   <title>NakitAkış — Gelir &amp; Gider Takip</title>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./logo.png">
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & THEMING (AMOLED DARK & SLEEK LIGHT)
        ========================================================================== */
     :root {
-      --bg-app: #000000;
+      --bg-app: #050709;
       --bg-surface: #0E0E11;
       --bg-elevated: #16161A;
       --bg-hover: #1E1E24;
@@ -85,6 +83,14 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      user-drag: none;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -96,6 +102,23 @@
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    input, textarea, [contenteditable="true"] {
+      user-select: text;
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    img, svg {
+      -webkit-user-drag: none;
+      user-drag: none;
     }
 
     .money, .num {
@@ -1016,7 +1039,7 @@
       const theme = state.profile.theme || 'dark';
       document.documentElement.setAttribute('data-theme', theme);
       const meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#F2F2F7');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#050709' : '#F2F2F7');
     }
 
     /* ==========================================================================
@@ -3042,6 +3065,25 @@
       ui.privacy = !ui.privacy;
       document.body.classList.toggle('privacy-active', ui.privacy);
       this.classList.toggle('active', ui.privacy);
+    });
+
+    // Native App Behavior: Block text selection & long-press copy/paste menus outside form inputs
+    function isEditableTarget(target) {
+      if (!target) return false;
+      const tag = target.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable || (target.closest && target.closest('[contenteditable="true"]'));
+    }
+
+    document.addEventListener('contextmenu', function(e) {
+      if (!isEditableTarget(e.target)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    document.addEventListener('selectstart', function(e) {
+      if (!isEditableTarget(e.target)) {
+        e.preventDefault();
+      }
     });
 
     // Register Service Worker if hosted over HTTPS / GitHub Pages
