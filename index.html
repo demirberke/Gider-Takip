@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Gelir Gider Takip</title>
-  <meta name="theme-color" content="#090A0D" />
+  <meta name="theme-color" content="#0D0D10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gelir Gider Takip" />
@@ -13,23 +13,26 @@
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="logo.png" />
   <style>
     :root {
-      --bg: #090A0D;
-      --surface: #111318;
-      --surface-2: #171A21;
-      --input: #1D212A;
-      --border: rgba(255, 255, 255, 0.07);
-      --border-strong: rgba(255, 255, 255, 0.13);
-      --text: #F9FAFB;
-      --muted: #8B93A7;
-      --dim: #5A6275;
-      --accent: #3B82F6;
-      --accent-soft: rgba(59, 130, 246, 0.14);
+      --bg: #0D0D10;
+      --surface: #151519;
+      --surface-2: #1C1C22;
+      --surface-3: #23232B;
+      --input: #1E1E25;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #F4F4F6;
+      --muted: #9898A6;
+      --dim: #636370;
+      --accent: #4F8EF7;
+      --accent-soft: rgba(79, 142, 247, 0.14);
+      --claude: #D97757;
+      --claude-soft: rgba(217, 119, 87, 0.14);
       --green: #10B981;
-      --green-soft: rgba(16, 185, 129, 0.12);
+      --green-soft: rgba(16, 185, 129, 0.13);
       --red: #F43F5E;
-      --red-soft: rgba(244, 63, 94, 0.12);
-      --amber: #F59E0B;
-      --radius-lg: 18px;
+      --red-soft: rgba(244, 63, 94, 0.13);
+      --radius-xl: 22px;
+      --radius-lg: 17px;
       --radius-md: 13px;
       --radius-sm: 10px;
     }
@@ -62,7 +65,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #050608;
+      background: #08080A;
       color: var(--text);
       overflow: hidden;
     }
@@ -92,8 +95,10 @@
     }
 
     .topbar {
-      padding: 14px 18px 10px;
-      background: var(--bg);
+      padding: 14px 18px 11px;
+      background: rgba(13, 13, 16, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
       z-index: 30;
@@ -117,12 +122,11 @@
     }
 
     .avatar {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+      background: linear-gradient(135deg, var(--claude), #A8553A);
+      color: #FFF;
       font-weight: 700;
       font-size: 12.5px;
       display: flex;
@@ -130,6 +134,7 @@
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(217, 119, 87, 0.25);
     }
 
     .avatar img {
@@ -169,10 +174,12 @@
       justify-content: center;
       font-size: 14px;
       position: relative;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     .ghost-icon:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
+      background: var(--surface-2);
     }
 
     .dot-alert {
@@ -182,7 +189,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--red);
+      background: var(--claude);
     }
 
     .period-strip {
@@ -190,16 +197,16 @@
       align-items: center;
       justify-content: space-between;
       margin-top: 12px;
-      padding: 4px;
+      padding: 4px 6px;
       background: var(--surface);
-      border-radius: 12px;
+      border-radius: 13px;
       border: 1px solid var(--border);
     }
 
     .period-arrow {
       width: 30px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -224,13 +231,13 @@
       display: block;
       font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.1px;
     }
 
     .period-center small {
       display: block;
       font-size: 10px;
-      color: var(--accent);
+      color: var(--claude);
       font-weight: 600;
       margin-top: 1px;
     }
@@ -238,10 +245,9 @@
     .scroll-area {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 18px 96px;
+      padding: 16px 18px 98px;
     }
 
-    /* Midas-inspired clean portfolio/balance header */
     .net-block {
       padding: 4px 0 18px;
       border-bottom: 1px solid var(--border);
@@ -260,7 +266,7 @@
     .net-figure {
       font-size: 34px;
       font-weight: 800;
-      letter-spacing: -1px;
+      letter-spacing: -1.1px;
       margin: 6px 0 14px;
       font-variant-numeric: tabular-nums;
     }
@@ -276,6 +282,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 10px 11px;
+      transition: border-color 0.15s ease;
     }
 
     .kpi-pill span {
@@ -304,7 +311,7 @@
     .link-action {
       background: none;
       border: none;
-      color: var(--accent);
+      color: var(--claude);
       font-size: 12px;
       font-weight: 600;
     }
@@ -345,7 +352,7 @@
     .item-badge {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--surface-2);
       color: var(--text);
       display: flex;
@@ -392,7 +399,6 @@
       margin-top: 2px;
     }
 
-    /* Segmented controls */
     .tabs-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -421,22 +427,25 @@
       font-weight: 600;
       padding: 8px 4px;
       border-radius: 9px;
+      transition: all 0.14s ease;
     }
 
     .tab-pill.active {
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
 
-    /* Dock */
     .dock {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
       height: 70px;
-      background: rgba(9, 10, 13, 0.96);
+      background: rgba(13, 13, 16, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -471,25 +480,24 @@
     .dock-plus {
       width: 46px;
       height: 46px;
-      border-radius: 50%;
-      background: var(--accent);
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--claude), #C46243);
       border: none;
       color: #FFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 4px 16px rgba(217, 119, 87, 0.35);
     }
 
     .dock-plus:active {
       transform: scale(0.93);
     }
 
-    /* Bottom Sheet */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       z-index: 90;
       display: none;
       align-items: flex-end;
@@ -505,9 +513,9 @@
       max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
-      background: #111318;
+      background: #151519;
       border-top: 1px solid var(--border-strong);
-      border-radius: 22px 22px 0 0;
+      border-radius: 24px 24px 0 0;
       padding: 12px 18px 28px;
       animation: sheetIn 0.16s ease-out;
     }
@@ -521,7 +529,7 @@
       width: 34px;
       height: 4px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       margin: 0 auto 14px;
     }
 
@@ -562,7 +570,7 @@
     .input, .select {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 11px;
+      border-radius: 12px;
       background: var(--input);
       border: 1px solid var(--border-strong);
       color: var(--text);
@@ -572,7 +580,7 @@
     }
 
     .input:focus, .select:focus {
-      border-color: var(--accent);
+      border-color: var(--claude);
     }
 
     .row-2 {
@@ -586,7 +594,7 @@
       padding: 13px;
       border-radius: 12px;
       border: none;
-      background: var(--accent);
+      background: var(--claude);
       color: #FFF;
       font-size: 14px;
       font-weight: 700;
@@ -631,12 +639,11 @@
     }
 
     .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--claude-soft);
+      border-color: var(--claude);
+      color: var(--claude);
     }
 
-    /* Calendar */
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -672,8 +679,8 @@
     }
 
     .cal-day.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      border-color: var(--claude);
+      background: var(--claude-soft);
     }
 
     .cal-dots {
@@ -690,7 +697,7 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-80px);
-      background: #1B202C;
+      background: #1E1E24;
       border: 1px solid var(--border-strong);
       color: var(--text);
       padding: 10px 16px;
@@ -760,9 +767,9 @@
     const IDB_STORE = 'stateStore';
 
     const APP_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-      <rect width="512" height="512" rx="116" fill="#090A0D"/>
-      <rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="#3B82F6" stroke-width="12" stroke-opacity="0.45"/>
-      <path d="M168 320l64-88 52 44 64-96" fill="none" stroke="#3B82F6" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect width="512" height="512" rx="116" fill="#0D0D10"/>
+      <rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="#D97757" stroke-width="12" stroke-opacity="0.45"/>
+      <path d="M168 320l64-88 52 44 64-96" fill="none" stroke="#D97757" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="348" cy="180" r="18" fill="#10B981"/>
     </svg>`;
 
@@ -770,18 +777,18 @@
     const MONTHS_SHORT = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 
     const BANKS = {
-      halkbank: { name: 'Halkbank', tag: 'HB', color: '#0066B3' },
-      teb:      { name: 'TEB', tag: 'TEB', color: '#009B4D' },
-      akbank:   { name: 'Akbank', tag: 'AK', color: '#DC2626' },
+      halkbank: { name: 'Halkbank', tag: 'HB', color: '#2E86DE' },
+      teb:      { name: 'TEB', tag: 'TEB', color: '#10B981' },
+      akbank:   { name: 'Akbank', tag: 'AK', color: '#EF4444' },
       garanti:  { name: 'Garanti BBVA', tag: 'BBVA', color: '#059669' },
-      yapikredi:{ name: 'Yapı Kredi', tag: 'YK', color: '#2563EB' },
-      isbank:   { name: 'İş Bankası', tag: 'İŞ', color: '#4F46E5' },
-      qnb:      { name: 'QNB', tag: 'QNB', color: '#7C3AED' },
-      ziraat:   { name: 'Ziraat Bankası', tag: 'ZB', color: '#B91C1C' },
-      enpara:   { name: 'Enpara', tag: 'EN', color: '#0D9488' },
-      deniz:    { name: 'DenizBank', tag: 'DB', color: '#0284C7' },
-      papara:   { name: 'Papara', tag: 'PP', color: '#52525B' },
-      nakit:    { name: 'Nakit', tag: '₺', color: '#D97706' }
+      yapikredi:{ name: 'Yapı Kredi', tag: 'YK', color: '#3B82F6' },
+      isbank:   { name: 'İş Bankası', tag: 'İŞ', color: '#6366F1' },
+      qnb:      { name: 'QNB', tag: 'QNB', color: '#8B5CF6' },
+      ziraat:   { name: 'Ziraat Bankası', tag: 'ZB', color: '#DC2626' },
+      enpara:   { name: 'Enpara', tag: 'EN', color: '#14B8A6' },
+      deniz:    { name: 'DenizBank', tag: 'DB', color: '#0EA5E9' },
+      papara:   { name: 'Papara', tag: 'PP', color: '#71717A' },
+      nakit:    { name: 'Nakit', tag: '₺', color: '#D97757' }
     };
 
     const CATEGORIES = [
@@ -828,11 +835,11 @@
 
     function getDefaultState() {
       return {
-        schemaVersion: 4,
+        schemaVersion: 5,
         onboarded: false,
         profile: { name: 'Kullanıcı', photo: '' },
         privacy: false,
-        periodStartDay: 1, // 1..28 (e.g. 15 => 15th of month to 14th of next month)
+        periodStartDay: 1,
         activeBook: 'Kişisel Bütçe',
         books: ['Kişisel Bütçe', 'Ev & Ortak'],
         accounts: [],
@@ -857,12 +864,18 @@
       return {
         ...base,
         ...rawParsed,
-        schemaVersion: 4,
+        schemaVersion: 5,
         onboarded: rawParsed.onboarded === true || hasExistingData,
         periodStartDay: Math.min(28, Math.max(1, Number(rawParsed.periodStartDay) || 1)),
         profile: { ...base.profile, ...(rawParsed.profile || {}) },
         books: Array.isArray(rawParsed.books) && rawParsed.books.length > 0 ? rawParsed.books : base.books,
-        accounts: Array.isArray(rawParsed.accounts) ? rawParsed.accounts.map(a => ({ paidMonths: [], ...a })) : [],
+        accounts: Array.isArray(rawParsed.accounts)
+          ? rawParsed.accounts.map(a => ({
+              paidMonths: [],
+              statementDebt: a.statementDebt !== undefined ? Number(a.statementDebt) : (Number(a.debt) || 0),
+              ...a
+            }))
+          : [],
         savingsAccounts: Array.isArray(rawParsed.savingsAccounts) ? rawParsed.savingsAccounts : [],
         transactions: Array.isArray(rawParsed.transactions) ? rawParsed.transactions : [],
         subscriptions: Array.isArray(rawParsed.subscriptions) ? rawParsed.subscriptions : [],
@@ -942,7 +955,7 @@
 
     function saveState() {
       try {
-        state.schemaVersion = 4;
+        state.schemaVersion = 5;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         saveToIndexedDB(state);
       } catch (e) {}
@@ -950,10 +963,9 @@
 
     let state = loadState();
     let currentTab = 'overview';
-    let walletSubTab = 'cards'; // 'cards' | 'savings' | 'recurring'
+    let walletSubTab = 'cards';
     let cardDetailFilter = 'all';
 
-    // Determine initial period anchor based on today & periodStartDay
     function getInitialPeriodAnchor() {
       const today = new Date();
       const startDay = state.periodStartDay || 1;
@@ -996,7 +1008,7 @@
         startIso,
         endIso,
         title: `${startDay} ${MONTHS_SHORT[viewMonth]} – ${endDay} ${MONTHS_SHORT[endM]} ${endY}`,
-        subtitle: `Maaş Günü: Her ayın ${startDay}'i`
+        subtitle: `Dönem Başlangıcı: Her ayın ${startDay}'i`
       };
     }
 
@@ -1045,24 +1057,6 @@
 
     function isFutureDate(isoStr) {
       return String(isoStr || '') > getTodayIso();
-    }
-
-    function isSubActiveInPeriod(sub) {
-      if (sub.active === false) return false;
-      const b = getActivePeriodBounds();
-      const periodKey = b.startIso.slice(0, 7);
-      const startKey = (sub.startDate || '2000-01-01').slice(0, 7);
-      if (periodKey < startKey) return false;
-
-      if (sub.endType === 'date' && sub.endDate) {
-        if (b.startIso > sub.endDate) return false;
-      } else if (sub.endType === 'months' && Number(sub.totalMonths) > 0) {
-        const [sy, sm] = startKey.split('-').map(Number);
-        const [py, pm] = periodKey.split('-').map(Number);
-        const diff = (py - sy) * 12 + (pm - sm);
-        if (diff < 0 || diff >= Number(sub.totalMonths)) return false;
-      }
-      return true;
     }
 
     function getSubScheduleLabel(sub) {
@@ -1138,8 +1132,14 @@
       if (!acc) return;
       const val = (Number(amount) || 0) * dir;
       if (acc.kind === 'credit') {
-        if (type === 'expense') acc.debt = Math.max(0, (Number(acc.debt) || 0) + val);
-        else acc.debt = Math.max(0, (Number(acc.debt) || 0) - val);
+        if (acc.statementDebt === undefined) acc.statementDebt = Number(acc.debt) || 0;
+        if (type === 'expense') {
+          acc.debt = Math.max(0, (Number(acc.debt) || 0) + val);
+          acc.statementDebt = Math.max(0, (Number(acc.statementDebt) || 0) + val);
+        } else {
+          acc.debt = Math.max(0, (Number(acc.debt) || 0) - val);
+          acc.statementDebt = Math.max(0, (Number(acc.statementDebt) || 0) - val);
+        }
       } else {
         if (type === 'income') acc.balance = (Number(acc.balance) || 0) + val;
         else acc.balance = (Number(acc.balance) || 0) - val;
@@ -1204,7 +1204,7 @@
           <button type="button" class="period-arrow" onclick="changePeriod(-1)">‹</button>
           <button type="button" class="period-center" onclick="openPeriodSettingSheet()" title="Dönem başlangıç gününü değiştir">
             <strong>${bounds.title}</strong>
-            <small>${bounds.subtitle} • Değiştir</small>
+            <small>${bounds.subtitle} • Düzenle</small>
           </button>
           <button type="button" class="period-arrow" onclick="changePeriod(1)">›</button>
         </div>
@@ -1216,7 +1216,7 @@
       for (let d = 1; d <= 28; d++) {
         const label = d === 1
           ? 'Her ayın 1\'i (Takvim ayı: 1 - 30/31)'
-          : `Her ayın ${d}'i (Örn: Ayın ${d}'inden sonraki ayın ${d - 1}'ine)`;
+          : `Her ayın ${d}'i (Ayın ${d}'inden sonraki ayın ${d - 1}'ine)`;
         opts += `<option value="${d}" ${(state.periodStartDay || 1) === d ? 'selected' : ''}>${label}</option>`;
       }
 
@@ -1225,7 +1225,7 @@
           <div class="sheet-title">Dönem Hesaplama Günü</div>
           <button type="button" class="close-btn" onclick="closeSheet()">✕</button>
         </div>
-        <div style="font-size:12.5px; color:var(--muted); margin-bottom:14px; line-height:1.45;">
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:14px; line-height:1.5;">
           Maaş aldığınız günü seçtiğinizde tüm gelir, gider ve bütçe analizleri o günden bir sonraki ayın bir önceki gününe kadar hesaplanır.
         </div>
         <div class="field">
@@ -1266,7 +1266,7 @@
           <div class="net-caption">
             <span>Net Varlık</span>
             <span style="color:${periodInc - periodExp >= 0 ? 'var(--green)' : 'var(--red)'}; font-weight:700;">
-              Dönem Farkı: ${periodInc - periodExp >= 0 ? '+' : ''}${fmtMoney(periodInc - periodExp)}
+              Dönem Neti: ${periodInc - periodExp >= 0 ? '+' : ''}${fmtMoney(periodInc - periodExp)}
             </span>
           </div>
           <div class="net-figure">${fmtMoney(netWorth)}</div>
@@ -1294,26 +1294,32 @@
         ${state.accounts.length === 0 ? `
           <div class="list-card" style="padding:20px; text-align:center; color:var(--muted); font-size:13px;">
             Henüz kart veya banka hesabı eklenmedi.<br/>
-            <button type="button" class="small-btn" style="margin-top:10px; color:var(--accent);" onclick="openAccountSheet()">+ Kart veya Hesap Ekle</button>
+            <button type="button" class="small-btn" style="margin-top:10px; color:var(--claude);" onclick="openAccountSheet()">+ Kart veya Hesap Ekle</button>
           </div>
         ` : `
           <div class="list-card">
             ${state.accounts.map(acc => {
               const bank = BANKS[acc.bank] || BANKS.nakit;
               const isCredit = acc.kind === 'credit';
-              const val = isCredit ? (Number(acc.debt) || 0) : (Number(acc.balance) || 0);
+              const totalCardDebt = Number(acc.debt) || 0;
+              const monthCardDebt = acc.statementDebt !== undefined ? Number(acc.statementDebt) : totalCardDebt;
+              const limit = Number(acc.limit) || 0;
+              const availLimit = Math.max(0, limit - totalCardDebt);
+
               return `
                 <div class="list-item" onclick="openAccountDetailSheet('${acc.id}')">
                   <div class="item-left">
                     <div class="item-badge" style="background:${bank.color}22; color:${bank.color};">${bank.tag}</div>
                     <div class="item-text">
                       <div class="item-title">${escapeHtml(acc.name)}</div>
-                      <div class="item-sub">${isCredit ? 'Kredi Kartı • Ekstre & Detay' : 'Banka / Nakit'}</div>
+                      <div class="item-sub">${isCredit ? (limit > 0 ? `Kalan Limit: ${fmtMoney(availLimit)}` : `Toplam Borç: ${fmtMoney(totalCardDebt)}`) : 'Banka / Nakit'}</div>
                     </div>
                   </div>
                   <div class="item-right">
-                    <div class="item-val" style="color:${isCredit ? 'var(--red)' : 'var(--text)'};">${fmtMoney(val)}</div>
-                    <div class="item-subval">${isCredit ? 'Güncel Borç' : 'Bakiye'}</div>
+                    <div class="item-val" style="color:${isCredit ? 'var(--red)' : 'var(--text)'};">
+                      ${fmtMoney(isCredit ? monthCardDebt : (acc.balance || 0))}
+                    </div>
+                    <div class="item-subval">${isCredit ? 'Bu Ayki Borç' : 'Bakiye'}</div>
                   </div>
                 </div>
               `;
@@ -1480,9 +1486,10 @@
             ` : state.accounts.map(acc => {
               const bank = BANKS[acc.bank] || BANKS.nakit;
               const isCredit = acc.kind === 'credit';
-              const debt = Number(acc.debt) || 0;
+              const totalDebt = Number(acc.debt) || 0;
+              const monthDebt = acc.statementDebt !== undefined ? Number(acc.statementDebt) : totalDebt;
               const limit = Number(acc.limit) || 0;
-              const avail = Math.max(0, limit - debt);
+              const avail = Math.max(0, limit - totalDebt);
 
               return `
                 <div class="list-item" onclick="openAccountDetailSheet('${acc.id}')">
@@ -1490,14 +1497,14 @@
                     <div class="item-badge" style="background:${bank.color}22; color:${bank.color};">${bank.tag}</div>
                     <div class="item-text">
                       <div class="item-title">${escapeHtml(acc.name)}</div>
-                      <div class="item-sub">${isCredit ? `Kalan Limit: ${fmtMoney(avail)} • Kesim: ${acc.cutoffDay || 1}` : bank.name}</div>
+                      <div class="item-sub">${isCredit ? `Güncel Borç: ${fmtMoney(totalDebt)} • Kalan: ${fmtMoney(avail)}` : bank.name}</div>
                     </div>
                   </div>
                   <div class="item-right">
                     <div class="item-val" style="color:${isCredit ? 'var(--red)' : 'var(--green)'};">
-                      ${fmtMoney(isCredit ? debt : (acc.balance || 0))}
+                      ${fmtMoney(isCredit ? monthDebt : (acc.balance || 0))}
                     </div>
-                    <div class="item-subval">Detay ›</div>
+                    <div class="item-subval">${isCredit ? 'Bu Ayki Borç ›' : 'Bakiye ›'}</div>
                   </div>
                 </div>
               `;
@@ -1534,7 +1541,11 @@
       if (cardDetailFilter === 'realized') shownList = realizedTx;
       else if (cardDetailFilter === 'upcoming') shownList = upcomingTx;
 
-      const currentVal = isCredit ? (Number(acc.debt) || 0) : (Number(acc.balance) || 0);
+      const totalDebt = Number(acc.debt) || 0;
+      const monthDebt = acc.statementDebt !== undefined ? Number(acc.statementDebt) : totalDebt;
+      const totalLimit = Number(acc.limit) || 0;
+      const availLimit = Math.max(0, totalLimit - totalDebt);
+      const currentVal = isCredit ? totalDebt : (Number(acc.balance) || 0);
 
       openSheet(`
         <div class="sheet-head">
@@ -1542,7 +1553,7 @@
             <div class="item-badge" style="background:${bank.color}22; color:${bank.color};">${bank.tag}</div>
             <div>
               <div class="sheet-title" style="font-size:15px;">${escapeHtml(acc.name)}</div>
-              <div style="font-size:11px; color:var(--muted);">${bank.name} • ${isCredit ? 'Kredi Kartı' : 'Banka / Nakit'}</div>
+              <div style="font-size:11px; color:var(--muted);">${bank.name} • ${isCredit ? `Kesim: Ayın ${acc.cutoffDay || 1}'i` : 'Banka / Nakit'}</div>
             </div>
           </div>
           <button type="button" class="close-btn" onclick="closeSheet()">✕</button>
@@ -1551,14 +1562,32 @@
         <div style="padding:14px; background:var(--surface-2); border-radius:var(--radius-md); margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px;">
             <div>
-              <div style="font-size:11px; color:var(--muted);">${isCredit ? 'Uygulamadaki Güncel Borç' : 'Mevcut Bakiye'}</div>
-              <div style="font-size:24px; font-weight:800; color:${isCredit ? 'var(--red)' : 'var(--green)'};">${fmtMoney(currentVal)}</div>
+              <div style="font-size:11px; color:var(--muted);">${isCredit ? 'Bu Ayki Ekstre / Dönem Borcu' : 'Mevcut Bakiye'}</div>
+              <div style="font-size:24px; font-weight:800; color:${isCredit ? 'var(--red)' : 'var(--green)'};">${fmtMoney(isCredit ? monthDebt : currentVal)}</div>
             </div>
             <div style="display:flex; gap:6px;">
               ${isCredit ? `<button type="button" class="small-btn" style="color:var(--green);" onclick="openPayCardSheet('${acc.id}')">Borç Öde</button>` : ''}
               <button type="button" class="small-btn" onclick="openAccountSheet('${acc.id}')">Ayarlar</button>
             </div>
           </div>
+
+          ${isCredit ? `
+            <div class="kpi-row" style="margin-bottom:8px;">
+              <div class="kpi-pill" style="background:var(--surface);">
+                <span>Toplam Borç</span>
+                <strong>${fmtMoney(totalDebt)}</strong>
+              </div>
+              <div class="kpi-pill" style="background:var(--surface);">
+                <span>Kalan Limit</span>
+                <strong style="color:var(--green);">${fmtMoney(availLimit)}</strong>
+              </div>
+              <div class="kpi-pill" style="background:var(--surface);">
+                <span>Toplam Limit</span>
+                <strong style="color:var(--muted);">${fmtMoney(totalLimit)}</strong>
+              </div>
+            </div>
+          ` : ''}
+
           <div class="row-2">
             <div class="kpi-pill" style="background:var(--surface);">
               <span>Bu Dönem Harcama</span>
@@ -1572,11 +1601,13 @@
         </div>
 
         <div style="padding:12px 14px; background:var(--surface-2); border:1px solid var(--border-strong); border-radius:var(--radius-md); margin-bottom:14px;">
-          <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Banka Ekstresiyle Karşılaştır</div>
+          <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Banka Uygulamasıyla Karşılaştır</div>
           <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">
-            Bankadaki gerçek tutarı girerek aradaki farkı görün ve tek tuşla eşitleyin.
+            ${isCredit
+              ? 'Bankadaki toplam güncel borcu (veya kalan limitten düşen toplam tutarı) girerek farkı görün ve eşitleyin.'
+              : 'Banka hesabınızdaki gerçek bakiyeyi girerek farkı görün ve eşitleyin.'}
           </div>
-          <input type="text" id="reconcileBankInput" class="input" inputmode="decimal" placeholder="Bankadaki gerçek tutar..." oninput="formatInputThousands(this); calcReconcileDiff('${acc.id}', ${currentVal}, ${isCredit});" />
+          <input type="text" id="reconcileBankInput" class="input" inputmode="decimal" placeholder="${isCredit ? 'Bankadaki toplam güncel borç...' : 'Bankadaki gerçek bakiye...'}" oninput="formatInputThousands(this); calcReconcileDiff('${acc.id}', ${currentVal}, ${isCredit});" />
           <div id="reconcileDiffBox" style="margin-top:8px;"></div>
         </div>
 
@@ -1633,7 +1664,7 @@
       box.innerHTML = `
         <div style="font-size:12px; margin-bottom:8px;">${diffLabel}</div>
         <div class="row-2">
-          <button type="button" class="small-btn" style="padding:8px; color:var(--accent);" onclick="applyReconcileAdjustment('${accId}', true)">+ Fark Kaydı Ekle</button>
+          <button type="button" class="small-btn" style="padding:8px; color:var(--claude);" onclick="applyReconcileAdjustment('${accId}', true)">+ Fark Kaydı Ekle</button>
           <button type="button" class="small-btn" style="padding:8px;" onclick="applyReconcileAdjustment('${accId}', false)">Sadece Eşitle</button>
         </div>
       `;
@@ -1648,8 +1679,14 @@
       const oldVal = isCredit ? (Number(acc.debt) || 0) : (Number(acc.balance) || 0);
       const diff = Number((bankVal - oldVal).toFixed(2));
 
-      if (isCredit) acc.debt = Math.max(0, bankVal);
-      else acc.balance = bankVal;
+      if (isCredit) {
+        acc.debt = Math.max(0, bankVal);
+        if (acc.statementDebt === undefined || acc.statementDebt > acc.debt) {
+          acc.statementDebt = acc.debt;
+        }
+      } else {
+        acc.balance = bankVal;
+      }
 
       if (createTx && Math.abs(diff) >= 0.01) {
         const txType = isCredit
@@ -1965,7 +2002,7 @@
                   <span>${fmtMoney(val)}</span>
                 </div>
                 <div style="height:5px; background:var(--surface-2); border-radius:99px; overflow:hidden;">
-                  <div style="width:${pct}%; height:100%; background:var(--accent);"></div>
+                  <div style="width:${pct}%; height:100%; background:var(--claude);"></div>
                 </div>
               </div>
             `;
@@ -1981,7 +2018,7 @@
           <div style="display:flex; gap:6px; margin-bottom:10px;">
             <input type="text" id="newTaskTitle" class="input" style="padding:9px 11px; font-size:13px;" placeholder="Örn: Aidat yatırılacak..." />
             <input type="text" id="newTaskAmount" class="input" style="width:100px; padding:9px 11px; font-size:13px;" placeholder="Tutar" oninput="formatInputThousands(this)" />
-            <button type="button" class="small-btn" style="background:var(--accent); color:#FFF; border:none; padding:0 12px;" onclick="addPaymentTask()">Ekle</button>
+            <button type="button" class="small-btn" style="background:var(--claude); color:#FFF; border:none; padding:0 12px;" onclick="addPaymentTask()">Ekle</button>
           </div>
 
           ${state.tasks.length === 0 ? `
@@ -2083,7 +2120,7 @@
           <select id="entryInstSelect" class="select" onchange="updateEntryInstPreview()">
             ${instOpts.map(n => `<option value="${n}">${n === 1 ? 'Tek Çekim / Peşin' : n + ' Taksit'}</option>`).join('')}
           </select>
-          <div id="entryInstHint" style="font-size:11px; color:var(--accent); margin-top:4px; font-weight:600;"></div>
+          <div id="entryInstHint" style="font-size:11px; color:var(--claude); margin-top:4px; font-weight:600;"></div>
         </div>
 
         <div style="padding:11px 13px; background:var(--surface-2); border-radius:12px; margin-bottom:14px;">
@@ -2306,8 +2343,14 @@
         dayOptions += `<option value="${d}" ${(existing?.cutoffDay || 1) == d ? 'selected' : ''}>Her ayın ${d}. günü</option>`;
       }
 
+      const limitValStr = existing && Number(existing.limit) > 0
+        ? Number(existing.limit).toLocaleString('tr-TR', { minimumFractionDigits: 2 })
+        : '';
       const debtValStr = existing && Number(existing.debt) > 0
         ? Number(existing.debt).toLocaleString('tr-TR', { minimumFractionDigits: 2 })
+        : '';
+      const stmtValStr = existing && Number(existing.statementDebt) > 0
+        ? Number(existing.statementDebt).toLocaleString('tr-TR', { minimumFractionDigits: 2 })
         : '';
       const balValStr = existing && Number(existing.balance) > 0
         ? Number(existing.balance).toLocaleString('tr-TR', { minimumFractionDigits: 2 })
@@ -2319,20 +2362,21 @@
           <button type="button" class="close-btn" onclick="closeSheet()">✕</button>
         </div>
 
-        <div class="field">
-          <label>Tür</label>
-          <select id="accKind" class="select" onchange="toggleAccKindFields()">
-            <option value="credit" ${kind === 'credit' ? 'selected' : ''}>Kredi Kartı</option>
-            <option value="bank" ${kind === 'bank' ? 'selected' : ''}>Banka Hesabı</option>
-            <option value="cash" ${kind === 'cash' ? 'selected' : ''}>Nakit</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Banka</label>
-          <select id="accBank" class="select">
-            ${Object.entries(BANKS).map(([k, v]) => `<option value="${k}" ${bank === k ? 'selected' : ''}>${v.name}</option>`).join('')}
-          </select>
+        <div class="row-2">
+          <div class="field">
+            <label>Tür</label>
+            <select id="accKind" class="select" onchange="toggleAccKindFields()">
+              <option value="credit" ${kind === 'credit' ? 'selected' : ''}>Kredi Kartı</option>
+              <option value="bank" ${kind === 'bank' ? 'selected' : ''}>Banka Hesabı</option>
+              <option value="cash" ${kind === 'cash' ? 'selected' : ''}>Nakit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Banka</label>
+            <select id="accBank" class="select">
+              ${Object.entries(BANKS).map(([k, v]) => `<option value="${k}" ${bank === k ? 'selected' : ''}>${v.name}</option>`).join('')}
+            </select>
+          </div>
         </div>
 
         <div class="field">
@@ -2343,28 +2387,27 @@
         <div id="creditFields" style="display:${kind === 'credit' ? 'block' : 'none'};">
           <div class="row-2">
             <div class="field">
-              <label>Limit (₺)</label>
-              <input type="text" id="accLimit" class="input" inputmode="decimal" value="${existing && Number(existing.limit) > 0 ? Number(existing.limit).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : ''}" placeholder="50.000,00" oninput="formatInputThousands(this)" />
+              <label>Toplam Kart Limiti (₺)</label>
+              <input type="text" id="accLimit" class="input" inputmode="decimal" value="${limitValStr}" placeholder="50.000,00" oninput="formatInputThousands(this); updateCardLimitPreview();" />
             </div>
             <div class="field">
-              <label>Güncel Borç (₺)</label>
-              <input type="text" id="accDebt" class="input" inputmode="decimal" value="${debtValStr}" placeholder="0,00" oninput="formatInputThousands(this)" />
+              <label>Toplam Güncel Borç (₺)</label>
+              <input type="text" id="accDebt" class="input" inputmode="decimal" value="${debtValStr}" placeholder="28.000,00" oninput="formatInputThousands(this); updateCardLimitPreview();" />
             </div>
           </div>
+
           <div class="row-2">
+            <div class="field">
+              <label>Bu Ayki Ekstre Borcu (₺)</label>
+              <input type="text" id="accStatementDebt" class="input" inputmode="decimal" value="${stmtValStr}" placeholder="19.000,00" oninput="formatInputThousands(this); updateCardLimitPreview();" />
+            </div>
             <div class="field">
               <label>Kesim Günü</label>
               <select id="accCutoff" class="select">${dayOptions}</select>
             </div>
-            <div class="field">
-              <label>Son Ödeme</label>
-              <select id="accDueOffset" class="select">
-                <option value="10" ${(existing?.dueOffset || 10) == 10 ? 'selected' : ''}>+10 gün sonra</option>
-                <option value="12" ${existing?.dueOffset == 12 ? 'selected' : ''}>+12 gün sonra</option>
-                <option value="15" ${existing?.dueOffset == 15 ? 'selected' : ''}>+15 gün sonra</option>
-              </select>
-            </div>
           </div>
+
+          <div id="cardLimitPreviewBox" style="padding:10px 12px; background:var(--surface-2); border-radius:11px; font-size:12px; margin-bottom:12px;"></div>
         </div>
 
         <div id="debitFields" style="display:${kind !== 'credit' ? 'block' : 'none'};">
@@ -2377,12 +2420,35 @@
         <button type="button" class="btn-primary" onclick="saveAccount('${editId}')">Kaydet</button>
         ${existing ? `<button type="button" class="btn-secondary" style="margin-top:8px; color:var(--red);" onclick="deleteAccount('${existing.id}')">Kartı / Hesabı Sil</button>` : ''}
       `);
+      if (kind === 'credit') updateCardLimitPreview();
+    }
+
+    function updateCardLimitPreview() {
+      const box = document.getElementById('cardLimitPreviewBox');
+      if (!box) return;
+      const limit = parseMoney(document.getElementById('accLimit')?.value);
+      const totalDebt = parseMoney(document.getElementById('accDebt')?.value);
+      const stmtDebt = parseMoney(document.getElementById('accStatementDebt')?.value);
+      const avail = Math.max(0, limit - totalDebt);
+      const futureInstallments = Math.max(0, totalDebt - stmtDebt);
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span style="color:var(--muted);">Kullanılabilir Limit:</span>
+          <strong style="color:var(--green);">${fmtMoney(avail)}</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:var(--muted);">Gelecek Dönem / Taksit Payı:</span>
+          <strong style="color:var(--accent);">${fmtMoney(futureInstallments)}</strong>
+        </div>
+      `;
     }
 
     function toggleAccKindFields() {
       const k = document.getElementById('accKind').value;
       document.getElementById('creditFields').style.display = k === 'credit' ? 'block' : 'none';
       document.getElementById('debitFields').style.display = k !== 'credit' ? 'block' : 'none';
+      if (k === 'credit') updateCardLimitPreview();
     }
 
     function saveAccount(editId) {
@@ -2391,13 +2457,14 @@
       const name = document.getElementById('accName').value.trim() || BANKS[bank]?.name || 'Hesap';
       const limit = parseMoney(document.getElementById('accLimit')?.value);
       const debt = parseMoney(document.getElementById('accDebt')?.value);
+      const rawStmt = document.getElementById('accStatementDebt')?.value || '';
+      const statementDebt = rawStmt.trim() ? parseMoney(rawStmt) : debt;
       const balance = parseMoney(document.getElementById('accBalance')?.value);
       const cutoffDay = Number(document.getElementById('accCutoff')?.value) || 1;
-      const dueOffset = Number(document.getElementById('accDueOffset')?.value) || 10;
 
       if (editId) {
         const acc = state.accounts.find(a => a.id === editId);
-        if (acc) Object.assign(acc, { kind, bank, name, limit, debt, balance, cutoffDay, dueOffset });
+        if (acc) Object.assign(acc, { kind, bank, name, limit, debt, statementDebt, balance, cutoffDay });
       } else {
         state.accounts.push({
           id: 'acc_' + Date.now(),
@@ -2406,9 +2473,10 @@
           name,
           limit,
           debt,
+          statementDebt,
           balance,
           cutoffDay,
-          dueOffset,
+          dueOffset: 10,
           paidMonths: []
         });
       }
@@ -2431,19 +2499,27 @@
       const card = state.accounts.find(a => a.id === cardId);
       if (!card) return;
       const bankAccounts = state.accounts.filter(a => a.kind !== 'credit');
+      const totalDebt = Number(card.debt) || 0;
+      const stmtDebt = card.statementDebt !== undefined ? Number(card.statementDebt) : totalDebt;
 
       openSheet(`
         <div class="sheet-head">
           <div class="sheet-title">Borç Öde • ${escapeHtml(card.name)}</div>
           <button type="button" class="close-btn" onclick="closeSheet()">✕</button>
         </div>
-        <div style="padding:12px; background:var(--surface-2); border-radius:12px; margin-bottom:12px;">
-          <div style="font-size:11px; color:var(--muted);">Güncel Borç</div>
-          <div style="font-size:22px; font-weight:800; color:var(--red);">${fmtMoney(card.debt)}</div>
+        <div class="row-2" style="margin-bottom:12px;">
+          <div class="kpi-pill">
+            <span>Bu Ayki Borç</span>
+            <strong style="color:var(--red);">${fmtMoney(stmtDebt)}</strong>
+          </div>
+          <div class="kpi-pill">
+            <span>Toplam Borç</span>
+            <strong>${fmtMoney(totalDebt)}</strong>
+          </div>
         </div>
         <div class="field">
           <label>Ödenecek Tutar (₺)</label>
-          <input type="text" id="payCardAmount" class="input" value="${Number(card.debt || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}" oninput="formatInputThousands(this)" />
+          <input type="text" id="payCardAmount" class="input" value="${stmtDebt.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}" oninput="formatInputThousands(this)" />
         </div>
         <div class="field">
           <label>Ödeme Kaynağı</label>
@@ -2464,6 +2540,9 @@
 
       if (payAmt > 0) {
         card.debt = Math.max(0, (Number(card.debt) || 0) - payAmt);
+        const curStmt = card.statementDebt !== undefined ? Number(card.statementDebt) : (Number(card.debt) || 0);
+        card.statementDebt = Math.max(0, curStmt - payAmt);
+
         if (sourceId) {
           applyAccountEffect(sourceId, 'expense', payAmt, 1);
           state.transactions.push({
@@ -2495,7 +2574,7 @@
         </div>
         <div style="display:flex; gap:6px; margin-bottom:12px;">
           <input type="text" id="newRemText" class="input" style="font-size:13px;" placeholder="Örn: Ayın 15'inde kira ödenecek..." />
-          <button type="button" class="small-btn" style="background:var(--accent); color:#FFF; border:none; padding:0 14px;" onclick="addReminder()">Ekle</button>
+          <button type="button" class="small-btn" style="background:var(--claude); color:#FFF; border:none; padding:0 14px;" onclick="addReminder()">Ekle</button>
         </div>
         <div class="list-card" style="margin-bottom:0;">
           ${state.reminders.length === 0 ? `
@@ -2765,7 +2844,7 @@
           <label>Adınız</label>
           <div style="display:flex; gap:8px;">
             <input type="text" id="profNameInput" class="input" value="${escapeHtml(state.profile.name)}" />
-            <button type="button" class="small-btn" style="background:var(--accent); color:#FFF; border:none; padding:0 14px;" onclick="saveProfileName()">Kaydet</button>
+            <button type="button" class="small-btn" style="background:var(--claude); color:#FFF; border:none; padding:0 14px;" onclick="saveProfileName()">Kaydet</button>
           </div>
         </div>
 
@@ -2982,8 +3061,8 @@
             start_url: './',
             scope: './',
             display: 'standalone',
-            background_color: '#090A0D',
-            theme_color: '#090A0D',
+            background_color: '#0D0D10',
+            theme_color: '#0D0D10',
             icons: [
               { src: pngDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
               { src: pngDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
