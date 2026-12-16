@@ -817,7 +817,6 @@
       { value: 0, label: '%0 (Stopajsız)' }
     ];
 
-    // Turkish Merchant Keyword & Clean Name Dictionary
     const MERCHANT_RULES = [
       { keys: ['MIGROS', 'MİGROS'], clean: 'Migros', cat: 'market' },
       { keys: ['BIM ', 'BİM ', 'BIM BIRLESIK'], clean: 'BİM', cat: 'market' },
@@ -1100,7 +1099,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
     }
 
     function fmtMoney(val, currency = '₺') {
@@ -1741,9 +1740,6 @@
       showToast('Eşitlendi.');
     }
 
-    /* =====================================================================
-       IN-APP BANK STATEMENT PARSER, RECONCILIATION & AUTO-CATEGORIZER
-       ===================================================================== */
     let importedStatementItems = [];
     let importSelectedAccountId = '';
     let importRawTextCache = '';
@@ -1958,7 +1954,9 @@
         <details style="margin-bottom:12px;">
           <summary style="font-size:11.5px; color:var(--primary); font-weight:600; cursor:pointer; user-select:none;">veya ekstre metnini doğrudan yapıştır</summary>
           <div style="margin-top:8px;">
-            <textarea id="impPasteArea" class="textarea" placeholder="Örn:&#10;15.01.2027 MİGROS TİC. A.Ş. 1.245,50&#10;16.01.2027 SHELL AKARYAKIT 1.800,00"></textarea>
+            <textarea id="impPasteArea" class="textarea" placeholder="Örn:
+15.01.2027 MİGROS TİC. A.Ş. 1.245,50
+16.01.2027 SHELL AKARYAKIT 1.800,00"></textarea>
             <button type="button" class="chip-btn" style="margin-top:6px; width:100%; padding:8px;" onclick="analyzePastedStatement()">Metni Çözümle</button>
           </div>
         </details>
