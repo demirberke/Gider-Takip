@@ -1,0 +1,38 @@
+{
+  "name": "NakitAkış — Gelir & Gider Takip",
+  "short_name": "NakitAkış",
+  "description": "Minimalist, çevrimdışı çalışabilen kişisel gelir, gider, kredi kartı ve bütçe takip uygulaması.",
+  "id": "./?v=2",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050709",
+  "theme_color": "#050709",
+  "lang": "tr",
+  "dir": "ltr",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./logo.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg?v=2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
