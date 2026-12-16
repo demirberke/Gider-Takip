@@ -8,11 +8,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gelir Gider Takip" />
-  <link id="appManifest" rel="manifest" />
-  <link id="appFavicon" rel="icon" type="image/png" href="logo.png" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="logo.png" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg: #0A0A0C;
@@ -86,7 +81,7 @@
       border-right: 1px solid var(--line);
     }
 
-    /* Minimal Topbar */
+    /* Header */
     .header {
       padding: 14px 18px 10px;
       background: var(--bg);
@@ -111,8 +106,8 @@
     }
 
     .avatar {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: var(--primary);
       color: #FFF;
@@ -122,12 +117,13 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .profile-name { font-size: 14px; font-weight: 700; }
-    .profile-book { font-size: 11px; color: var(--sub); display: block; }
+    .profile-name { font-size: 14px; font-weight: 700; display: block; line-height: 1.2; }
+    .profile-book { font-size: 11px; color: var(--sub); display: block; margin-top: 1px; }
 
     .icon-row { display: flex; gap: 6px; }
     .icon-pill {
@@ -141,13 +137,9 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .icon-pill:hover {
-      border-color: var(--line-strong);
-      color: var(--text);
-    }
+    .icon-pill:active { background: var(--card-hover); color: var(--text); }
 
     .badge-dot {
       position: absolute;
@@ -159,7 +151,7 @@
       background: var(--red);
     }
 
-    /* Period Switcher */
+    /* Period Bar */
     .period-bar {
       display: flex;
       align-items: center;
@@ -172,7 +164,7 @@
     }
 
     .p-nav {
-      width: 30px;
+      width: 32px;
       height: 28px;
       border: none;
       background: none;
@@ -196,13 +188,11 @@
     .main {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 18px 92px;
+      padding: 18px 18px 94px;
     }
 
     /* Hero */
-    .hero {
-      margin-bottom: 22px;
-    }
+    .hero { margin-bottom: 18px; }
 
     .hero-top-line {
       display: flex;
@@ -238,11 +228,48 @@
     .sum-cell small { display: block; font-size: 10.5px; color: var(--sub); margin-bottom: 3px; }
     .sum-cell strong { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
+    /* Quick Action Bar */
+    .quick-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .quick-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .quick-card:active { background: var(--card-hover); }
+
+    .quick-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-bg);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quick-txt strong { display: block; font-size: 12px; font-weight: 700; }
+    .quick-txt span { display: block; font-size: 10px; color: var(--sub); margin-top: 1px; }
+
     .sec-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 20px 0 8px;
+      margin: 18px 0 8px;
       font-size: 12px;
       font-weight: 700;
       color: var(--sub);
@@ -259,7 +286,7 @@
       gap: 4px;
     }
 
-    /* Clean Flat List */
+    /* Panels & Rows */
     .panel {
       background: var(--card);
       border: 1px solid var(--line);
@@ -301,7 +328,6 @@
       flex-shrink: 0;
     }
 
-    /* Sleek Fintech Card/Bank Emblem Badges */
     .acc-badge {
       width: 38px;
       height: 38px;
@@ -310,7 +336,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      position: relative;
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
@@ -447,7 +472,7 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.72);
       z-index: 90;
       display: none;
       align-items: flex-end;
@@ -517,11 +542,11 @@
     }
 
     .textarea {
-      min-height: 92px;
+      min-height: 104px;
       resize: vertical;
       font-weight: 500;
       font-size: 12.5px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
@@ -539,10 +564,7 @@
       font-weight: 700;
     }
 
-    .btn-main:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-ghost {
       width: 100%;
@@ -565,22 +587,19 @@
       font-weight: 600;
     }
 
-    /* Statement Import Dropzone & Badges */
+    /* Statement Import */
     .drop-zone {
       border: 1.5px dashed var(--line-strong);
       background: var(--input);
       border-radius: var(--r-md);
-      padding: 18px 14px;
+      padding: 16px 14px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      margin-bottom: 12px;
-      transition: border-color 0.15s ease;
+      margin-bottom: 10px;
     }
-
-    .drop-zone:hover { border-color: var(--primary); }
 
     .st-pill {
       display: inline-block;
@@ -588,23 +607,11 @@
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 5px;
-      letter-spacing: 0.2px;
     }
 
-    .st-missing {
-      background: rgba(59, 130, 246, 0.16);
-      color: var(--primary);
-    }
-
-    .st-exists {
-      background: rgba(34, 197, 94, 0.14);
-      color: var(--green);
-    }
-
-    .st-mismatch {
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--amber);
-    }
+    .st-missing { background: rgba(59, 130, 246, 0.16); color: var(--primary); }
+    .st-exists { background: rgba(34, 197, 94, 0.14); color: var(--green); }
+    .st-mismatch { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
 
     .mini-select {
       padding: 4px 6px;
@@ -724,10 +731,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-
     const APP_TITLE = 'Gelir Gider Takip';
     const STORAGE_KEY = 'gider_takip_obsidian_v1';
     const LEGACY_KEYS = ['aurelia_finans_v1', 'gider_takip_v1', 'gider_takip_glass_v1', 'gider_takip_pro_v1', 'gider_takip_data'];
@@ -760,7 +763,8 @@
       eyeOff: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`,
       search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
       clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      upload: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+      upload: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+      plusCircle: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
       fileText: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
       close: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
       chevLeft: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`,
@@ -832,7 +836,7 @@
       { keys: ['KAHVE DUNYASI', 'KAHVE DÜNYASI'], clean: 'Kahve Dünyası', cat: 'yemek' },
       { keys: ['BURGER KING'], clean: 'Burger King', cat: 'yemek' },
       { keys: ['MCDONALD'], clean: "McDonald's", cat: 'yemek' },
-      { keys: ['DONER', 'DÖNER', 'KEBAP', 'PIDE', 'PİDE', 'LAHMACUN', 'RESTORAN', 'CAFE', 'KAFE', 'LOKANTA', 'PASTANE', 'FIRIN', 'EKMEK'], clean: null, cat: 'yemek' },
+      { keys: ['DONER', 'DÖNER', 'KEBAP', 'PIDE', 'PİDE', 'LAHMACUN', 'RESTORAN', 'CAFE', 'KAFE', 'LOKANTA', 'PASTANE', 'FIRIN', 'EKMEK', 'CIG KOFTE', 'ÇİĞ KÖFTE'], clean: null, cat: 'yemek' },
       { keys: ['SHELL'], clean: 'Shell Akaryakıt', cat: 'ulasim' },
       { keys: ['OPET'], clean: 'Opet Akaryakıt', cat: 'ulasim' },
       { keys: ['PETROL OFISI', 'PETROL OFİSİ'], clean: 'Petrol Ofisi', cat: 'ulasim' },
@@ -875,7 +879,7 @@
 
     function getDefaultState() {
       return {
-        schemaVersion: 8,
+        schemaVersion: 9,
         onboarded: false,
         theme: 'dark',
         profile: { name: 'Kullanıcı', photo: '' },
@@ -906,7 +910,7 @@
       return {
         ...base,
         ...rawParsed,
-        schemaVersion: 8,
+        schemaVersion: 9,
         onboarded: rawParsed.onboarded === true || hasExistingData,
         theme: rawParsed.theme === 'light' ? 'light' : 'dark',
         geminiApiKey: rawParsed.geminiApiKey || '',
@@ -990,7 +994,7 @@
 
     function saveState() {
       try {
-        state.schemaVersion = 8;
+        state.schemaVersion = 9;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         saveToIndexedDB(state);
       } catch (e) {}
@@ -1099,7 +1103,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function fmtMoney(val, currency = '₺') {
@@ -1350,6 +1354,23 @@
           </div>
         </div>
 
+        <div class="quick-bar">
+          <button type="button" class="quick-card" onclick="openStatementImportSheet()">
+            <div class="quick-ico">${ICONS.upload}</div>
+            <div class="quick-txt">
+              <strong>Ekstre Yükle</strong>
+              <span>Eksikleri doğrula & ekle</span>
+            </div>
+          </button>
+          <button type="button" class="quick-card" onclick="openAddEntrySheet()">
+            <div class="quick-ico">${ICONS.plusCircle}</div>
+            <div class="quick-txt">
+              <strong>Hızlı İşlem</strong>
+              <span>Gelir, gider veya taksit</span>
+            </div>
+          </button>
+        </div>
+
         <div class="sec-row">
           <span>Kartlar & Hesaplar</span>
           <button type="button" class="text-btn" onclick="openAccountSheet()">+ Yeni Ekle</button>
@@ -1392,10 +1413,7 @@
 
         <div class="sec-row">
           <span>Dönem İşlemleri (${periodTx.length})</span>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <button type="button" class="text-btn" onclick="openStatementImportSheet()">${ICONS.upload} Ekstre Yükle</button>
-            ${pendingTx.length > 0 ? `<button type="button" class="text-btn" onclick="openPendingListSheet()">${ICONS.clock} ${pendingTx.length} Planlı</button>` : ''}
-          </div>
+          ${pendingTx.length > 0 ? `<button type="button" class="text-btn" onclick="openPendingListSheet()">${ICONS.clock} ${pendingTx.length} Planlı</button>` : ''}
         </div>
 
         <div class="panel">
@@ -1740,6 +1758,9 @@
       showToast('Eşitlendi.');
     }
 
+    /* =====================================================================
+       BUILT-IN STATEMENT PARSER, RECONCILIATION & AUTO-CATEGORIZER (OFFLINE)
+       ===================================================================== */
     let importedStatementItems = [];
     let importSelectedAccountId = '';
     let importRawTextCache = '';
@@ -1815,7 +1836,6 @@
       const parsed = [];
       const dateRegex = /(\b\d{4}[./-]\d{1,2}[./-]\d{1,2}\b|\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b)/;
       const amountRegex = /([+-]?\s*\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2})\s*(?:₺|TL|TRY|-)?)/gi;
-
       const skipWords = ['TOPLAM', 'BAKİYE', 'BAKIYE', 'DEVİR', 'DEVIR', 'ASGARİ', 'ASGARI', 'HESAP KESİM', 'SON ÖDEME', 'KULLANILABİLİR', 'TOPLAM BORÇ', 'ÖNCEKİ DÖNEM'];
 
       for (const line of lines) {
@@ -1842,6 +1862,7 @@
         desc = desc
           .replace(/\b\d{2}:\d{2}(?::\d{2})?\b/g, ' ')
           .replace(/[+-]?\s*\d{1,3}(?:\.\d{3})*,\d{2}\s*(?:₺|TL)?/gi, ' ')
+          .replace(/[;,|\t]+/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
 
@@ -1944,22 +1965,18 @@
           </select>
         </div>
 
+        <div class="field">
+          <label>1. Yöntem: Banka Ekstresi Metnini Yapıştır (En Hızlı)</label>
+          <textarea id="impPasteArea" class="textarea" placeholder="Banka uygulamasından veya PDF ekstreden kopyaladığınız satırları buraya yapıştırın:&#10;15.01.2027 MİGROS TİC. A.Ş. 1.245,50&#10;16.01.2027 SHELL AKARYAKIT 1.800,00"></textarea>
+          <button type="button" class="btn-main" style="margin-top:8px;" onclick="analyzePastedStatement()">Satırları Çözümle & Karşılaştır</button>
+        </div>
+
         <label class="drop-zone">
           ${ICONS.fileText}
-          <strong style="font-size:13px;">Banka Ekstresi Seç (PDF, Excel, CSV, TXT)</strong>
-          <span style="font-size:11px; color:var(--sub);">Mevcut kayıtlarla karşılaştırır, eksikleri kategorize eder.</span>
-          <input type="file" accept=".pdf,.xlsx,.xls,.csv,.txt" style="display:none;" onchange="handleStatementFileUpload(event)" />
+          <strong style="font-size:12.5px;">2. Yöntem: Dosyadan Yükle (CSV / TXT / Ekstre Dökümü)</strong>
+          <span style="font-size:10.5px; color:var(--sub);">Mevcut kayıtlarla karşılaştırır, eksikleri kategorilere ayırır.</span>
+          <input type="file" accept=".csv,.txt,.tsv,.tab,text/plain,text/csv" style="display:none;" onchange="handleStatementFileUpload(event)" />
         </label>
-
-        <details style="margin-bottom:12px;">
-          <summary style="font-size:11.5px; color:var(--primary); font-weight:600; cursor:pointer; user-select:none;">veya ekstre metnini doğrudan yapıştır</summary>
-          <div style="margin-top:8px;">
-            <textarea id="impPasteArea" class="textarea" placeholder="Örn:
-15.01.2027 MİGROS TİC. A.Ş. 1.245,50
-16.01.2027 SHELL AKARYAKIT 1.800,00"></textarea>
-            <button type="button" class="chip-btn" style="margin-top:6px; width:100%; padding:8px;" onclick="analyzePastedStatement()">Metni Çözümle</button>
-          </div>
-        </details>
 
         <div id="impStatusBox"></div>
         <div id="impPreviewContainer"></div>
@@ -1972,64 +1989,23 @@
 
       const statusBox = document.getElementById('impStatusBox');
       if (statusBox) {
-        statusBox.innerHTML = `<div style="padding:10px; text-align:center; font-size:12px; color:var(--primary); font-weight:600;">Dosya okunuyor ve doğrulanıyor...</div>`;
+        statusBox.innerHTML = `<div style="padding:10px; text-align:center; font-size:12px; color:var(--primary); font-weight:600;">Dosya okunuyor...</div>`;
       }
 
       try {
-        const ext = file.name.split('.').pop().toLowerCase();
-        let extractedText = '';
-
-        if (ext === 'pdf') {
-          if (!window.pdfjsLib) throw new Error('PDF okuyucu yüklenemedi.');
-          const buf = await file.arrayBuffer();
-          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-          const pageTexts = [];
-
-          for (let p = 1; p <= pdf.numPages; p++) {
-            const page = await pdf.getPage(p);
-            const content = await page.getTextContent();
-            const rows = {};
-            content.items.forEach(it => {
-              const y = Math.round(it.transform[5] / 4) * 4;
-              if (!rows[y]) rows[y] = [];
-              rows[y].push({ x: it.transform[4], str: it.str });
-            });
-            const sortedYs = Object.keys(rows).map(Number).sort((a, b) => b - a);
-            sortedYs.forEach(y => {
-              const lineStr = rows[y].sort((a, b) => a.x - b.x).map(i => i.str).join(' ');
-              pageTexts.push(lineStr);
-            });
-          }
-          extractedText = pageTexts.join('\n');
-        } else if (ext === 'xlsx' || ext === 'xls' || ext === 'csv') {
-          if (!window.XLSX) throw new Error('Excel okuyucu yüklenemedi.');
-          const buf = await file.arrayBuffer();
-          const wb = XLSX.read(buf, { type: 'array' });
-          const allRows = [];
-          wb.SheetNames.forEach(name => {
-            const sheet = wb.Sheets[name];
-            const jsonRows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false });
-            jsonRows.forEach(r => {
-              if (Array.isArray(r) && r.length > 0) allRows.push(r.join('   '));
-            });
-          });
-          extractedText = allRows.join('\n');
-        } else {
-          extractedText = await file.text();
-        }
-
+        const extractedText = await file.text();
         importRawTextCache = extractedText;
         await processExtractedStatementText(extractedText);
       } catch (err) {
         if (statusBox) {
-          statusBox.innerHTML = `<div style="padding:10px; font-size:12px; color:var(--red);">Dosya okunamadı: ${escapeHtml(err.message || 'Desteklenmeyen biçim')}</div>`;
+          statusBox.innerHTML = `<div style="padding:10px; font-size:12px; color:var(--red);">Dosya okunamadı. Metni kopyalayıp üstteki kutuya yapıştırabilirsiniz.</div>`;
         }
       }
     }
 
     async function analyzePastedStatement() {
       const txt = document.getElementById('impPasteArea')?.value || '';
-      if (!txt.trim()) { showToast('Ekstre metni yapıştırın.'); return; }
+      if (!txt.trim()) { showToast('Ekstre satırlarını yapıştırın.'); return; }
       importRawTextCache = txt;
       await processExtractedStatementText(txt);
     }
@@ -2058,7 +2034,7 @@
       if (parsedItems.length === 0) {
         document.getElementById('impPreviewContainer').innerHTML = `
           <div class="panel" style="padding:14px; text-align:center; font-size:12px; color:var(--sub);">
-            Tarih ve tutar içeren işlem satırı bulunamadı. Ekstredeki ilgili satırları kopyalayıp yukarıdaki metin kutusuna yapıştırmayı deneyebilirsiniz.
+            Tarih ve tutar içeren işlem satırı bulunamadı. Satırların "15.01.2027 Açıklama 250,00" biçiminde olduğundan emin olun.
           </div>
         `;
         return;
@@ -2671,6 +2647,10 @@ Girdi: ${JSON.stringify(items.map(i => ({ desc: i.rawDesc, amount: i.amount, typ
           <div class="sheet-title">Yeni Kayıt</div>
           <button type="button" class="close-x" onclick="closeSheet()">${ICONS.close}</button>
         </div>
+
+        <button type="button" class="btn-ghost" style="margin-bottom:12px; color:var(--primary); display:flex; align-items:center; justify-content:center; gap:6px;" onclick="openStatementImportSheet()">
+          ${ICONS.upload} Ekstreden Toplu Aktar & Doğrula
+        </button>
 
         <div class="seg-2">
           <button type="button" class="seg-btn active" id="entryTypeExpBtn" onclick="setEntryFormType('expense')">Gider</button>
